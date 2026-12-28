@@ -66,7 +66,7 @@ def header(path):
 def footer(path):
     joke = "<p>And yes, I know a name like Sean Solves is a lot of pressure.</p>" if path in ("", "about/", "contact/") else ""
     return f'''<footer><div class="wrap"><div class="cols">
-  <div><a class="brand" href="/">{MARK}Sean Solves</a><p>Less busywork. More mission.</p>{joke}</div>
+  <div><a class="brand" href="/">{MARK}Sean Solves</a><p>Software and consulting for schools and nonprofits.</p>{joke}</div>
   <div><h2>Explore</h2><ul class="plain"><li><a href="/tools/">All tools</a></li><li><a href="/work/">Work</a></li><li><a href="/resources/">Free resources</a></li><li><a href="/lab/">The Lab</a></li></ul></div>
   <div><h2>Work together</h2><ul class="plain"><li><a href="/services/">Services</a></li><li><a href="/privacy/">Data and privacy</a></li><li><a href="/about/">About Sean</a></li></ul></div>
   <div><h2>Contact</h2><ul class="plain"><li><a href="/contact/">Talk with Sean</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul></div>
@@ -147,8 +147,8 @@ cr, at, gt = BY["choiceready"], BY["attendance"], BY["groundtruth"]
 CR_JOIN = join(["Emailed attachments", "Paper copies", "Photos sent by text", "Reviewers' notes", "Someone's reminder list"], f'<p>{status(cr)}</p><h3>One record in ChoiceReady</h3><p>It holds the documents, both reviews and the messages to the family. It\'s for Wisconsin private schools in the Choice programs.</p><p><a class="more" href="{tour(cr)}">Follow one application through the tour</a><br><a class="more" href="/tools/choiceready/">Read about ChoiceReady</a></p>')
 
 page("", "Sean Solves | School software and nonprofit technology consulting", "Sean O'Reilly is a school leader who builds software for schools and nonprofits: admissions, attendance, compliance and program evaluation.", f'''
-<section class="home"><div class="wrap hero"><div><h1>I build software for schools and nonprofits</h1>
-<p class="lead">I'm Sean O'Reilly, a school leader. My work has covered admissions, student data and compliance, and I build tools for the jobs that take staff away from students and families. I also help nonprofits find out whether their programs are working.</p>
+<section class="home"><div class="wrap hero"><div><h1>Less busywork.<br>More mission.</h1>
+<p class="lead">I'm Sean O'Reilly, a school leader, and I build software for schools and nonprofits. My work has covered admissions, student data and compliance. The tools here are for the jobs that take staff away from students, families and the people they serve.</p>
 <p><a class="btn" href="/contact/">Talk with Sean</a><a class="btn line" href="/tools/">Explore the tools</a></p></div>{hero_shot(cr)}</div></section>
 
 <section class="band sage"><div class="wrap split"><h2>Jobs I can help with</h2><ul class="plain answers">

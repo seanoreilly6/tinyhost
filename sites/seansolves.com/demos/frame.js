@@ -46,7 +46,8 @@
       ['groundtruth/', 'Find out if the thing', 60, 'Begin with a fair question', 'This is the working app. It helps you plan, ask and read the answers.'],
       [null, 'Neighborhood food pantry', 62, 'Your plan is saved', 'The pantry’s plan is kept here, ready to pick up again. Surveys download in a format that free collection tools can open.', ['Saved work']],
       [null, 'Worry about food, last month', 80, 'Count the answers', '40 made-up families answered. These totals are calculated in your browser.', ['Analyze results', 'Use 40 sample answers']],
-      [null, 'cannot tell you', 80, 'Say what you don’t know', 'The summary always comes with this panel.', ['Analyze results', 'Use 40 sample answers', 'Interpret the results']]],
+      [null, 'Choose what to share', 200, 'Decide what leaves your browser', 'A written summary needs help from an AI service. You pick what it sees and can read the exact text first. Columns that look like names or phone numbers start off.', ['Analyze results', 'Use 40 sample answers', 'Interpret the results']],
+      [null, 'cannot tell you', 80, 'Say what you don’t know', 'The summary always comes with this panel.', ['Analyze results', 'Use 40 sample answers', 'Interpret the results', 'Share these and write']]],
       end: 'A funder’s question became a short survey, honest totals and a summary that states its limits. In this demo, the written summary is a prepared example.' },
     'team-skills': { scene: 'You lead a made-up community center. Everyone is busy, and the work isn’t spread the way it could be.', steps: [
       ['team-skills/assessment/demo/', 'A family event is six weeks away', 150, 'Each person reflects', 'This is the working app. Eight short questions about what gives you energy, with no wrong answers.'],

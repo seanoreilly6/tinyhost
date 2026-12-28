@@ -26,7 +26,7 @@ const CR = 'choiceready/', SHOTS = {
   'ts-quiz': ['team-skills/assessment/demo/', 800, [80, 385], [640, 268]],
   'ts-patterns': ['team-skills/dashboard/demo/', 1000, [70, 320], [860, 640], ['Team patterns']],
   'gt-counts': ['groundtruth/', 1000, [10, 232], [980, 470], ['Analyze results', 'Use 40 sample answers']],
-  'gt-limits': ['groundtruth/', 1000, 'limits', 0, ['Analyze results', 'Use 40 sample answers', 'Interpret the results']],
+  'gt-limits': ['groundtruth/', 1000, 'limits', 0, ['Analyze results', 'Use 40 sample answers', 'Interpret the results', 'Share these and write']],
 };
 (async () => {
   fs.mkdirSync(TMP, { recursive: true });
@@ -38,7 +38,7 @@ const CR = 'choiceready/', SHOTS = {
       const p = await b.newPage({ viewport: { width: w, height: 1000 }, deviceScaleFactor: 2 });
       await p.goto(B + url, { waitUntil: 'networkidle' });
       if (live) await p.waitForTimeout(1500);
-      for (const c of clicks) { await p.getByText(c, { exact: false }).first().click(); await p.waitForTimeout(/Interpret/.test(c) ? 2600 : 700); }
+      for (const c of clicks) { await p.getByText(c, { exact: false }).first().click(); await p.waitForTimeout(/Share/.test(c) ? 2600 : 700); }
       await p.addStyleTag({ content: '.ss-bar,.ss-card,.ss-spot{display:none!important}' });
       let clip = Array.isArray(from) && { x: from[0], y: from[1], width: to[0], height: to[1] };
       if (from === 'limits') clip = await p.evaluate(() => { const a = [...document.querySelectorAll('*')].filter(e => /plain language summary/i.test(e.textContent)).pop().parentElement.getBoundingClientRect(), z = [...document.querySelectorAll('*')].filter(e => /cannot tell you/i.test(e.textContent)).pop().parentElement.getBoundingClientRect(); return { x: a.x, y: a.y + scrollY, width: a.width, height: z.bottom - a.y }; });

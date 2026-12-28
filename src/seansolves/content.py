@@ -121,7 +121,7 @@ TOOLS = [
   extra='''<section class="band sage"><div class="wrap split"><h2>See a complete example</h2><div><p>A made-up food pantry, from survey to report.</p><p><a class="btn line" href="/resources/sample-impact-report/">Read the sample report</a><a class="btn line" href="/files/groundtruth-sample-survey-xlsform.xlsx" download>Download the survey form</a></p></div></div></section>
 <section class="band"><div class="wrap"><h2>What different evaluations can show</h2><div class="scroll" tabindex="0" role="region" aria-label="Evaluation designs"><table><thead><tr><th>If you...</th><th>You can say...</th><th>You can't say...</th></tr></thead><tbody>
 <tr><td>Ask people once, at the end</td><td>How they describe the change</td><td>That your program caused it</td></tr><tr><td>Ask before and after</td><td>How much things changed</td><td>Whether they'd have changed anyway</td></tr><tr><td>Compare with similar people who didn't take part</td><td>Whether your group did differently</td><td>That nothing else explains it</td></tr><tr><td>Choose who takes part by lottery</td><td>With the most confidence, that the program made the difference</td><td>That it would work the same everywhere</td></tr></tbody></table></div></div></section>''',
-  data=["Your results file is read and totaled in your own browser.", "AI helps with wording only when you ask. It then receives your plan, the totals and up to 60 rows of written answers.", "Remove names and contact details from your file first."],
+  data=["Your results file is read and totaled in your own browser.", "AI helps with wording only when you ask and are signed in. You choose what it sees, and columns that look like names or contact details start off.", "A name typed inside a sentence isn't caught, so read the answers before you share them."],
   faq=[("Who does the math?", "Your browser does, with ordinary calculations you can check. AI can suggest a first draft of a plan, a survey or a summary. It never does the counting."), ("Will this satisfy my funder?", "It gives you a clear account of what you learned. If a funder needs a formal outside evaluation, I'll tell you."), ("Do you help run it?", "Yes. You can use it yourself, or we can plan the evaluation together.")]),
 ]
 
@@ -145,9 +145,9 @@ DATA = {
  "team-skills": (["Leaders see each person's strengths and a summary that may reflect what they wrote. They don't see the original answers.", "Team-wide patterns stay closed until at least three people respond."],
    ["AI writes the summaries. It receives scores, written answers and whatever name the person types."],
    ["A sign-in for leaders. For now, anyone with the private link can open the results.", "An export, and automatic deletion."], "People should leave private matters out of written answers."),
- "groundtruth": (["Your results file is read and totaled in your own browser.", "Work is saved in your browser, or to your account if you sign in with Google. You can delete it.", "Survey forms can be exported."],
-   ["AI helps with wording and themes only when you ask. It receives your plan, the totals and up to 60 rows from two written-answer columns."],
-   ["Automatic removal of names. Take out names, contact details and other identifying columns before you ask for a summary."], ""),
+ "groundtruth": (["Your results file is read and totaled in your own browser.", "Before a summary is written, you choose which columns to share and can read the exact text. Columns that look like names, contact details or IDs start off.", "Emails, links and phone numbers inside answers are removed first.", "AI help needs a Google sign-in and has daily limits.", "Work is saved in your browser, or to your account if you sign in. You can delete it, and survey forms can be exported."],
+   ["AI helps with wording and themes only when you ask. It receives your plan, the totals you chose, and up to 60 answers from each of two written columns."],
+   ["Names typed inside a sentence aren't removed. Read through the answers before you share them.", "An outside security test."], ""),
 }
 
 RESOURCES = [

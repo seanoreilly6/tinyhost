@@ -25,7 +25,7 @@ Each was read before it was run. None can tell who wrote something.
 
 | | Before | After |
 |---|---|---|
-| Home heading | Less busywork. More mission. | I build software for schools and nonprofits |
+| Home heading | Less busywork. More mission. | Kept at Sean's request. The line under it now says what he builds and for whom. |
 | Work heading | Real problems. Practical solutions. | How three school tools came about |
 | Services heading | Three ways to work together | What you can hire me for |
 | Contact heading | What isn't working as well as it should? | Talk to Sean |
@@ -44,4 +44,4 @@ Not tested: screen readers, real devices, and a Lighthouse run.
 
 ## Waiting on Sean
 
-Photos, what he's learned from the Lab projects, how quickly he replies to messages, pilot terms, and whether the About page sounds like him.
+Photos, what he's learned from the Lab projects, how quickly he replies to messages, and pilot terms.
