@@ -1,4 +1,4 @@
-// Makes the picture shown when a page is shared. Run after build.py: node src/seansolves/og.js
+// Makes the picture shown when a page is shared. Run: node src/seansolves/og.js
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const out = path.join(__dirname, '../../sites/seansolves.com'), url = f => 'data:' + (/webp$/.test(f) ? 'image/webp' : 'font/woff2') + ';base64,' + fs.readFileSync(path.join(out, f)).toString('base64');
 const pages = { home: ['Sean Solves', 'Less busywork. More mission.', 'at-roster'] };

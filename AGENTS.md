@@ -2,13 +2,18 @@
 
 `Caddyfile`, `setup.sh` and `live.js` are the host. `sites/<domain>/` is what each domain serves. Pushing to `main` puts changes live within a minute, so work on a branch and show Sean before merging.
 
-For seansolves.com, read `DESIGN.md` and `ANTI-SLOP.md` before changing words or styles. Edit `src/seansolves/`, never the generated pages, then run:
+For seansolves.com, read `DESIGN.md` and `ANTI-SLOP.md` before changing words or styles. The pages in `sites/seansolves.com/` are the originals: nothing generates them. After a change run:
 
-    python3 src/seansolves/build.py
+    python3 src/seansolves/versions.py
     python3 src/seansolves/check.py
 
 This repository is public. Keep private notes, real student information and employer names out of it.
 
-## Sean's own edits
+## Sean edits this site too
 
-Sean can edit pages at seansolves.com/edit/. Each save commits straight to `main` and is recorded in `src/seansolves/edits.json`, which `build.py` puts back on top of the pages it makes. So always pull `main` before you start, never delete entries from that file, and if `build.py` prints "an edit no longer fits", carry Sean's wording into `content.py` or `build.py` before removing that entry.
+Sean edits pages, menus, pictures and design at seansolves.com/edit/, and each Publish is a commit on `main`. So always pull `main` before you start, change only what you came to change, and keep Sean's wording.
+
+- The menu (`<header class="top">`) and footer are the same text on every page. Change them everywhere or nowhere.
+- Save pages the way a browser writes them (`<!doctype html>`, then `outerHTML`), or the editor will list every page as changed.
+- `theme.css` holds the choices made under Design. `style.css` is the default underneath.
+- The editor's page frame must allow scripts, with a rule inside it that blocks the page's own. Safari ignores typing otherwise, and every iPhone browser uses Safari's engine.

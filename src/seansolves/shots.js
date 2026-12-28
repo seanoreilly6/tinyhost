@@ -1,5 +1,5 @@
 // Takes the focused screenshots in sites/seansolves.com/img from the demo pages.
-// With the site served on port 8090: node src/seansolves/shots.js [name...], then build.py (it turns them into .webp)
+// With the site served on port 8090: node src/seansolves/shots.js [name...]. Then turn the .png files into .webp.
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const B = 'http://127.0.0.1:8090/demos/', TMP = process.env.SHOTS || path.join(__dirname, '../../sites/seansolves.com/img');
 // name: [page, window width, from (element or [x,y]), to (element or [width,height])]
