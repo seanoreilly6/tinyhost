@@ -5,7 +5,7 @@
   const REPO = 'https://api.github.com/repos/seanoreilly6/tinyhost', ROOT = 'sites/seansolves.com/', EDITS = 'src/seansolves/edits.json', BRANCH = 'main', KEY = 'ss-edit-key';
   const $ = id => document.getElementById(id), view = $('view');
   const say = t => { $('said').textContent = t; };
-  let key = '', page = null, raw = '', blocks = [], now = null, pictures = new Map(), busy = false;
+  let key = '', page = null, raw = '', blocks = [], now = null, pictures = new Map(), fresh = new Map(), busy = false;
 
   // ---- GitHub
   const api = async (path, body, method) => {
@@ -59,7 +59,7 @@
     };
     // Compare with the file before anything on the page is changed.
     const opened = [...d.querySelectorAll('main details')]; opened.forEach(e => e.removeAttribute('open'));
-    walk(d.querySelector('main')); opened.forEach(e => { e.open = true; });
+    walk(d.querySelector('main')); opened.forEach(e => { e.open = true; }); d.querySelectorAll('a.shot').forEach(show); // pictures saved a moment ago aren't live yet
     $('title').value = $('title').dataset.old = d.title; $('desc').value = $('desc').dataset.old = d.querySelector('meta[name=description]').content;
     d.addEventListener('click', e => { if (e.target.closest('a,summary,button')) e.preventDefault(); pick(e.target.closest('[data-ss]'), e.target.closest('a')); });
     d.addEventListener('focusin', e => pick(e.target.closest('[data-ss]'), null));
@@ -96,13 +96,14 @@
       const id = [...new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))].slice(0, 6).map(b => b.toString(16).padStart(2, '0')).join(''), src = `/img/photo-${id}.jpg`;
       let s = ''; for (let i = 0; i < bytes.length; i += 8192) s += String.fromCharCode(...bytes.subarray(i, i + 8192));
       pictures.set(src, btoa(s));
-      const put = a => { const i = a.querySelector('img'); a.setAttribute('href', src); i.setAttribute('src', src); i.setAttribute('width', c.width); i.setAttribute('height', c.height); i.dataset.show = URL.createObjectURL(blob); };
+      fresh.set(src, URL.createObjectURL(blob));
+      const put = a => { const i = a.querySelector('img'); a.setAttribute('href', src); i.setAttribute('src', src); i.setAttribute('width', c.width); i.setAttribute('height', c.height); };
       if (now.matches('.shot')) { put(now); show(now); mark(); }
       else { const a = view.contentDocument.createElement('a'); a.className = 'shot'; a.append(view.contentDocument.createElement('img')); a.firstChild.alt = ''; a.style.maxWidth = '32rem'; a.style.margin = '1rem 0'; put(a); show(a); below(a); $('alt').focus(); say('Please describe the picture in the box at the bottom, for people who can’t see it.'); }
     } catch { say("That file couldn't be read as a picture. Try a photo or a screenshot."); }
   });
   // Shows a new picture before it's saved, without changing what gets saved.
-  const show = a => { const i = a.querySelector('img'), u = i.dataset.show; delete i.dataset.show; i.style.content = `url(${u})`; };
+  const show = a => { const i = a.querySelector('img'), u = fresh.get(i?.getAttribute('src')); if (u) i.style.content = `url(${u})`; };
   const out = el => clean(el).replace(/ class="([^"]*?) ?ss-on"/, (_, c) => c ? ` class="${c}"` : '').replace(/ style="content:[^"]*"/, '');
 
   // ---- What changed
