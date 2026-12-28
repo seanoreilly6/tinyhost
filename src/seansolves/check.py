@@ -13,6 +13,8 @@ for f in sorted(OUT.rglob("index.html")):
     if len(re.findall(r"<h1[ >]", page)) != 1: broken.append(f"{name}: needs exactly one h1")
     for need in ("rel=\"canonical\"", "name=\"description\"", "og:image"):
         if need not in page: broken.append(f"{name}: missing {need}")
+    share = re.search(r'og:image" content="https://seansolves\.com/([^"]+)', page)
+    if share and not (OUT / share[1]).is_file(): broken.append(f"{name}: no sharing picture, run og.js")
     title = re.search(r"<title>(.*?)</title>", page)[1]
     if title in titles: broken.append(f"{name}: same title as {titles[title]}")
     titles[title] = name
