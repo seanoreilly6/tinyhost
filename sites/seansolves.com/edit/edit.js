@@ -135,7 +135,7 @@
       const used = [...pictures].filter(([src]) => html.includes(src)), blobs = await Promise.all(used.map(([, data]) => api('/git/blobs', { content: data, encoding: 'base64' })));
       for (let tries = 0; ; tries++) {
         const parent = await head(), base = (await api(`/git/commits/${parent}`)).tree.sha;
-        if (await read(fileOf(page), parent) !== raw) throw new Error('This page was changed somewhere else while you had it open. Copy anything you want to keep, then press Undo changes to load the new version.');
+        if (await read(fileOf(page), parent) !== raw) throw new Error('This page was changed somewhere else while you had it open. Copy anything you want to keep, then press Undo to load the new version.');
         const edits = JSON.parse(await read(EDITS, parent)).concat(log);
         const file = (path, content) => ({ path, mode: '100644', type: 'blob', content });
         const tree = await api('/git/trees', { base_tree: base, tree: [file(fileOf(page), html), file(EDITS, JSON.stringify(edits, null, 1) + '\n'), ...used.map(([src], i) => ({ path: ROOT + src.slice(1), mode: '100644', type: 'blob', sha: blobs[i].sha }))] });
