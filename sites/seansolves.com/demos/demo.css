@@ -1,0 +1,39 @@
+:root { --walnut: #2e1f16; --leather: #5c3a22; --shirt: #a9c3da; --denim: #234a68; --orange: #e56f22; --page: #fffdf8; --oat: #eadfca; --line: #cdbfa5; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; font: 1.0625rem/1.5 "Source Sans 3", system-ui, sans-serif; color: var(--walnut); background: var(--page); }
+h1, h2, h3 { font-family: "Zilla Slab", Rockwell, Georgia, serif; font-weight: 600; line-height: 1.12; margin: 0 0 .5rem; text-wrap: balance; }
+h1 { font-size: 2rem; } h2 { font-size: 1.7rem; } h3 { font-size: 1.25rem; }
+p { margin: 0 0 1rem; max-width: 40rem; }
+header, main, footer { padding: 1.25rem max(1.25rem, calc((100vw - 62rem) / 2)); }
+header { background: var(--shirt); }
+header p { margin: 0; }
+a { color: var(--denim); }
+.sample { background: var(--oat); padding: .5rem max(1.25rem, calc((100vw - 62rem) / 2)); font-size: .95rem; }
+main { flex: 1; padding-top: 1.5rem; padding-bottom: 3rem; }
+footer { background: var(--leather); color: #fff8ea; } footer a { color: #fff8ea; }
+button { font: inherit; color: inherit; cursor: pointer; background: #fff; border: 1px solid #8a7359; border-radius: .3rem; padding: .55rem 1rem; min-height: 2.75rem; }
+@media (hover: hover) { button:hover { background: var(--oat); } .go:hover { background: #f08a45; } }
+button:focus-visible, a:focus-visible { outline: 3px solid var(--denim); outline-offset: 2px; }
+button:disabled { opacity: .5; cursor: default; }
+.go { background: var(--orange); border-color: var(--orange); font-weight: 600; }
+[aria-pressed=true], [aria-current=true] { background: var(--denim) !important; border-color: var(--denim); color: #fff; }
+.row { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 1.25rem; }
+.tabs { border-bottom: 1px solid var(--line); padding-bottom: 1rem; }
+.list { border-top: 1px solid var(--line); margin-bottom: 1.5rem; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: .25rem 1rem; align-items: center; width: 100%; text-align: left; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: none; padding: .8rem .25rem; }
+.item small { display: block; font-size: .95rem; }
+.tag { display: inline-block; background: var(--oat); border-radius: .3rem; padding: .15rem .6rem; font-size: .95rem; }
+.tag.done { background: #d6e3cb; } .tag.late { background: #f6cdb0; }
+.nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.nums b { display: block; font: 600 2.2rem/1 "Zilla Slab", Rockwell, serif; }
+.cols { display: grid; gap: 1.5rem 3rem; }
+.paper { background: #fff; border: 1px solid var(--line); padding: 1.5rem; box-shadow: 0 4px 14px #0002; }
+.phone { background: #fff; border: .6rem solid var(--walnut); border-radius: 1.6rem; padding: 1.5rem 1.2rem; max-width: 21rem; min-height: 25rem; }
+.choice { display: block; width: 100%; text-align: left; margin-bottom: .6rem; }
+.right { background: #d6e3cb !important; border-color: #4f7038; } .wrong { background: #f6cdb0 !important; border-color: #a64b12; }
+.note { background: var(--oat); padding: 1rem 1.2rem; margin: 0 0 1.25rem; max-width: 40rem; }
+.bar { margin-bottom: .8rem; } .bar i { display: block; height: 1rem; background: var(--oat); } .bar i::before { content: ""; display: block; height: 100%; width: var(--w); background: var(--denim); }
+table { border-collapse: collapse; margin-bottom: 1rem; } th, td { text-align: left; padding: .4rem 1.2rem .4rem 0; border-bottom: 1px solid var(--line); }
+dl { margin: 0 0 1rem; } dt { font-weight: 600; } dd { margin: 0 0 .6rem; }
+@media (min-width: 48rem) { .cols { grid-template-columns: 1fr 1fr; } }
+.link { background: none !important; border: 0; padding: 0 .4rem; min-height: 0; color: var(--denim); text-decoration: underline; }

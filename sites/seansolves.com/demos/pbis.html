@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PBIS Tool demo | Sean Solves</title>
+<meta name="description" content="Recognize a student, note a concern and fill in a check-in card.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header><p><a href="/">Sean Solves</a></p><h1>PBIS Tool</h1><p>Recognize a student, note a concern and fill in a check-in card.</p></header>
+<div class="sample">The students are made up. Nothing you click is saved. <button type="button" data-do="reset" class="link">Start over</button></div>
+<main tabindex="-1"></main>
+<footer><p>This is a simplified demo, so the real tool looks different and does more. <a href="mailto:hello@seansolves.com">Ask for a full walkthrough</a> at hello@seansolves.com.</p></footer>
+<script src="demo.js"></script>
+<script>
+const values = ['Respect', 'Responsibility', 'Kindness'], concerns = ['Off task', 'Talking over others', 'Left without asking'], tried = ['Talked privately', 'Moved seats', 'Gave a short break'];
+const goals = ['Starts work within 2 minutes', 'Asks for help calmly'], marks = ['Met', 'Partly', 'Not yet'];
+demo({
+  tab: 'class', id: null, mode: null, a: null, card: [null, null],
+  kids: ['Ada M.', 'Ben T.', 'Carla R.', 'Dev P.', 'Elle S.', 'Finn O.'],
+  log: [{ k: 2, type: 'Recognition', text: 'Kindness' }, { k: 4, type: 'Recognition', text: 'Responsibility' }, { k: 1, type: 'Concern', text: 'Off task. Moved seats' }]
+}, s => {
+  const nav = tabs(s.tab, { class: 'My class', card: 'Check-in card', week: 'This week' });
+  if (s.tab === 'card') { const all = s.card.every(x => x !== null); return nav + `<h2>Ben's check-in card</h2><p>This class only. You see the goals, not the reason for the plan.</p>
+    ${goals.map((g, i) => `<h3>${g}</h3><div class="row">${marks.map((m, k) => btn(`mark:${i}:${k}`, m, '', `aria-pressed="${s.card[i] === k}"`)).join('')}</div>`).join('')}
+    <p role="status">${all ? "Card finished. Ben's mentor will see it at check-out." : 'Mark both goals to finish the card.'}</p>`; }
+  if (s.tab === 'week') { const r = s.log.filter(x => x.type === 'Recognition'), c = s.log.length - r.length; return nav + `<div class="nums"><div><b>${r.length}</b>Recognitions</div><div><b>${new Set(r.map(x => x.k)).size}</b>Students recognized</div><div><b>${c}</b>Concerns</div></div>
+    <h3>Recognition by value</h3>${values.map(v => { const n = r.filter(x => x.text === v).length; return bar(v, Math.round(n / Math.max(1, r.length) * 100), n); }).join('')}
+    <p>Few entries may only mean few were written down. Students and teachers are never ranked.</p>`; }
+  if (s.tab === 'kid') {
+    const name = s.kids[s.id], mine = s.log.filter(x => x.k === s.id);
+    const form = s.mode === 'good' ? `<h3>What did you see?</h3><div class="row">${values.map(v => btn('save:' + v, v)).join('')}</div>`
+      : s.mode === 'bad' ? (s.a === null ? `<h3>What was it about?</h3><div class="row">${concerns.map((v, i) => btn('about:' + i, v)).join('')}</div>` : `<h3>What did you do?</h3><div class="row">${tried.map(v => btn('save:' + v, v)).join('')}</div>`)
+      : `<div class="row">${btn('mode:good', 'Recognize', 'go')}${btn('mode:bad', 'Note a concern')}</div>`;
+    return `<p>${btn('tab:class', 'Back to my class')}</p><h2>${name}</h2>${form}<h3>What's been written</h3><div class="list">${mine.map(x => `<div class="item"><span>${x.text}</span><span class="tag ${x.type === 'Recognition' ? 'done' : ''}">${x.type}</span></div>`).join('') || '<p style="padding:1rem 0">Nothing yet. A good day to change that.</p>'}</div>`;
+  }
+  return nav + `<h2>Period 2, Science</h2><p>Tap a student.</p><div class="list">${s.kids.map((k, i) => { const n = s.log.filter(x => x.k === i && x.type === 'Recognition').length; return btn('open:' + i, `<b>${k}</b><span>${n ? `Recognized ${n === 1 ? 'once' : n + ' times'} this week` : 'Not recognized yet'}</span>`, 'item'); }).join('')}</div>`;
+}, {
+  open(s, i) { s.id = +i; s.tab = 'kid'; s.mode = s.a = null; }, mode(s, m) { s.mode = m; s.a = null; }, about(s, i) { s.a = +i; },
+  save(s, v) { s.log.unshift({ k: s.id, type: s.mode === 'good' ? 'Recognition' : 'Concern', text: s.mode === 'good' ? v : `${concerns[s.a]}. ${v}` }); s.mode = s.a = null; },
+  mark(s, i, k) { s.card[i] = +k; }
+});
+</script>
+</body>
+</html>

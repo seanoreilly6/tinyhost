@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team Skills Alignment demo | Sean Solves</title>
+<meta name="description" content="Answer five quick questions, then see what your team's leader would see.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header><p><a href="/">Sean Solves</a></p><h1>Team Skills Alignment</h1><p>Answer five quick questions, then see what your team's leader would see.</p></header>
+<div class="sample">The team is made up. Your answers stay on this page. <button type="button" data-do="reset" class="link">Start over</button></div>
+<main tabindex="-1"></main>
+<footer><p>This is a simplified demo, so the real tool looks different and does more. <a href="mailto:hello@seansolves.com">Ask for a full walkthrough</a> at hello@seansolves.com.</p></footer>
+<script src="demo.js"></script>
+<script>
+const dims = ['Seeing the big picture', 'Telling the story', 'Getting the details right', 'Bringing people together'];
+// each question: two answers, each pointing to one strength
+const qs = [
+  ['A new project lands on your desk. What do you do first?', 'Sketch where it could go', 0, 'List everything it needs', 2],
+  ['A meeting is going in circles. What helps most?', 'Find the words that make it click', 1, 'Make sure everyone has been heard', 3],
+  ['Which leaves you with more energy?', 'Fixing a messy spreadsheet', 2, 'Welcoming someone new', 3],
+  ['Your team wins an award. Which part was yours?', 'The plan', 0, 'The pitch', 1],
+  ['Friday afternoon is suddenly free. You...', 'Finish the last loose ends', 2, 'Catch up with a coworker', 3]
+];
+const about = ['You look for where things are heading and how the parts connect.', 'You help people understand and care.', 'You notice what others miss and see it through.', 'You help people feel they belong and work well together.'];
+const team = [0, 0, 2, 2, 2, 3];
+const score = got => dims.map((_, d) => { const seen = qs.filter(q => q[2] === d || q[4] === d).length; return Math.round(got.filter(g => g === d).length / seen * 100); });
+demo({ tab: 'ask', got: [] }, s => {
+  if (s.got.length < qs.length) { const q = qs[s.got.length]; return `<p>Question ${s.got.length + 1} of ${qs.length}. There are no wrong answers.</p><h2>${q[0]}</h2><div style="max-width:32rem">${btn('say:' + q[2] + ':a' + s.got.length, q[1], 'choice')}${btn('say:' + q[4] + ':b' + s.got.length, q[3], 'choice')}</div>`; }
+  const sc = score(s.got), top = sc.indexOf(Math.max(...sc)), nav = tabs(s.tab, { ask: 'Your summary', lead: "Leader's view" });
+  if (s.tab === 'ask') return nav + `<h2>You lean toward ${dims[top].toLowerCase()}</h2><p>${about[top]}</p>${dims.map((d, i) => bar(d, sc[i], `${s.got.filter(g => g === i).length} of ${qs.filter(q => q[2] === i || q[4] === i).length} times`)).join('')}<p>Five questions can only give a hint. The real assessment is longer and written around your team's work.</p>${btn('tab:lead', "See the leader's view", 'go')}`;
+  const all = [...team, top], n = dims.map((_, d) => all.filter(x => x === d).length), low = n.indexOf(Math.min(...n));
+  return nav + `<h2>Where this team of ${all.length} is strongest</h2><p>You, plus six made-up teammates, by top strength.</p>${dims.map((d, i) => bar(d, Math.round(n[i] / all.length * 100), `${n[i]} ${n[i] === 1 ? 'person' : 'people'}`)).join('')}
+    <div class="note"><h3>Something to talk about</h3>${n[low] ? 'Few people here lead with' : 'Nobody here leads with'} ${dims[low].toLowerCase()}. Who enjoys it, even a little? Who could you ask for help?</div><p>In the real tool, leaders can also see each person's strengths, but never their raw answers.</p>`;
+}, { say(s, d) { s.got.push(+d); } });
+</script>
+</body>
+</html>
