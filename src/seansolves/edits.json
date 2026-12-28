@@ -4,5 +4,11 @@
   "old": "<li><b>Application documents come in from everywhere</b><a href=\"/tools/choiceready/\">Review Choice documents in one place</a></li>",
   "new": "<li><b>Choice application documents come in from everywhere</b><a href=\"/tools/choiceready/\">Review Choice documents in one place</a></li>",
   "n": 0
+ },
+ {
+  "page": "tools/choiceready/",
+  "old": "<p class=\"small\">For Wisconsin private schools in the Choice programs<br><span class=\"status pilot\">Accepting pilot partners</span></p>",
+  "new": "<p class=\"small\">For Wisconsin private schools in the Choice programs<br><span class=\"status pilot\">Accepting paid pilot partners</span></p>",
+  "n": 0
  }
 ]
