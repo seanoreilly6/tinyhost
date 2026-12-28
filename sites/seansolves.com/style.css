@@ -1,16 +1,24 @@
 @font-face { font-family: Newsreader; src: url(/fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 @font-face { font-family: Franklin; src: url(/fonts/libre-franklin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter"; src: url(/fonts/inter.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Sans"; src: url(/fonts/source-sans-3.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url(/fonts/work-sans.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Lora"; src: url(/fonts/lora.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Source Serif"; src: url(/fonts/source-serif-4.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Fraunces"; src: url(/fonts/fraunces.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Nunito Sans"; src: url(/fonts/nunito-sans.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Oswald"; src: url(/fonts/oswald.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
 
 /* Color roles: paper and sage for ground, evergreen for actions, rust only for the joining lines and focus. */
-:root { --paper: #F7F5EE; --ink: #222B27; --green: #21483D; --sage: #CBD8CF; --rust: #BB603A; --line: #cdd2c7; --serif: Newsreader, Georgia, serif; --pad: clamp(2.75rem, 5.5vw, 4.75rem); }
+:root { --paper: #F7F5EE; --ink: #222B27; --green: #21483D; --sage: #CBD8CF; --rust: #BB603A; --line: #cdd2c7; --serif: Newsreader, Georgia, serif; --body: Franklin, system-ui, sans-serif; --size: 1; --head: 1; --round: .25rem; --wide: 72rem; --pad: clamp(2.75rem, 5.5vw, 4.75rem); }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 5rem; }
-body { margin: 0; font: 1.0625rem/1.6 Franklin, system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+body { margin: 0; font: calc(1.0625rem * var(--size))/1.6 var(--body); color: var(--ink); background: var(--paper); }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0 0 .9rem; text-wrap: balance; }
-h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.04; letter-spacing: -.025em; }
-h2 { font-size: clamp(1.75rem, 3vw, 2.45rem); line-height: 1.12; letter-spacing: -.018em; }
-h3 { font-size: clamp(1.3rem, 1.8vw, 1.5rem); line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4rem; }
+h1 { font-size: calc(clamp(2.2rem, 4.4vw, 3.4rem) * var(--head)); line-height: 1.04; letter-spacing: -.025em; }
+h2 { font-size: calc(clamp(1.75rem, 3vw, 2.45rem) * var(--head)); line-height: 1.12; letter-spacing: -.018em; }
+h3 { font-size: calc(clamp(1.3rem, 1.8vw, 1.5rem) * var(--head)); line-height: 1.2; letter-spacing: -.01em; margin-bottom: .4rem; }
 p { margin: 0 0 1rem; max-width: 38rem; }
 p:last-child { margin-bottom: 0; }
 ul { padding-left: 1.2rem; margin: 0 0 1rem; } li { margin: .3rem 0; }
@@ -18,7 +26,7 @@ ul { padding-left: 1.2rem; margin: 0 0 1rem; } li { margin: .3rem 0; }
 a { color: var(--green); text-underline-offset: .2em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
 :focus-visible { outline: 3px solid var(--rust); outline-offset: 3px; border-radius: 2px; }
-.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+.wrap { max-width: var(--wide); margin: 0 auto; padding: 0 1.25rem; }
 .band { padding: var(--pad) 0; }
 .band.near { padding-top: 0; }
 .sage { background: var(--sage); }
@@ -32,8 +40,8 @@ a:hover { text-decoration-thickness: 2px; }
 .skip { position: absolute; left: -99rem; }
 .skip:focus { left: 1rem; top: 1rem; z-index: 9; background: var(--paper); padding: .75rem; }
 
-.btn { display: inline-block; font: inherit; font-weight: 600; line-height: 1.3; background: var(--green); color: var(--paper); border: 2px solid var(--green); border-radius: .25rem; padding: .7rem 1.2rem; margin: .3rem .5rem .3rem 0; text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
-.btn:hover { background: #17352d; }
+.btn { display: inline-block; font: inherit; font-weight: 600; line-height: 1.3; background: var(--green); color: var(--paper); border: 2px solid var(--green); border-radius: var(--round); padding: .7rem 1.2rem; margin: .3rem .5rem .3rem 0; text-decoration: none; cursor: pointer; transition: background .15s, color .15s; }
+.btn:hover { filter: brightness(.85); }
 .btn.line { background: none; color: var(--green); }
 .btn.line:hover { background: var(--green); color: var(--paper); }
 .dark .btn { background: var(--paper); color: var(--green); border-color: var(--paper); }
@@ -107,7 +115,7 @@ th, td { text-align: left; vertical-align: top; padding: .8rem 1.5rem .8rem 0; b
 
 .faq details, .fold { border-bottom: 1px solid var(--line); }
 .faq summary, .fold summary { font: 500 1.25rem/1.3 var(--serif); padding: .85rem 2rem .85rem 0; cursor: pointer; list-style: none; position: relative; } .faq summary::-webkit-details-marker, .fold summary::-webkit-details-marker { display: none; }
-.faq summary::after, .fold summary::after { content: "+"; position: absolute; right: .25rem; top: .6rem; font: 400 1.6rem/1.2 Franklin, sans-serif; } .faq [open] > summary::after, .fold[open] > summary::after { content: "–"; }
+.faq summary::after, .fold summary::after { content: "+"; position: absolute; right: .25rem; top: .6rem; font: 400 1.6rem/1.2 var(--body); } .faq [open] > summary::after, .fold[open] > summary::after { content: "–"; }
 .faq summary:hover, .fold summary:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .faq details p { padding-bottom: 1rem; }
 
@@ -123,7 +131,7 @@ textarea { min-height: 7rem; resize: vertical; }
 
 footer { background: var(--ink); color: var(--paper); padding: 3rem 0 2rem; }
 footer a, footer .brand { color: var(--paper); } footer li a { display: inline-block; padding: .3rem 0; }
-footer h2 { font: 700 1.0625rem Franklin, system-ui, sans-serif; letter-spacing: 0; margin-bottom: .4rem; } footer .brand { padding-top: 0; }
+footer h2 { font: 700 1.0625rem var(--body); letter-spacing: 0; margin-bottom: .4rem; } footer .brand { padding-top: 0; }
 
 @media (min-width: 40rem) {
   .two { grid-template-columns: 1fr 1fr; } .three { grid-template-columns: repeat(3, 1fr); }
@@ -156,3 +164,15 @@ footer h2 { font: 700 1.0625rem Franklin, system-ui, sans-serif; letter-spacing:
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 @media print { .top, footer { display: none; } }
 @media (max-width: 21.99rem) { .top .brand svg { display: none; } }
+
+/* Slideshow */
+.slides { min-width: 0; } .track { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding: 2px; } .slide .shot { box-shadow: none; } .slide .shot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
+.slide figcaption { min-height: 3em; max-width: none; } .slide figcaption a { font-weight: 600; }
+.slides-bar { display: flex; align-items: center; gap: .5rem; margin-top: .25rem; } .slides-bar button { font: inherit; font-weight: 600; min-width: 2.75rem; min-height: 2.75rem; background: none; border: 1px solid var(--line); border-radius: var(--round); color: inherit; cursor: pointer; } .slides-bar button:hover { border-color: currentColor; } .slides-bar span { min-width: 4rem; text-align: center; font-variant-numeric: tabular-nums; } .slides-bar .play { margin-left: auto; padding: 0 .9rem; }
+
+/* Pieces the editor can add */
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--round); padding: 1.5rem; color: var(--ink); } .cols.four { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }
+blockquote { margin: 0; padding-left: 1.25rem; border-left: 1px solid currentColor; font: 500 clamp(1.3rem, 2.4vw, 1.8rem)/1.35 var(--serif); } hr { border: 0; border-top: 1px solid var(--line); margin: 2rem 0; } .space { height: 3rem; }
+.video { position: relative; aspect-ratio: 16 / 9; } .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: var(--round); }
+@media (max-width: 39.99rem) { .no-phone { display: none !important; } } @media (min-width: 40rem) { .only-phone { display: none !important; } }
