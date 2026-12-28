@@ -4,12 +4,12 @@
 	}
 }
 
-# Any domain with a folder in /srv/sites is served, with automatic HTTPS.
+# Any domain with a folder in sites/ is served, with automatic HTTPS.
 https:// {
 	tls {
 		on_demand
 	}
-	root * /srv/sites/{host}/current
+	root * /srv/tinyhost/sites/{host}
 	encode gzip
 	file_server
 }
@@ -17,8 +17,8 @@ https:// {
 # Only get certificates for domains we actually host.
 http://localhost:5555 {
 	bind 127.0.0.1
-	root * /srv/sites
-	@hosted file /{query.domain}/current/
+	root * /srv/tinyhost/sites
+	@hosted file /{query.domain}/
 	respond @hosted 200
 	respond 404
 }
