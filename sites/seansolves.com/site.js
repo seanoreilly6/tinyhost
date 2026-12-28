@@ -27,8 +27,8 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('.slides').forEach(box => {
     const track = box.querySelector('.track'), slides = $$('.slide', track), n = slides.length; if (n < 2) return;
     const secs = +box.dataset.seconds || 5; let at = 0, on = !calm && box.dataset.seconds !== '0', held = false, seen = true, timer;
-    const play = document.createElement('button'); play.type = 'button'; play.className = 'play'; // shows only when reached with a keyboard
-    const draw = () => { play.textContent = on ? 'Pause the slides' : 'Play the slides'; slides.forEach((s, i) => { s.inert = i !== at; }); };
+    const play = document.createElement('button'); play.type = 'button'; play.className = 'play';
+    const draw = () => { play.innerHTML = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${on ? 'M3 2h2v8H3zM7 2h2v8H7z' : 'M3 1.5l7 4.5-7 4.5z'}" fill="currentColor"/></svg>`; play.setAttribute('aria-label', on ? 'Pause the slides' : 'Play the slides'); slides.forEach((s, i) => { s.inert = i !== at; }); };
     const go = i => { at = (i + n) % n; track.scrollTo({ left: slides[at].offsetLeft - slides[0].offsetLeft, behavior: calm ? 'auto' : 'smooth' }); draw(); };
     const tick = () => { clearInterval(timer); if (on) timer = setInterval(() => { if (!held && seen && !document.hidden) go(at + 1); }, secs * 1000); };
     const stop = () => { on = false; tick(); draw(); };
