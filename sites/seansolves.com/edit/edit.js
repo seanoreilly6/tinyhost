@@ -104,7 +104,7 @@
   });
   // Shows a new picture before it's saved, without changing what gets saved.
   const show = a => { const i = a.querySelector('img'), u = fresh.get(i?.getAttribute('src')); if (u) i.style.content = `url(${u})`; };
-  const out = el => clean(el).replace(/ class="([^"]*?) ?ss-on"/, (_, c) => c ? ` class="${c}"` : '').replace(/ style="content:[^"]*"/, '');
+  const out = el => clean(el).replace(/ class="([^"]*?) ?ss-on"/, (_, c) => c ? ` class="${c}"` : '').replace(/ style="content:[^"]*"/, '').replace(/ style=""/g, '');
 
   // ---- What changed
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
