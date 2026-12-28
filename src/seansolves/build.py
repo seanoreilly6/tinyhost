@@ -23,7 +23,7 @@ def join(parts, result):
 
 def img(name, alt, eager=False):
     w, h = Image.open(OUT / f"img/{name}.webp").size
-    return f'<img src="/img/{name}.webp" width="{w}" height="{h}" alt="{html.escape(alt)}"{" fetchpriority=high" if eager else " loading=lazy"}>'
+    return f'<img src="/img/{name}.webp" width="{w}" height="{h}" alt="{html.escape(alt).replace("&#x27;", chr(39))}"{' fetchpriority="high"' if eager else ' loading="lazy"'}>'
 
 def shot(name, alt, cap="", eager=False, phone=False):
     """A picture that opens larger. The caption says what to notice."""
@@ -84,6 +84,20 @@ document.addEventListener('click', e => { const a = e.target.closest('a.shot'); 
   const d = document.createElement('dialog'), i = a.querySelector('img').cloneNode(); i.removeAttribute('loading'); d.setAttribute('aria-label', 'Larger picture'); d.innerHTML = '<form method="dialog"><button class="btn">Close</button></form>'; d.append(i); document.body.append(d);
   d.addEventListener('click', x => { if (x.target === d) d.close(); }); d.addEventListener('close', () => { d.remove(); a.focus(); }); d.showModal(); });'''
 
+EDITS = json.loads((HERE / "edits.json").read_text()) if (HERE / "edits.json").exists() else []
+
+def with_edits(path, text):
+    """Puts Sean's own changes, made at seansolves.com/edit/, back on top of a freshly built page."""
+    for e in EDITS:
+        if e["page"] != path: continue
+        at = -1
+        for _ in range(e["n"] + 1):
+            at = text.find(e["old"], at + 1)
+            if at < 0: break
+        if at < 0: print(f'!! {path or "home"}: an edit no longer fits. Sean wrote: {e["new"][:150]}')
+        else: text = text[:at] + e["new"] + text[at + len(e["old"]):]
+    return text
+
 def page(path, title, desc, body, ld=None, image="home", script=""):
     url = f"{SITE}/{path}"
     data = "".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld or [])
@@ -92,7 +106,7 @@ def page(path, title, desc, body, ld=None, image="home", script=""):
     title, desc = quotes(title), quotes(desc)
     body = re.sub(r'<script.*?</script>|<[^>]+>|[^<]+', lambda m: m[0] if m[0][0] == '<' else quotes(m[0]), body, flags=re.S)
     body = re.sub(r'<div class="scroll".*?</table>', stack, body, flags=re.S)
-    f.write_text(f'''<!doctype html>
+    f.write_text(with_edits(path, f'''<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -122,7 +136,7 @@ def page(path, title, desc, body, ld=None, image="home", script=""):
 </script>
 </body>
 </html>
-''')
+'''))
     pages.append(url)
 
 def quotes(t):
