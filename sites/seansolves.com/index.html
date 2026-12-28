@@ -12,9 +12,22 @@
   * { box-sizing: border-box; }
   body { margin: 0; font: 1.125rem/1.55 "Source Sans 3", system-ui, sans-serif; color: var(--walnut); background: var(--page); }
   .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
-  h1, h2, .name { font-family: "Zilla Slab", Rockwell, Georgia, serif; font-weight: 600; line-height: 1.08; margin: 0; text-wrap: balance; }
-  header { background: var(--shirt); padding: 1.5rem 0 4.5rem; }
-  .name { font-size: 1.5rem; margin-bottom: 4rem; }
+  h1, h2, h3, .name { font-family: "Zilla Slab", Rockwell, Georgia, serif; font-weight: 600; line-height: 1.08; margin: 0; text-wrap: balance; }
+  header { background: var(--shirt); padding: 4rem 0 4.5rem; }
+  html { scroll-padding-top: 5rem; }
+  nav { background: var(--shirt); position: sticky; top: 0; z-index: 1; border-bottom: 1px solid #8fadc7; }
+  nav .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 .5rem; }
+  nav a, summary { color: inherit; text-decoration: none; padding: .7rem 0; cursor: pointer; }
+  nav a:hover, summary:hover { text-decoration: underline; }
+  .name { font-size: 1.5rem; width: 100%; }
+  nav .name { padding-bottom: 0; }
+  .menu { position: absolute; left: 0; right: 0; top: 100%; background: var(--page); border-bottom: 1px solid #cdbfa5; box-shadow: 0 10px 20px #0002;
+          display: grid; gap: .5rem 2.5rem; padding: 1.25rem max(1.5rem, calc((100vw - 65rem) / 2)); max-height: calc(100vh - 6rem); overflow: auto; }
+  .menu p { font-weight: 700; margin: 0; padding-bottom: .25rem; border-bottom: 1px solid #cdbfa5; }
+  .menu a { display: block; padding: .5rem 0; font-weight: 600; }
+  .menu span { display: block; font-weight: 400; font-size: 1rem; }
+  summary:focus-visible { outline: 3px solid var(--walnut); outline-offset: 3px; }
+  .group { font-size: 1.5rem; background: var(--oat); margin: 3rem 0 0; padding: .6rem 1rem; }
   h1 { font-size: clamp(2.75rem, 8vw, 4.25rem); }
   header p { font-size: 1.25rem; max-width: 32rem; }
   .button { display: inline-block; margin-top: .5rem; padding: .8rem 1.4rem; border-radius: .3rem; font-weight: 600;
@@ -22,9 +35,9 @@
   .button:hover { background: #f08a45; }
   a:focus-visible { outline: 3px solid var(--walnut); outline-offset: 3px; }
   article { display: grid; gap: .75rem 3rem; padding: 2.75rem 0; border-bottom: 1px solid #cdbfa5; }
-  article:last-child { border: 0; }
-  h2 { font-size: clamp(1.9rem, 5vw, 2.5rem); }
-  h2 span { display: block; font: 400 1.125rem "Source Sans 3", system-ui, sans-serif; margin-bottom: .3rem; }
+  article:last-child, article:has(+ .group) { border: 0; }
+  h2, h3 { font-size: clamp(1.9rem, 5vw, 2.5rem); }
+  h3 span { display: block; font: 400 1.125rem "Source Sans 3", system-ui, sans-serif; margin-bottom: .3rem; }
   article p { margin: 0 0 1rem; }
   ul { margin: 0; padding-left: 1.2rem; }
   .try { margin: 1rem 0 0; }
@@ -33,22 +46,42 @@
   footer a:focus-visible { outline-color: #fff8ea; }
   small { display: block; margin-top: 3rem; font-size: .9rem; color: var(--oat); }
   @media (min-width: 48rem) {
+    html { scroll-padding-top: 4rem; }
+    nav .wrap { gap: 0 1.5rem; }
+    .name { width: auto; margin-right: auto; }
+    nav .name { padding-bottom: .7rem; }
+    .menu { grid-template-columns: repeat(3, 1fr); }
     article { grid-template-columns: 5fr 7fr; }
   }
 </style>
 </head>
-<body>
+<body id="top">
+
+<nav><div class="wrap">
+  <a class="name" href="#top">Sean Solves</a>
+  <details>
+    <summary>Tools</summary>
+    <div class="menu">
+        <div><p>Compliance</p><a href="#choiceready">ChoiceReady<span>Choice applications</span></a><a href="#compliance">Compliance Tracker<span>Deadlines and requirements</span></a></div>
+        <div><p>Students</p><a href="#attendance">Attendance<span>Absences and letters home</span></a><a href="#pbis">PBIS Tool<span>Recognition and behavior support</span></a><a href="#act-prep">ACT Prep<span>Short daily practice</span></a></div>
+        <div><p>Teams and programs</p><a href="#team-skills">Team Skills Alignment<span>Who should do what</span></a><a href="#groundtruth">Groundtruth<span>Impact evaluation</span></a></div>
+    </div>
+  </details>
+  <a href="#websites">Websites</a>
+  <a href="#consulting">Consulting</a>
+  <a href="#contact">Contact</a>
+</div></nav>
 
 <header><div class="wrap">
-  <p class="name">Sean Solves</p>
   <h1>Less busywork. More mission.</h1>
   <p>Sean builds simple tools and websites for schools and nonprofits, so people can spend their time on people.</p>
   <a class="button" href="mailto:hello@seansolves.com">Tell Sean the problem</a>
 </div></header>
 
 <main class="wrap">
-  <article>
-    <h2><span>Sean solves</span>Choice applications</h2>
+  <h2 class="group">Compliance</h2>
+  <article id="choiceready">
+    <h3><span>Sean solves</span>Choice applications</h3>
     <div>
       <p><b>ChoiceReady</b> takes Wisconsin Parental Choice applications from first document to audit package.</p>
       <ul>
@@ -60,9 +93,8 @@
       <p class="try"><a href="demos/choiceready/">Try the ChoiceReady demo</a></p>
     </div>
   </article>
-
-  <article>
-    <h2><span>Sean solves</span>Compliance deadlines</h2>
+  <article id="compliance">
+    <h3><span>Sean solves</span>Compliance deadlines</h3>
     <div>
       <p><b>Compliance Tracker</b> puts a Wisconsin private school's requirements in one place, so nobody has to carry them around in their head.</p>
       <ul>
@@ -73,21 +105,21 @@
       <p class="try"><a href="demos/compliance/">Try the Compliance Tracker demo</a></p>
     </div>
   </article>
-
-  <article>
-    <h2><span>Sean solves</span>ACT practice</h2>
+  <h2 class="group">Students</h2>
+  <article id="attendance">
+    <h3><span>Sean solves</span>Attendance</h3>
     <div>
-      <p><b>ACT Prep</b> gives each student short practice on the skills they need most. Now taking early interest from schools.</p>
+      <p><b>Attendance</b> shows who is missing school and helps you reach the family early.</p>
       <ul>
-        <li>A short diagnostic, then practice in 5, 15 or 30 minutes</li>
-        <li>Hints, and feedback that explains the mistake</li>
+        <li>Start with the whole school and tap down to one student</li>
+        <li>Letters home drafted for you, in English or Spanish</li>
+        <li>A person reads and sends every letter</li>
       </ul>
-      <p class="try"><a href="demos/act-prep/">Try the ACT Prep demo</a></p>
+      <p class="try"><a href="demos/attendance/">Try the Attendance demo</a></p>
     </div>
   </article>
-
-  <article>
-    <h2><span>Sean solves</span>Behavior support</h2>
+  <article id="pbis">
+    <h3><span>Sean solves</span>Behavior support</h3>
     <div>
       <p><b>PBIS Tool</b> keeps recognition, concerns, referrals and support plans together. Now taking early interest from schools.</p>
       <ul>
@@ -98,22 +130,20 @@
       <p class="try"><a href="demos/pbis/">Try the PBIS Tool demo</a></p>
     </div>
   </article>
-
-  <article>
-    <h2><span>Sean solves</span>Proving it works</h2>
+  <article id="act-prep">
+    <h3><span>Sean solves</span>ACT practice</h3>
     <div>
-      <p><b>Groundtruth</b> is impact evaluation for organizations without an evaluation department.</p>
+      <p><b>ACT Prep</b> gives each student short practice on the skills they need most. Now taking early interest from schools.</p>
       <ul>
-        <li>Builds a sound survey with you, step by step</li>
-        <li>Exports it to free collection tools like KoBoToolbox and ODK</li>
-        <li>Reads the results back in plain language, without overclaiming</li>
+        <li>A short diagnostic, then practice in 5, 15 or 30 minutes</li>
+        <li>Hints, and feedback that explains the mistake</li>
       </ul>
-      <p class="try"><a href="demos/groundtruth/">Try the Groundtruth demo</a></p>
+      <p class="try"><a href="demos/act-prep/">Try the ACT Prep demo</a></p>
     </div>
   </article>
-
-  <article>
-    <h2><span>Sean solves</span>Who should do what</h2>
+  <h2 class="group">Teams and programs</h2>
+  <article id="team-skills">
+    <h3><span>Sean solves</span>Who should do what</h3>
     <div>
       <p><b>Team Skills Alignment</b> helps leaders organize work around people's strengths instead of their titles.</p>
       <ul>
@@ -124,20 +154,30 @@
       <p class="try"><a href="demos/team-skills/">Try the Team Skills Alignment demo</a></p>
     </div>
   </article>
-
-  <article>
-    <h2><span>Sean solves</span>Websites</h2>
+  <article id="groundtruth">
+    <h3><span>Sean solves</span>Proving it works</h3>
+    <div>
+      <p><b>Groundtruth</b> is impact evaluation for organizations without an evaluation department.</p>
+      <ul>
+        <li>Builds a sound survey with you, step by step</li>
+        <li>Exports it to free collection tools like KoBoToolbox and ODK</li>
+        <li>Reads the results back in plain language, without overclaiming</li>
+      </ul>
+      <p class="try"><a href="demos/groundtruth/">Try the Groundtruth demo</a></p>
+    </div>
+  </article>
+  <h2 class="group">Services</h2>
+  <article id="websites">
+    <h3><span>Sean solves</span>Websites</h3>
     <div>
       <p>A clear, fast website, built and hosted for you. Send changes by email and they get made. No dashboard to learn.</p>
     </div>
   </article>
-
-  <article>
-    <h2><span>Sean solves</span>Everything else</h2>
+  <article id="consulting">
+    <h3><span>Sean solves</span>Everything else</h3>
     <div>
       <p>Consulting starts with the problem, and sometimes the answer isn't new software. When it is, these are the kinds of tools Sean builds:</p>
       <ul>
-        <li><b>Attendance:</b> absence and tardy tracking, with letters home. <a href="demos/attendance/">Try the Attendance demo</a></li>
         <li><b>Student data:</b> test scores, grades and behavior in one place</li>
         <li><b>Admissions:</b> inquiries, follow-up and enrollment trends</li>
         <li><b>School comparison:</b> Wisconsin's public school data, easy to explore</li>
@@ -150,12 +190,18 @@
   </article>
 </main>
 
-<footer><div class="wrap">
+<footer id="contact"><div class="wrap">
   <h2>What's taking too long?</h2>
   <p>Describe it in a few sentences, or ask for a demo. And yes, he knows a name like Sean Solves is a lot of pressure.</p>
   <a class="button" href="mailto:hello@seansolves.com">hello@seansolves.com</a>
   <small>ACT is a registered trademark of ACT, Inc. Sean Solves is not affiliated with or endorsed by ACT, Inc. or the Wisconsin Department of Public Instruction.</small>
 </div></footer>
 
+<script>
+  // close the Tools menu after a choice, a click elsewhere, or Escape
+  const tools = document.querySelector('nav details');
+  document.addEventListener('click', e => { if (!e.target.closest('summary')) tools.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && tools.open) { tools.open = false; tools.querySelector('summary').focus(); } });
+</script>
 </body>
 </html>
