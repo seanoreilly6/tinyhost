@@ -12,3 +12,9 @@ Hosts static websites from this repo on one small server. No terminal needed.
    443 open, and paste `setup.sh` into the "user data" or "startup script" box.
    If this repo is private, first put a read-only GitHub token in its `REPO` line.
 2. Point your domain's DNS A record at the server's IP address.
+
+## seansolves.com
+
+The pages are built from `src/seansolves`. Edit the words in `content.py` or
+`build.py`, run `python3 src/seansolves/build.py`, and commit the result.
+`files.py` makes the downloads and `og.js` makes the sharing pictures.
