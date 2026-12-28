@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attendance demo | Sean Solves</title>
+<meta name="description" content="Start with the whole school, tap down to one student, and see what happens on its own each night.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600&display=swap">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header><p><a href="/">Sean Solves</a></p><h1>Attendance</h1><p>Start with the whole school, tap down to one student, and see what happens on its own each night.</p></header>
+<div class="sample">The students and numbers are made up. No letters are sent and nothing is saved. <button type="button" data-do="reset" class="link">Start over</button></div>
+<main tabindex="-1"></main>
+<footer><p>This is a simplified demo, so the real tool looks different and does more. <a href="mailto:hello@seansolves.com">Ask for a full walkthrough</a> at hello@seansolves.com.</p></footer>
+<script src="demo.js"></script>
+<script>
+const months = ['September', 'October', 'November', 'December'], monthDays = [20, 22, 18, 15], days = 75;
+const steps = [5, 10, 15]; // the counts where a letter is due
+const tracks = { absent: 'Days absent', late: 'Days late' };
+const sum = a => a.reduce((x, y) => x + y, 0);
+// name, homeroom, absences by month, days late, letters already sent, family's language, what tonight's update adds [absent, late]
+const kids = [
+  ['Maya Brooks', '6A', [1, 2, 3, 4], 2, ['absent5'], 'en', [1, 0]], ['Theo Lane', '6A', [0, 1, 1, 1], 6, [], 'en', [0, 0]], ['Ines Rivers', '6A', [0, 0, 1, 0], 0, [], 'es', [0, 0]],
+  ['Owen Parks', '6B', [1, 0, 0, 1], 1, [], 'en', [0, 0]], ['Zara Bell', '6B', [0, 1, 0, 0], 3, [], 'en', [0, 0]], ['Hugo Vega', '6B', [1, 1, 1, 0], 0, [], 'es', [0, 1]],
+  ['Caleb Stone', '7A', [0, 1, 1, 2], 4, [], 'en', [1, 0]], ['Lucia Prado', '7A', [2, 4, 4, 5], 3, ['absent5', 'absent10'], 'es', [0, 0]], ['Sam Wells', '7A', [0, 0, 0, 0], 1, [], 'en', [0, 0]],
+  ['Ruth Hale', '7B', [1, 1, 0, 0], 2, [], 'en', [0, 0]], ['Jonah Reed', '7B', [0, 0, 2, 1], 0, [], 'en', [0, 0]], ['Elena Cruz', '7B', [0, 1, 0, 0], 4, [], 'es', [0, 1]],
+  ['Noor Field', '8A', [0, 1, 0, 1], 8, ['late5'], 'en', [0, 1]], ['Eli Woods', '8A', [2, 1, 2, 1], 0, ['absent5'], 'en', [0, 0]], ['Tess Moon', '8A', [0, 0, 0, 1], 1, [], 'en', [0, 0]],
+  ['Mateo Luna', '8B', [0, 1, 0, 0], 2, [], 'es', [0, 0]], ['Ivy Banks', '8B', [1, 0, 1, 0], 0, [], 'en', [0, 0]], ['Cole Frost', '8B', [0, 0, 1, 0], 1, [], 'en', [0, 0]]
+].map(([name, room, by, late, sent, lang, next], i) => ({ i, name, first: name.split(' ')[0], grade: room[0], room, by, late, sent, lang, next }));
+
+const count = (k, t) => t === 'absent' ? sum(k.by) : k.late;
+// The highest step a student has reached, if its letter hasn't gone out yet
+const due = (k, t) => { const step = steps.filter(n => count(k, t) >= n).pop(); return step && !k.sent.includes(t + step) ? step : null; };
+const queue = s => s.kids.flatMap(k => Object.keys(tracks).map(t => ({ k, t, step: due(k, t) }))).filter(x => x.step);
+const rate = list => (100 - sum(list.map(k => sum(k.by))) / (list.length * days) * 100).toFixed(1);
+const letter = {
+  en: (k, t) => `<p>Dear family of ${k.name},</p><p>${k.name} has been ${t === 'absent' ? 'absent' : 'late'} ${count(k, t)} days this school year. We miss ${k.first} when the day starts without ${k.first}.</p><p>If something is getting in the way, please call the office. We would like to help.</p><p>Sample Academy</p>`,
+  es: (k, t) => `<p>Estimada familia de ${k.name}:</p><p>Este año escolar, ${k.name} ${t === 'absent' ? 'ha faltado' : 'ha llegado tarde'} ${count(k, t)} días. Extrañamos a ${k.first} cuando no está con nosotros.</p><p>Si hay algo que lo dificulta, por favor llame a la oficina. Queremos ayudar.</p><p>Sample Academy</p>`
+};
+
+demo({ tab: 'dash', at: '', id: null, lang: null, open: null, log: null, kids }, s => {
+  const q = queue(s), nav = tabs(s.tab === 'kid' ? 'dash' : s.tab, { dash: 'Dashboard', letters: `Letters (${q.length})`, auto: 'Automations' });
+  // where you are: school > grade > homeroom > student, each one a way back
+  const trail = (at, name) => { const parts = [['', 'Whole school'], ...(at ? [[at[0], 'Grade ' + at[0]]] : []), ...(at.length > 1 ? [[at, 'Homeroom ' + at]] : [])];
+    return `<nav class="row" aria-label="Where you are">${parts.map(([v, l], i) => i === parts.length - 1 && !name ? `<b style="padding:.55rem 0">${l}</b>` : btn('go:' + v, l) + '<span style="padding:.55rem 0" aria-hidden="true">›</span>').join('')}${name ? `<b style="padding:.55rem 0">${name}</b>` : ''}</nav>`; };
+
+  if (s.tab === 'kid') {
+    const k = s.kids[s.id];
+    return nav + trail(k.room, k.name) + `<h2>${k.name}</h2>
+      <div class="nums"><div><b>${rate([k])}%</b>Attendance</div><div><b>${count(k, 'absent')}</b>Days absent</div><div><b>${k.late}</b>Days late</div></div>
+      <h3>Days absent each month</h3>${months.map((m, i) => bar(m, k.by[i] / 6 * 100, k.by[i])).join('')}
+      <div class="cols" style="margin-top:1.5rem">${Object.entries(tracks).map(([t, v]) => `<div><h3>${v}: ${count(k, t)}</h3><div class="list">${steps.map(n => { const st = k.sent.includes(t + n) ? 'Sent' : due(k, t) === n ? 'Due' : count(k, t) >= n ? 'Passed' : 'Not reached'; return `<div class="item"><span>Letter at ${n} days</span><span class="tag ${st === 'Sent' ? 'done' : st === 'Due' ? 'late' : ''}">${st}</span></div>`; }).join('')}</div></div>`).join('')}</div>
+      ${due(k, 'absent') || due(k, 'late') ? btn(`read:${k.i}${due(k, 'absent') ? 'absent' : 'late'}`, `Read ${k.first}'s letter`, 'go') : ''}`;
+  }
+  if (s.tab === 'letters') {
+    const x = q.find(x => x.k.i + x.t === s.open) || q[0];
+    if (!x) return nav + `<h2>No letters waiting</h2><p>${s.log ? 'Everyone who reached a step has been written to.' : 'Run the nightly update to see new ones appear.'}</p>${s.log ? btn('go:', 'Back to the dashboard', 'go') : btn('tab:auto', 'Go to automations', 'go')}`;
+    const lang = s.lang || x.k.lang;
+    return nav + `<h2>${q.length} ${q.length === 1 ? 'letter' : 'letters'} ready to read</h2><p>Each one was drafted for you in the family's language. A person reads and sends it. Nothing goes out on its own.</p>
+      <div class="cols"><div class="list">${q.map(y => btn(`read:${y.k.i}${y.t}`, `<span><b>${y.k.name}</b><small>${tracks[y.t]}: reached ${y.step}</small></span><span>${y === x ? 'Open' : 'Read'}</span>`, 'item', `style="padding:.8rem" ${y === x ? 'aria-pressed="true"' : ''}`)).join('')}</div>
+      <div><div class="row">${btn('lang:en', 'English', '', `aria-pressed="${lang === 'en'}"`)}${btn('lang:es', 'Español', '', `aria-pressed="${lang === 'es'}"`)}</div>
+      <div class="paper" lang="${lang}">${letter[lang](x.k, x.t)}</div><p style="margin-top:1rem">${btn(`send:${x.k.i}:${x.t}:${x.step}`, 'Send sample letter', 'go')}</p></div></div>`;
+  }
+  if (s.tab === 'auto') {
+    const l = s.log, row = (when, what, more, done) => `<div class="item"><span><b>${what}</b><small>${more}</small></span><span class="tag ${done ? 'done' : ''}">${done ? 'Done' : when}</span></div>`;
+    return nav + `<h2>What runs on its own</h2><div class="list" role="status">
+      ${row('Every night', 'Bring in attendance', l ? `${l.absent} new absences and ${l.late} late arrivals from the student system` : "Reads the school's student system, so nobody types it twice", l)}
+      ${row('Every night', "Check every student's count", l ? `${l.checked} students checked, ${l.fresh.length} reached a new step` : 'Looks for anyone who reached 5, 10 or 15 days', l)}
+      ${row('Every night', 'Draft the letters', l ? `${l.fresh.length} drafted, for ${l.fresh.join(' and ')}` : "Uses the family's language and never repeats a letter", l)}
+      ${row('Every morning', 'Email the summary', l ? 'Ready for school leaders, shown below' : 'A short note to school leaders before the day starts', l)}</div>
+      ${l ? `<div class="paper" style="margin-bottom:1.5rem;max-width:40rem"><h3>Good morning! Here's attendance.</h3><p>The school is at ${l.rate}% for the year. ${l.fresh.length} new letters are waiting: ${l.fresh.join(' and ')}.</p><p style="margin:0">Grade ${l.low} has the lowest attendance right now.</p></div><div class="row">${btn('tab:letters', 'Read the new letters', 'go')}${btn('go:', 'See the dashboard')}</div>` : btn('night', "Run tonight's update", 'go')}
+      <h2 style="margin-top:2rem">What waits for a person</h2><ul><li>Reading each letter and deciding to send it</li><li>Calling a family</li><li>Setting which counts lead to a letter</li></ul>`;
+  }
+
+  // the dashboard, at whichever level is open
+  const here = s.kids.filter(k => k.room.startsWith(s.at)), waiting = q.filter(x => here.includes(x.k)).length;
+  const groups = [...new Set(here.map(k => s.at ? k.room : k.grade))];
+  return nav + trail(s.at) + `<div class="nums"><div><b>${rate(here)}%</b>Attendance this year</div><div><b>${here.filter(k => count(k, 'absent') >= 10).length}</b>Absent 10 or more days</div><div><b>${waiting}</b>Letters due</div></div>` +
+    (s.at.length < 2 ? `<h2>By ${s.at ? 'homeroom' : 'grade'}</h2><p>Tap one to look closer.</p><div class="list">${groups.map(g => { const r = rate(here.filter(k => k.room.startsWith(g))); return btn('go:' + g, `<span class="bar" style="margin:0">${s.at ? 'Homeroom' : 'Grade'} ${g}: <b>${r}%</b><i style="--w:${r}%"></i></span><span aria-hidden="true">›</span>`, 'item'); }).join('')}</div>`
+      : `<h2>Students in ${s.at}</h2><p>Tap a student for the full picture.</p><div class="list">${[...here].sort((a, b) => count(b, 'absent') - count(a, 'absent')).map(k => btn('kid:' + k.i, `<span><b>${k.name}</b><small>Absent ${count(k, 'absent')}, late ${k.late}</small></span>${due(k, 'absent') || due(k, 'late') ? '<span class="tag late">Letter due</span>' : '<span aria-hidden="true">›</span>'}`, 'item')).join('')}</div>`) +
+    `<h3>Attendance by month</h3>${months.map((m, i) => bar(m, (100 - sum(here.map(k => k.by[i])) / (here.length * monthDays[i]) * 100).toFixed(1))).join('')}`;
+}, {
+  go(s, at) { s.at = at; s.tab = 'dash'; }, kid(s, i) { s.id = +i; s.at = s.kids[i].room; s.tab = 'kid'; },
+  lang(s, l) { s.lang = l; }, read(s, x) { s.open = x; s.lang = null; s.tab = 'letters'; },
+  send(s, i, t, step) { s.kids[i].sent.push(t + step); s.open = s.lang = null; },
+  night(s) {
+    const before = queue(s).map(x => x.k.i + x.t + x.step);
+    s.kids.forEach(k => { k.by[3] += k.next[0]; k.late += k.next[1]; });
+    const grades = ['6', '7', '8'].sort((a, b) => rate(s.kids.filter(k => k.grade === a)) - rate(s.kids.filter(k => k.grade === b)));
+    s.log = { absent: sum(kids.map(k => k.next[0])), late: sum(kids.map(k => k.next[1])), checked: s.kids.length, rate: rate(s.kids), low: grades[0],
+      fresh: queue(s).filter(x => !before.includes(x.k.i + x.t + x.step)).map(x => x.k.name) };
+  }
+});
+</script>
+</body>
+</html>
