@@ -1,0 +1,9 @@
+{
+  "name": "shows",
+  "private": true,
+  "description": "The animated product scenes on seansolves.com. npm install, then npm run build.",
+  "type": "module",
+  "scripts": { "build": "node build.mjs", "typecheck": "tsc --noEmit -p ." },
+  "dependencies": { "lucide-react": "0.468.0", "react": "^18.3.1", "react-dom": "^18.3.1" },
+  "devDependencies": { "@types/react": "^18.3.1", "@types/react-dom": "^18.3.1", "esbuild": "^0.25.0", "typescript": "^5.6.3" }
+}

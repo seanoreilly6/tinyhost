@@ -26,13 +26,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   $$('.slides').forEach(box => {
     const track = box.querySelector('.track'), slides = $$('.slide', track), n = slides.length; if (n < 2) return;
-    const secs = +box.dataset.seconds || 5; let at = 0, on = !calm && box.dataset.seconds !== '0', held = false, seen = true, timer;
+    const secs = +box.dataset.seconds || 5; let at = 0, on = !calm && box.dataset.seconds !== '0', held = false, seen = true, paused = calm, timer;
     const play = document.createElement('button'); play.type = 'button'; play.className = 'play';
-    const draw = () => { play.innerHTML = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${on ? 'M3 2h2v8H3zM7 2h2v8H7z' : 'M3 1.5l7 4.5-7 4.5z'}" fill="currentColor"/></svg>`; play.setAttribute('aria-label', on ? 'Pause the slides' : 'Play the slides'); slides.forEach((s, i) => { s.inert = i !== at; }); };
+    const draw = () => { play.innerHTML = `<svg viewBox="0 0 12 12" aria-hidden="true"><path d="${paused ? 'M3 1.5l7 4.5-7 4.5z' : 'M3 2h2v8H3zM7 2h2v8H7z'}" fill="currentColor"/></svg>`; play.setAttribute('aria-label', paused ? 'Play the slides' : 'Pause the slides'); slides.forEach((s, i) => { s.inert = i !== at; }); };
     const go = i => { at = (i + n) % n; track.scrollTo({ left: slides[at].offsetLeft - slides[0].offsetLeft, behavior: calm ? 'auto' : 'smooth' }); draw(); };
-    const tick = () => { clearInterval(timer); if (on) timer = setInterval(() => { if (!held && seen && !document.hidden) go(at + 1); }, secs * 1000); };
+    const tick = () => { clearTimeout(timer); if (on) timer = setTimeout(() => { if (!held && seen && !document.hidden) go(at + 1); tick(); }, (+slides[at].dataset.seconds || secs) * 1000); };
     const stop = () => { on = false; tick(); draw(); };
-    play.onclick = () => { on = !on; tick(); draw(); };
+    play.onclick = () => { paused = !paused; on = !paused; box.dataset.paused = paused; tick(); draw(); }; // a swipe only stops the slides moving on
     box.addEventListener('mouseenter', () => { held = true; }); box.addEventListener('mouseleave', () => { held = false; });
     box.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) held = true; }); box.addEventListener('focusout', () => { held = false; });
     track.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') stop(); });

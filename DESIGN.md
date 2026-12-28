@@ -22,6 +22,7 @@ Tokens are at the top of `sites/seansolves.com/style.css`. Text is at least 15px
 - Home: headline, three ways in (a problem, a tool, something free), School Analytics as the flagship, problems beside the tools that came from them, one story with a few lines about Sean, one question.
 - Tools are grouped by what someone can do with them today: free now, available, pilot, in development. No counts in the text.
 - Say "illustrative data" for demos and "public data" for School Explorer.
+- Three pictures move (`src/shows`). They're drawn from the real screens, one thing happens in each, and each can be stopped. Don't animate anything else on the page.
 - The slideshow holds five slides and one small pause button. Sean asked for no row of controls.
 
 ## Layout

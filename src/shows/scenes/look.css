@@ -1,0 +1,17 @@
+/* The real tools' type: Roboto, with Roboto Condensed capitals for titles and labels. */
+@font-face { font-family: "Show Roboto"; src: url(/fonts/roboto-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Show Roboto"; src: url(/fonts/roboto-latin-500-normal.woff2) format("woff2"); font-weight: 500 600; font-display: swap; }
+@font-face { font-family: "Show Roboto"; src: url(/fonts/roboto-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+@font-face { font-family: "Show Condensed"; src: url(/fonts/roboto-condensed-latin-700-normal.woff2) format("woff2"); font-weight: 700; font-display: swap; }
+.look .ss-stage {
+  --ss-font: "Show Roboto", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --cond: "Show Condensed", "Roboto Condensed", "Arial Narrow", sans-serif;
+  --ss-text-strong: #0c0c0c; --ss-text: #55544f; --ss-text-faint: #6c6b66;
+  --ss-canvas: #f2f2f0; --ss-line: #dcdbd4; --ss-line-faint: #e8e7e2;
+  --ss-accent: #0c0c0c;
+  overflow: hidden; background: #cbd8cf;
+}
+.look .front { position: absolute; box-shadow: var(--ss-shadow-hero); }
+.look .cap { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; color: var(--ss-text-strong); white-space: nowrap; }
+.look .appbar { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 20px; background: #0c0c0c; flex: none; }
+.look .appbar .cap { color: #fff; font-size: 13px; letter-spacing: .14em; }

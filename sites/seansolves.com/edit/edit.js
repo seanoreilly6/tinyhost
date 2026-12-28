@@ -230,7 +230,7 @@
   const measure = p => new Promise(ok => { const i = new Image(); i.onload = () => ok({ p, w: i.naturalWidth, h: i.naturalHeight }); i.onerror = () => ok({ p, w: 0, h: 0 }); i.src = srcOf(p); });
   let after = null; const pick = then => { after = then; $('file').click(); };
   $('file').addEventListener('change', async () => { const l = [...$('file').files]; $('file').value = ''; if (!l.length) return; say('Getting your picture ready...', true); step(); const got = await upload(l); say(''); dress(); keep(); draw(); if (got.length) after?.(got); });
-  const setPic = (img, { p, w, h: hh }) => { const a = img.closest('a.shot'), old = img.getAttribute('src'); img.setAttribute('src', '/' + p); if (w) { img.setAttribute('width', w); img.setAttribute('height', hh); } img.removeAttribute('srcset'); if (a && a.getAttribute('href') === old) a.setAttribute('href', '/' + p); };
+  const setPic = (img, { p, w, h: hh }) => { const a = img.closest('a.shot'), old = img.getAttribute('src'); img.setAttribute('src', '/' + p); if (w) { img.setAttribute('width', w); img.setAttribute('height', hh); } img.removeAttribute('srcset'); img.closest('picture')?.querySelectorAll('source').forEach(x => x.remove()); a?.removeAttribute('data-show'); if (a && a.getAttribute('href') === old) a.setAttribute('href', '/' + p); };
   const pictureSheet = mode => {
     const use = async got => {
       if (mode === true && now) { const i = now.matches('img') ? now : now.querySelector('img'); change(() => { setPic(i, got[0]); i.alt = ''; }); altSheet(); }
