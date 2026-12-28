@@ -44,7 +44,7 @@
   const open = async p => {
     say('Opening...'); now = null; tools();
     const at = await head(); raw = await read(fileOf(p), at); page = p; pictures = new Map(); location.hash = '/' + p; $('which').value = p;
-    await new Promise(ok => { view.onload = ok; view.srcdoc = raw.replace(/<script\b[\s\S]*?<\/script>/g, '').replace('<head>', `<head><base href="${location.origin}/${p}">`); });
+    await new Promise(ok => { view.onload = ok; view.srcdoc = raw.replace(/<script\b[\s\S]*?<\/script>/g, '').replace('<head>', `<head><meta http-equiv="Content-Security-Policy" content="script-src 'none'"><base href="${location.origin}/${p}">`); });
     const d = view.contentDocument; blocks = [];
     const st = d.createElement('style'); st.textContent = '[data-ss]{cursor:text;outline:2px dashed transparent;outline-offset:3px}[data-ss]:hover{outline-color:#BB603A80}[data-ss]:focus,[data-ss].ss-on{outline:3px solid #BB603A!important}.top{display:none!important}a.shot[data-ss]{cursor:pointer}'; d.head.append(st);
     d.querySelectorAll('details').forEach(e => { e.open = !e.closest('header'); });
