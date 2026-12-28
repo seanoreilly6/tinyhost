@@ -3,41 +3,72 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sean Solves | Software, websites and consulting</title>
-<meta name="description" content="Practical software, websites and consulting for schools, nonprofits and small teams.">
+<title>Sean Solves | Less busywork. More mission.</title>
+<meta name="description" content="Simple tools, websites and consulting for schools and nonprofits, so people can spend their time on people.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Zilla+Slab:wght@600&display=swap">
 <style>
-  :root { --green: #12372a; --cream: #fbfada; --mint: #adbc9f; }
+  :root { --walnut: #2e1f16; --leather: #5c3a22; --shirt: #a9c3da; --orange: #e56f22; --page: #fffdf8; --oat: #eadfca; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 1.125rem/1.6 system-ui, sans-serif; color: var(--green); background: var(--cream); }
-  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
-  h1, h2 { line-height: 1.1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
-  a { color: inherit; }
-  header { background: var(--green); color: var(--cream); padding: 1.5rem 0 5rem; }
-  .name { font-weight: 700; margin: 0 0 5rem; }
-  h1 { font-size: clamp(2.5rem, 8vw, 4.75rem); max-width: 14ch; }
-  header p { max-width: 34rem; }
-  .button { display: inline-block; margin-top: 1rem; padding: .8rem 1.4rem; border-radius: .4rem; font-weight: 600;
-            text-decoration: none; background: var(--cream); color: var(--green); }
-  .button:hover { background: #fff; }
-  a:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
-  article { display: grid; gap: 1rem 3rem; padding: 3rem 0; border-bottom: 1px solid var(--mint); }
+  body { margin: 0; font: 1.125rem/1.55 "Source Sans 3", system-ui, sans-serif; color: var(--walnut); background: var(--page); }
+  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.5rem; }
+  h1, h2, .name { font-family: "Zilla Slab", Rockwell, Georgia, serif; font-weight: 600; line-height: 1.08; margin: 0; text-wrap: balance; }
+  header { background: var(--shirt); padding-top: 1.5rem; }
+  header .wrap { display: grid; gap: 2rem 3rem; }
+  .name { font-size: 1.5rem; }
+  h1 { font-size: clamp(2.75rem, 8vw, 4.25rem); }
+  header p { font-size: 1.25rem; max-width: 32rem; }
+  svg { display: block; width: 100%; }
+  .button { display: inline-block; margin-top: .5rem; padding: .8rem 1.4rem; border-radius: .3rem; font-weight: 600;
+            text-decoration: none; background: var(--orange); color: var(--walnut); }
+  .button:hover { background: #f08a45; }
+  a:focus-visible { outline: 3px solid var(--walnut); outline-offset: 3px; }
+  article { display: grid; gap: .75rem 3rem; padding: 2.75rem 0; border-bottom: 1px solid #cdbfa5; }
   article:last-child { border: 0; }
-  h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); }
-  h2 span { display: block; font-size: 1.125rem; font-weight: 400; letter-spacing: 0; margin-bottom: .4rem; }
+  h2 { font-size: clamp(1.9rem, 5vw, 2.5rem); }
+  h2 span { display: block; font: 400 1.125rem "Source Sans 3", system-ui, sans-serif; margin-bottom: .3rem; }
   article p { margin: 0 0 1rem; }
   ul { margin: 0; padding-left: 1.2rem; }
-  footer { background: var(--green); color: var(--cream); padding: 4rem 0 2rem; }
-  small { display: block; margin-top: 4rem; font-size: .875rem; color: var(--mint); }
-  @media (min-width: 48rem) { article { grid-template-columns: 5fr 7fr; } }
+  footer { background: var(--leather); color: #fff8ea; padding: 4rem 0 2rem; }
+  footer a:focus-visible { outline-color: #fff8ea; }
+  small { display: block; margin-top: 3rem; font-size: .9rem; color: var(--oat); }
+  @media (min-width: 48rem) {
+    article { grid-template-columns: 5fr 7fr; }
+    header .wrap { grid-template-columns: 1fr 1fr; align-items: end; }
+    .name { grid-column: 1 / -1; }
+    .intro { padding-bottom: 4rem; }
+  }
 </style>
 </head>
 <body>
 
 <header><div class="wrap">
   <p class="name">Sean Solves</p>
-  <h1>Bring the messy problem.</h1>
-  <p>Practical software, websites and consulting for schools, nonprofits and small teams.</p>
-  <a class="button" href="mailto:hello@seansolves.com">Tell Sean the problem</a>
+  <div class="intro">
+    <h1>Less busywork. More mission.</h1>
+    <p>Sean builds simple tools and websites for schools and nonprofits, so people can spend their time on people.</p>
+    <a class="button" href="mailto:hello@seansolves.com">Tell Sean the problem</a>
+  </div>
+  <svg viewBox="0 0 700 470" aria-hidden="true">
+<g>
+<!-- shirt -->
+<path d="M70 96 172 52 276 52 380 96 424 262 350 282 330 206V470H120V206L100 282 26 262z" fill="#3f6f94"/>
+<path d="M330 206V470H262L284 120z" fill="#33607f"/>
+<path d="M172 52Q224 84 276 52L262 112 224 86 186 112z" fill="#2a506c"/>
+<path d="M172 52 150 74 184 134 224 88zM276 52 298 74 264 134 224 88z" fill="#5a8bb0"/>
+<path d="M224 90V470" stroke="#2a506c" stroke-width="3"/>
+<g fill="#f2f7fb"><circle cx="234" cy="150" r="5"/><circle cx="234" cy="214" r="5"/><circle cx="234" cy="278" r="5"/><circle cx="234" cy="342" r="5"/><circle cx="168" cy="118" r="4"/><circle cx="280" cy="118" r="4"/></g>
+<path d="M262 176h52v50l-26 14-26-14z" fill="#3f6f94" stroke="#2a506c" stroke-width="2"/>
+<!-- belt -->
+<path d="M0 398H700V444H0z" fill="#5c3a22"/><path d="M0 432H700V444H0z" fill="#452a18"/>
+<path d="M0 405H700M0 427H700" stroke="#a5764d" stroke-width="2" stroke-dasharray="9 6"/>
+<rect x="188" y="384" width="74" height="74" rx="9" fill="none" stroke="#c09a48" stroke-width="12"/><path d="M189 389H261" stroke="#e6c77f" stroke-width="4"/><path d="M190 421H266" stroke="#c09a48" stroke-width="9" stroke-linecap="round"/>
+<!-- notebook -->
+<g transform="rotate(5 510 190)"><rect x="452" y="72" width="134" height="190" rx="8" fill="#2e1f16" opacity=".25" transform="translate(8 9)"/><rect x="452" y="72" width="134" height="190" rx="8" fill="#6d4528"/><path d="M460 72h14v190h-14a8 8 0 0 1-8-8V80a8 8 0 0 1 8-8z" fill="#4a2d1a"/><path d="M566 72V262" stroke="#3a2315" stroke-width="5"/>
+<rect x="606" y="92" width="11" height="140" rx="4" fill="#2e1f16"/><rect x="606" y="118" width="11" height="60" fill="#fffdf8"/><path d="M606 232h11l-5 20z" fill="#c09a48"/></g>
+<!-- sock -->
+<path d="M470 290h62v58q0 14 14 18l46 12q22 8 18 20H498q-28 0-28-30z" fill="#4b4036"/><path d="M466 284h70v20h-70z" fill="#e56f22"/><path d="M574 373l18 5q22 8 18 20h-40z" fill="#e56f22"/>
+</g></svg>
 </div></header>
 
 <main class="wrap">
@@ -57,7 +88,7 @@
   <article>
     <h2><span>Sean solves</span>Compliance deadlines</h2>
     <div>
-      <p><b>Compliance Tracker</b> puts a Wisconsin private school's requirements in one place, so they don't live in one person's head.</p>
+      <p><b>Compliance Tracker</b> puts a Wisconsin private school's requirements in one place, so nobody has to carry them around in their head.</p>
       <ul>
         <li>A calendar built around the programs your school is in</li>
         <li>Each requirement assigned to a person, with its status</li>
@@ -140,7 +171,7 @@
 
 <footer><div class="wrap">
   <h2>What's taking too long?</h2>
-  <p>Describe it in a few sentences, or ask for a demo.</p>
+  <p>Describe it in a few sentences, or ask for a demo. And yes, he knows a name like Sean Solves is a lot of pressure.</p>
   <a class="button" href="mailto:hello@seansolves.com">hello@seansolves.com</a>
   <small>ACT is a registered trademark of ACT, Inc. Sean Solves is not affiliated with or endorsed by ACT, Inc. or the Wisconsin Department of Public Instruction.</small>
 </div></footer>
