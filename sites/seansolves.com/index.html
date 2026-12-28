@@ -1,14 +1,150 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sean Solves</title>
+<title>Sean Solves | Software, websites and consulting</title>
+<meta name="description" content="Practical software, websites and consulting for schools, nonprofits and small teams.">
 <style>
-  body { margin: 0; min-height: 100vh; display: grid; place-content: center; padding: 2rem; box-sizing: border-box;
-         font-family: system-ui, sans-serif; background: #12372a; color: #fbfada; }
-  h1 { font-size: clamp(3rem, 12vw, 7rem); line-height: 1; margin: 0; }
-  p { font-size: 1.25rem; margin: 1.5rem 0 0; }
+  :root { --green: #12372a; --cream: #fbfada; --mint: #adbc9f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 1.125rem/1.6 system-ui, sans-serif; color: var(--green); background: var(--cream); }
+  .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.5rem; }
+  h1, h2 { line-height: 1.1; letter-spacing: -.02em; margin: 0; text-wrap: balance; }
+  a { color: inherit; }
+  header { background: var(--green); color: var(--cream); padding: 1.5rem 0 5rem; }
+  .name { font-weight: 700; margin: 0 0 5rem; }
+  h1 { font-size: clamp(2.5rem, 8vw, 4.75rem); max-width: 14ch; }
+  header p { max-width: 34rem; }
+  .button { display: inline-block; margin-top: 1rem; padding: .8rem 1.4rem; border-radius: .4rem; font-weight: 600;
+            text-decoration: none; background: var(--cream); color: var(--green); }
+  .button:hover { background: #fff; }
+  a:focus-visible { outline: 3px solid var(--mint); outline-offset: 3px; }
+  article { display: grid; gap: 1rem 3rem; padding: 3rem 0; border-bottom: 1px solid var(--mint); }
+  article:last-child { border: 0; }
+  h2 { font-size: clamp(1.75rem, 5vw, 2.5rem); }
+  h2 span { display: block; font-size: 1.125rem; font-weight: 400; letter-spacing: 0; margin-bottom: .4rem; }
+  article p { margin: 0 0 1rem; }
+  ul { margin: 0; padding-left: 1.2rem; }
+  footer { background: var(--green); color: var(--cream); padding: 4rem 0 2rem; }
+  small { display: block; margin-top: 4rem; font-size: .875rem; color: var(--mint); }
+  @media (min-width: 48rem) { article { grid-template-columns: 5fr 7fr; } }
 </style>
-<h1>Sean Solves.</h1>
-<p>Site coming soon.</p>
+</head>
+<body>
+
+<header><div class="wrap">
+  <p class="name">Sean Solves</p>
+  <h1>Bring the messy problem.</h1>
+  <p>Practical software, websites and consulting for schools, nonprofits and small teams.</p>
+  <a class="button" href="mailto:hello@seansolves.com">Tell Sean the problem</a>
+</div></header>
+
+<main class="wrap">
+  <article>
+    <h2><span>Sean solves</span>Choice applications</h2>
+    <div>
+      <p><b>ChoiceReady</b> takes Wisconsin Parental Choice applications from first document to audit package.</p>
+      <ul>
+        <li>Families send documents from their phone, in English or Spanish</li>
+        <li>Two people review every document independently</li>
+        <li>Home addresses are checked against school district maps</li>
+        <li>Audit files are put together for your CPA</li>
+      </ul>
+    </div>
+  </article>
+
+  <article>
+    <h2><span>Sean solves</span>Compliance deadlines</h2>
+    <div>
+      <p><b>Compliance Tracker</b> puts a Wisconsin private school's requirements in one place, so they don't live in one person's head.</p>
+      <ul>
+        <li>A calendar built around the programs your school is in</li>
+        <li>Each requirement assigned to a person, with its status</li>
+        <li>Links back to the official source for each rule</li>
+      </ul>
+    </div>
+  </article>
+
+  <article>
+    <h2><span>Sean solves</span>ACT practice</h2>
+    <div>
+      <p><b>ACT Prep</b> gives each student short practice on the skills they need most. Now taking early interest from schools.</p>
+      <ul>
+        <li>A short diagnostic, then practice in 5, 15 or 30 minutes</li>
+        <li>Hints, and feedback that explains the mistake</li>
+        <li>ACT-style questions written with AI and labeled that way</li>
+      </ul>
+    </div>
+  </article>
+
+  <article>
+    <h2><span>Sean solves</span>Behavior support</h2>
+    <div>
+      <p><b>PBIS Tool</b> keeps recognition, concerns, referrals and support plans together. Now taking early interest from schools.</p>
+      <ul>
+        <li>Quick for teachers to use from a phone</li>
+        <li>Check-in/check-out and progress for support plans</li>
+        <li>No student scores or rankings</li>
+      </ul>
+    </div>
+  </article>
+
+  <article>
+    <h2><span>Sean solves</span>Proving it works</h2>
+    <div>
+      <p><b>Groundtruth</b> is impact evaluation for organizations without an evaluation department.</p>
+      <ul>
+        <li>Builds a sound survey with you, step by step</li>
+        <li>Exports it to free collection tools like KoBoToolbox and ODK</li>
+        <li>Reads the results back in plain language, without overclaiming</li>
+      </ul>
+    </div>
+  </article>
+
+  <article>
+    <h2><span>Sean solves</span>Who should do what</h2>
+    <div>
+      <p><b>Team Skills Alignment</b> helps leaders organize work around people's strengths instead of their titles.</p>
+      <ul>
+        <li>A short assessment written around your team's real work</li>
+        <li>A personal strengths summary for each person</li>
+        <li>Leaders see strengths across the team, never the raw answers</li>
+      </ul>
+    </div>
+  </article>
+
+  <article>
+    <h2><span>Sean solves</span>Websites</h2>
+    <div>
+      <p>A clear, fast website, built and hosted for you. Send changes by email and they get made. No dashboard to learn.</p>
+    </div>
+  </article>
+
+  <article>
+    <h2><span>Sean solves</span>Everything else</h2>
+    <div>
+      <p>Consulting starts with the problem, and sometimes the answer isn't new software. When it is, these are the kinds of tools Sean builds:</p>
+      <ul>
+        <li><b>Attendance:</b> absence and tardy tracking, with letters home</li>
+        <li><b>Student data:</b> test scores, grades and behavior in one place</li>
+        <li><b>Admissions:</b> inquiries, follow-up and enrollment trends</li>
+        <li><b>School comparison:</b> Wisconsin's public school data, easy to explore</li>
+        <li><b>Budgets:</b> spending against plan, for each budget owner</li>
+        <li><b>Hiring:</b> applicants and open positions</li>
+        <li><b>Accreditation:</b> evidence organized by standard</li>
+        <li><b>Goals:</b> strategic plan progress, ready for the board</li>
+      </ul>
+    </div>
+  </article>
+</main>
+
+<footer><div class="wrap">
+  <h2>What's taking too long?</h2>
+  <p>Describe it in a few sentences, or ask for a demo.</p>
+  <a class="button" href="mailto:hello@seansolves.com">hello@seansolves.com</a>
+  <small>ACT is a registered trademark of ACT, Inc. Sean Solves is not affiliated with or endorsed by ACT, Inc. or the Wisconsin Department of Public Instruction.</small>
+</div></footer>
+
+</body>
 </html>

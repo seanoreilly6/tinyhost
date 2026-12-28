@@ -1,1 +1,1 @@
-seansolves.com
+seanore.com
