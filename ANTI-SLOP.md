@@ -12,7 +12,7 @@ The site should sound like Sean: plain, curious, a little dry, exact about what 
 
 - **Staged contrasts:** "It's not X. It's Y." State Y. Keep one when both halves are facts, as in "The report said who was absent. It didn't say who had called home."
 - **Tidy morals** at the end of a paragraph. Stop at the last fact.
-- **Two-part slogans** as headings. The home page has "Less busywork. More mission." because Sean likes it. Keep it, and don't add another.
+- **Two-part slogans** as headings. The home page has "Less busywork. More mission work." in Sean's own wording. Keep it, and don't add another.
 - **Threes** used for rhythm, and one-word steps like Plan, Ask, Count. Say who does what.
 - **Worn words:** real, honest, clear, plain, practical, simple, better, in one place. Fine once, tiring by the fifth.
 - **The same closing** on every page. Each page has its own next step.

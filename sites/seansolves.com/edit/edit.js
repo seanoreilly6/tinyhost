@@ -61,7 +61,7 @@
   // Safari only reports typing in a frame that allows scripts, so the frame does, and this stops the page's own.
   const QUIET = `<meta data-ed http-equiv="Content-Security-Policy" content="script-src 'none'">`;
   const show = (frame, html) => new Promise(ok => { frame.onload = ok; frame.srcdoc = html.replace('<head>', `<head>${frame === view ? QUIET : ''}<base data-ed href="${location.origin}/${page || ''}">`); });
-  const clean = root => { const c = root.cloneNode(true); c.querySelectorAll('[data-ed]').forEach(e => e.remove()); for (const e of [c, ...c.querySelectorAll('*')]) { if (e.dataset?.edOpen !== undefined) e.removeAttribute('open'); for (const a of [...e.attributes]) if (/^data-ed/.test(a.name) || a.name === 'contenteditable' || a.name === 'spellcheck' || (a.name === 'style' && !a.value.trim()) || (a.name === 'class' && !a.value.trim())) e.removeAttribute(a.name); } return c; };
+  const clean = root => { const c = root.cloneNode(true); c.querySelectorAll('[data-ed]').forEach(e => e.remove()); for (const e of [c, ...c.querySelectorAll('*')]) { if (e.dataset?.edOpen !== undefined) e.removeAttribute('open'); for (const a of [...e.attributes]) if (/^(data-ed|__)/.test(a.name) /* __: tags phone browsers add */ || a.name === 'contenteditable' || a.name === 'spellcheck' || (a.name === 'style' && !a.value.trim()) || (a.name === 'class' && !a.value.trim())) e.removeAttribute(a.name); } return c; };
   const source = () => '<!doctype html>\n' + clean(doc().documentElement).outerHTML.replace(/&nbsp;(?=\S)/g, ' ').replace(/\s*<\/body>\s*<\/html>$/, '\n</body></html>') + '\n';
   const open = async p => {
     if (page !== null && doc()?.body) take(); select(null); page = p; location.hash = '/' + p;

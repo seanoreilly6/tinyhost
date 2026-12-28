@@ -1,7 +1,7 @@
 // Makes the picture shown when a page is shared. Run: node src/seansolves/og.js
 const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
 const out = path.join(__dirname, '../../sites/seansolves.com'), url = f => 'data:' + (/webp$/.test(f) ? 'image/webp' : 'font/woff2') + ';base64,' + fs.readFileSync(path.join(out, f)).toString('base64');
-const pages = { home: ['Sean Solves', 'Less busywork. More mission.', 'at-roster'] };
+const pages = { home: ['Sean Solves', 'Less busywork. More mission work.', 'at-roster'] };
 for (const slug of ['choiceready', 'compliance-tracker', 'analytics', 'attendance', 'pbis', 'act-prep', 'team-skills', 'groundtruth', 'school-explorer']) {
   const h = fs.readFileSync(path.join(out, 'tools', slug, 'index.html'), 'utf8');
   pages[slug] = [...h.match(/class="name">([^<]+)<\/p><h1[^>]*>([^<]+)/).slice(1), h.match(/\/img\/([a-z-]+)\.webp/)[1]];
