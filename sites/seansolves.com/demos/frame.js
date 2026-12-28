@@ -4,86 +4,150 @@
   const name = tag.dataset.name, live = tag.dataset.live; // live: the real app is running here
   const slug = (live || location.pathname).match(/demos\/([a-z-]+?)(-family(-es)?)?\//)?.[1] || '';
   const page = { compliance: 'compliance-tracker' }[slug] || slug;
-  // [address inside /demos/ (null = stay on this screen), what to notice]
+  // Each step: [address inside /demos/ (null = stay here), text to spotlight, smallest height to spotlight, title, words, buttons to press first]
   const TOURS = {
-    choiceready: [
-      ['choiceready/index.html', 'It’s late December. Of the 20 applications in this period, 16 need attention. Let’s follow one kind of problem from start to finish.'],
-      ['choiceready-family/index.html', 'First, the family’s side. A parent opens this on a phone and sees one thing to do: send proof of address. Tap Español to see it in Spanish.'],
-      ['choiceready-family/portal-requirements-cmy7kltp10uc17dttv3kjh3yv-upload-f81f.html', 'The parent sees exactly what will be accepted, then takes a photo. No trip to the office.'],
-      ['choiceready/review-cmy7kl1l90qkp7dtttgrn7wpq-for-cmy7kkjzy0lty7dtt6khlkc-7ba6.html', 'Now the school’s side, with another family. This bill is dated June 15, before the allowed dates listed on the left. A reviewer catches it.'],
-      ['choiceready/issues-id-cmy7klb9x0ry57dttqkxne31x-queue-all-1ea4.html', 'The problem is recorded with the rule behind it and what the family should send instead.'],
-      ['choiceready/review-cmy7ki1sn07pm7dtteuv3mg5c-for-cmy7kh7e7009i7dttl00ifh-143d.html', 'Here’s one that went well. Two different people approved it, and the second couldn’t see the first decision until they made their own.'],
-      ['choiceready/audit-selections-cmy7kmdez0y3u7dttlqgg8yd1-cbc7.html', 'When the auditor picks a sample, the evidence is already organized. You can download a sample package from the ChoiceReady page.']],
-    compliance: [
-      ['compliance/index.html', 'One school year, 228 requirements, and 3 overdue. A leader can see where things stand without asking anyone.'],
-      ['compliance/app-requirements-view-overdue-4ae4.html', 'Tap Overdue and you get the list, with a name next to each one.'],
-      ['compliance/app-requirements-5e3693-d445.html', 'Every requirement explains itself: the official deadline, who has it, which schools it applies to, and what to do.'],
-      ['compliance/app-calendar-55fc.html', 'The same work on a calendar, with official deadlines kept separate from your own earlier ones.'],
-      ['compliance/app-reports-ce69.html', 'When someone new takes over, the history, evidence and reports are still here.']],
-    attendance: [
-      ['attendance/index.html', 'Every student, with the ones missing the most school at the top.'],
-      ['attendance/reports-s-drill-9a89.html', 'In Reports, any percentage opens to the students behind it.'],
-      ['attendance/students-b00000-52e7.html', 'One student’s whole story: how many days, which letters have gone home, and what comes next.'],
-      ['attendance/letters-11d8.html', 'Letters that are due are already waiting. Nobody had to count.'],
-      ['attendance/letters-s-letter-fa09.html', 'A person reads each letter before it goes. In this demo, sending is simulated.']],
-    pbis: [
-      ['pbis/index.html', 'Look at “Today.” Ten students may need support, and nobody has them yet. That’s the number that matters most.'],
-      ['pbis/pbis-00b1.html', 'It starts in the classroom. A teacher picks a student from their own class.'],
-      ['pbis/pbis-s-recognize-cf8d.html', 'Recognizing something good takes a few seconds. Noting a concern works the same way.'],
-      ['pbis/pbis-support-view-review-who-none-45f3.html', 'When concerns add up, the student appears here for a person to look at. It’s a reason to ask how they are, not a verdict.'],
-      ['pbis/pbis-students-cfd9894453-b969.html', 'The student’s page starts with what they do well. There are no scores and no rankings.']],
-    'act-prep': [
-      ['act-prep/index.html', 'A student signs in and sees one clear next step, not a wall of tests.'],
-      ['act-prep/act-prep-q1-70ce.html', 'A question on a skill this student needs. Pick an answer, then submit.'],
-      ['act-prep/act-prep-q1-ansB-d70c.html', 'A wrong answer gets an explanation of the likely mistake, not just a red mark.'],
-      ['act-prep/act-prep-progress-af7a.html', 'Progress is shown skill by skill. Practice is never turned into a predicted score.']],
-    groundtruth: [
-      ['groundtruth/', 'This is the working app. It starts with a fair question: is the thing you’re doing helping?'],
-      [null, 'Choose Saved work and open the sample food pantry. You’ll see its plan, what it measures and its survey.'],
-      [null, 'Now choose Analyze results, then “Use 40 sample answers.” The totals are calculated right in your browser.'],
-      [null, 'Choose “Interpret the results.” Notice the dark panel. It always says what the evidence can’t tell you.']],
-    'team-skills': [
-      ['team-skills/assessment/demo/', 'This is the working app. Answer the questions the way a team member would. It takes about two minutes.'],
-      ['team-skills/dashboard/demo/', 'The leader’s view: who brings which strengths. Leaders never see anyone’s raw answers.'],
-      [null, 'Choose Team patterns for the whole picture and some questions to talk over together.']]
+    choiceready: { scene: 'It’s late December at a made-up school. Families have until January 5 to send their documents.', steps: [
+      ['choiceready/index.html', 'of 20 applications', 80, 'Start with what needs you', '16 of 20 applications in this period need something. Staff open the number and see which ones.'],
+      ['choiceready-family/index.html', 'We are waiting for your proof', 260, 'What a parent sees', 'Noah’s parent opens a link on a phone and sees one thing to do: send proof of address. Español is one tap away.'],
+      ['choiceready-family/portal-requirements-cmy7kltp10uc17dttv3kjh3yv-upload-f81f.html', 'What we need', 110, 'No guessing', 'The page says exactly what will be accepted, including the dates. The parent takes a photo and sends it.'],
+      ['choiceready/review-cmy7kl1l90qkp7dtttgrn7wpq-for-cmy7kkjzy0lty7dtt6khlkc-7ba6.html', 'Aug 1, 2026', 30, 'A reviewer checks the dates', 'This is another family’s bill. It’s dated June 15, and only bills from August 1 on are allowed. The allowed dates sit beside the document.'],
+      ['choiceready/issues-id-cmy7klb9x0ry57dttqkxne31x-queue-all-1ea4.html', 'Bill date 2026-06-15', 150, 'The problem gets written down', 'Staff record what’s wrong, the rule behind it, and what the family should send instead.'],
+      ['choiceready/review-cmy7ki1sn07pm7dtteuv3mg5c-for-cmy7kh7e7009i7dttl00ifh-143d.html', 'Riley Reviewer-One', 150, 'Two people, separately', 'Here’s a finished one. The second reviewer couldn’t see the first decision until they’d made their own.'],
+      ['choiceready/audit-selections-cmy7kmdez0y3u7dttlqgg8yd1-cbc7.html', 'Completeness pre-check', 200, 'Ready for the auditor', 'The auditor picks a sample of students. The tool lists what each file has, and any gaps, before you make the package.']],
+      end: 'One application went from a parent’s phone, through two reviews, to an organized audit file, with each decision on record.' },
+    compliance: { scene: 'You’ve just joined a made-up school with three campuses. The person who kept track of deadlines left in June.', steps: [
+      ['compliance/index.html', '90', 150, 'See where things stand', '228 requirements this year. 90 are done and 3 are overdue. You didn’t have to ask anyone.'],
+      ['compliance/app-requirements-view-overdue-4ae4.html', '141 days overdue', 30, 'Find out who has it', 'Overdue opens to a list with a due date and an owner on every line.'],
+      ['compliance/app-requirements-5e3693-d445.html', 'Official deadline', 120, 'Understand one requirement', 'The official deadline, the person responsible and the schools it applies to. Further down: what to do, and the official source.'],
+      ['compliance/app-calendar-55fc.html', 'Sun', 300, 'Plan the months ahead', 'The same work on a calendar. Official deadlines are kept apart from the earlier ones you set yourself.'],
+      ['compliance/app-reports-ce69.html', 'Completion history', 60, 'Keep the history', 'Who did what, and when, stays with the school. The next person won’t start from nothing.']],
+      end: 'A year of requirements became one shared list, with a deadline, an owner and a source for each.' },
+    attendance: { scene: 'You’re the dean of students at a made-up school. It’s Monday, and you have half an hour for attendance.', steps: [
+      ['attendance/index.html', 'Hill, Ines', 30, 'Who is missing the most?', 'Students with the most absences come first, so you know where to begin.'],
+      ['attendance/students-b00000-52e7.html', 'Absence pathway', 200, 'Read one student’s story', 'Sam has missed 16 days. You can see which letters went home, when, and which step comes next.'],
+      ['attendance/letters-11d8.html', 'Lane, Milo', 30, 'See who needs to hear from you', 'When a student reaches a step your school set, a letter is drafted and waits here.'],
+      ['attendance/letters-s-letter-fa09.html', 'We are writing to inform you', 200, 'Read it before it goes', 'A person reads every letter and decides whether to send it. In this demo, sending is simulated.'],
+      ['attendance/reports-s-drill-9a89.html', 'Banks, Abel', 200, 'Look behind a percentage', 'In Reports, a rate opens to the students behind it. The number leads you back to a person.']],
+      end: 'A list of absences became a short list of families to reach, with the letters drafted and the history in one place.' },
+    pbis: { scene: 'You’re on the support team at a made-up high school. Several teachers are worried about the same student.', steps: [
+      ['pbis/pbis-00b1.html', 'Eli', 60, 'It starts in class', 'A teacher picks a student from their own class list. Eli is in this one.'],
+      ['pbis/pbis-s-recognize-cf8d.html', 'What did you see?', 150, 'Say what went well', 'Recognizing a student takes a few taps. Noting a concern works the same way.'],
+      ['pbis/index.html', 'students to look at', 40, 'Notice who has nobody', 'Ten students have reached a point your school set, and no adult has taken them on yet.'],
+      ['pbis/pbis-support-view-review-who-none-45f3.html', 'Great with younger students', 110, 'Look closer, together', 'Eli is on the list. It’s a reason to ask how Eli is doing, not a judgment.'],
+      ['pbis/pbis-students-cfd9894453-b969.html', 'What Eli does well', 120, 'Begin with strengths', 'Eli’s page opens with what Eli does well. There are no scores and no rankings.']],
+      end: 'Separate notes from several adults became one student with a clear need, ready for someone to take on.' },
+    'act-prep': { scene: 'You’re Sam, a made-up junior with good grades and ten free minutes.', steps: [
+      ['act-prep/index.html', 'Start with a short check', 130, 'One clear next step', 'Sam starts with a short, untimed check. It finds where to begin. It isn’t a score.'],
+      ['act-prep/act-prep-q1-70ce.html', 'what is the value of', 30, 'Practice one skill', 'The questions stay on skills Sam needs. This one is linear equations.'],
+      ['act-prep/act-prep-q1-ansB-d70c.html', 'Why C is right', 60, 'Learn from a miss', 'Sam picked B. The page shows how to get to C, and further down, the mistake that leads to B.'],
+      ['act-prep/act-prep-progress-af7a.html', 'Your skill map', 40, 'See it skill by skill', 'Practice fills in this map. It’s never turned into a predicted ACT score.']],
+      end: 'Ten minutes went to a skill Sam needed, with an explanation for the question Sam missed.' },
+    groundtruth: { scene: 'You run a made-up food pantry. A funder asks whether it’s making a difference.', steps: [
+      ['groundtruth/', 'Find out if the thing', 60, 'Begin with a fair question', 'This is the working app. It helps you plan, ask and read the answers.'],
+      [null, 'Neighborhood food pantry', 62, 'Your plan is saved', 'The pantry’s plan is kept here, ready to pick up again. Surveys download in a format that free collection tools can open.', ['Saved work']],
+      [null, 'Worry about food, last month', 80, 'Count the answers', '40 made-up families answered. These totals are calculated in your browser.', ['Analyze results', 'Use 40 sample answers']],
+      [null, 'cannot tell you', 80, 'Say what you don’t know', 'The summary always comes with this panel. It keeps a hopeful result from turning into an overstated one.', ['Analyze results', 'Use 40 sample answers', 'Interpret the results']]],
+      end: 'A funder’s question became a short survey, honest totals and a summary that states its limits. In this demo, the written summary is a prepared example.' },
+    'team-skills': { scene: 'You lead a made-up community center. Everyone is busy, and the work isn’t spread the way it could be.', steps: [
+      ['team-skills/assessment/demo/', 'A family event is six weeks away', 150, 'Each person reflects', 'This is the working app. Eight short questions about what gives you energy, with no wrong answers.'],
+      ['team-skills/dashboard/demo/', 'Capability matrix', 250, 'See strengths side by side', 'You see each person’s strengths. You never see their answers.'],
+      [null, 'Where people lean strongest', 150, 'Look at the whole team', 'This team has several analytical people, and nobody who leads with storytelling. That’s worth a conversation.', ['Team patterns']],
+      [null, 'Conversation starters', 100, 'Talk about it', 'It ends with questions for the team. The conversation is where the plan comes from.', ['Team patterns']]],
+      end: 'Eight questions each became a shared picture of the team, and a good place to start talking.' }
   };
-  const tour = TOURS[slug] || [];
-  let step = -1;
-  const read = () => { const m = location.hash.match(/^#tour-(\d+)$/); if (m) step = +m[1] - 1; };
-  read();
+  const tour = TOURS[slug], steps = tour ? tour.steps : [];
+  const [ask, reason] = { choiceready: ['Become a pilot partner', 'pilot'], attendance: ['Become a pilot partner', 'pilot'], groundtruth: ['Talk about using it', 'start'], 'team-skills': ['Talk about using it', 'start'] }[slug] || ['Tell Sean you’re interested', 'interest'];
+  const contact = `/contact/?about=${page}&for=${reason}`, home = live || (slug ? `/demos/${slug}/index.html` : 'index.html');
+  let step = -1, target = null; // step === steps.length is the summary
+  const m = location.hash.match(/^#tour-(\d+)$/);
+  if (m && steps.length) step = Math.min(+m[1] - 1, steps.length);
 
-  const bar = document.createElement('section');
-  bar.setAttribute('aria-label', 'Demo controls');
+  const make = (tag, cls, label) => { const e = document.createElement(tag); e.className = cls; if (label) e.setAttribute('aria-label', label); return e; };
+  const bar = make('section', 'ss-bar', 'Demo controls'), card = make('section', 'ss-card', 'Guided tour'), spot = make('div', 'ss-spot');
+  card.tabIndex = -1;
   const style = document.createElement('style');
-  style.textContent = `.ss-bar{all:initial;position:fixed;z-index:2147483000;left:0;right:0;bottom:0;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px 16px;background:#21483D;color:#F7F5EE;font:16px/1.4 system-ui,sans-serif;box-shadow:0 -4px 16px #0003}
-.ss-bar *{all:unset;font:inherit;color:inherit}.ss-bar style{display:none}.ss-bar b{font-weight:700}.ss-bar p{display:block;flex:1 1 320px;margin:0}
-.ss-bar a,.ss-bar button{cursor:pointer;text-decoration:underline;padding:4px 0}.ss-bar .go{background:#F7F5EE;color:#21483D;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:4px}
-.ss-bar a:focus-visible,.ss-bar button:focus-visible{outline:3px solid #CBD8CF;outline-offset:2px}.ss-note{position:fixed;z-index:2147483001;left:50%;bottom:130px;transform:translateX(-50%);max-width:88vw;padding:10px 16px;border-radius:6px;background:#222B27;color:#F7F5EE;font:16px/1.4 system-ui,sans-serif}`;
-  const contact = `/contact/?about=${page}`;
+  style.textContent = `.ss-bar,.ss-card{all:initial;box-sizing:border-box;position:fixed;z-index:2147483002;color:#F7F5EE;background:#21483D;font:16px/1.45 system-ui,sans-serif}
+.ss-bar{left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;padding:10px 16px;box-shadow:0 -4px 16px #0003}
+.ss-card{width:350px;max-height:80vh;overflow:auto;padding:18px 20px;border-radius:6px;box-shadow:0 12px 40px #0006}
+.ss-bar *,.ss-card *{all:unset;font:inherit;color:inherit}.ss-bar p{display:block;flex:1 1 320px}.ss-card p{display:block;margin:0 0 10px}.ss-card h2{display:block;font-weight:700;font-size:20px;line-height:1.25;margin:0 0 6px}.ss-card small{display:block;font-size:15px;color:#CBD8CF;margin:0 0 6px}
+.ss-card div{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:12px}.ss-bar b{font-weight:700}
+.ss-bar a,.ss-bar button,.ss-card a,.ss-card button{cursor:pointer;text-decoration:underline;padding:6px 0}
+.ss-bar .go,.ss-card .go{background:#F7F5EE;color:#21483D;text-decoration:none;font-weight:700;padding:9px 16px;border-radius:4px}
+.ss-bar :focus-visible,.ss-card :focus-visible,.ss-card:focus-visible{outline:3px solid #E9A17F;outline-offset:2px}
+.ss-spot{position:fixed;z-index:2147483001;pointer-events:none;border:3px solid #BB603A;border-radius:6px;box-shadow:0 0 0 200vmax #222b2780}
+.ss-note{position:fixed;z-index:2147483003;left:50%;bottom:130px;transform:translateX(-50%);max-width:88vw;padding:10px 16px;border-radius:6px;background:#222B27;color:#F7F5EE;font:16px/1.4 system-ui,sans-serif}
+@media (max-width:760px){.ss-card{left:0!important;right:0;top:auto!important;bottom:0!important;width:auto;max-height:55vh;border-radius:6px 6px 0 0}.ss-card.up{top:0!important;bottom:auto!important}}`;
+
+  const shown = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('.ss-bar,.ss-card,script,style,select'); };
+  const holding = text => { const t = text.toLowerCase(), all = [...document.body.querySelectorAll('*')].filter(e => e.textContent.toLowerCase().includes(t) && shown(e)); return all.find(e => !all.some(c => c !== e && e.contains(c))); };
+  const find = (text, min) => { let e = holding(text); while (e && e.parentElement !== document.body && e.getBoundingClientRect().height < min) e = e.parentElement; return e?.closest('td')?.closest('tr') || e; };
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+
+  // Put the card beside the spotlight if there's room, otherwise under or over it, otherwise in the corner.
+  const place = () => {
+    const on = target && target.isConnected && step >= 0 && step < steps.length;
+    spot.hidden = !on; spot.style.display = on ? '' : 'none';
+    const w = card.offsetWidth, h = card.offsetHeight, W = document.documentElement.clientWidth, H = innerHeight;
+    if (!on) { Object.assign(card.style, step >= steps.length ? { left: (W - w) / 2 + 'px', top: Math.max(16, (H - h) / 2) + 'px' } : { left: W - w - 16 + 'px', top: H - h - 16 + 'px' }); return; }
+    const r = target.getBoundingClientRect(), x1 = Math.max(4, r.left - 6), y1 = Math.max(4, r.top - 6), x2 = Math.min(W - 4, r.right + 6), y2 = Math.min(H - 4, r.bottom + 6);
+    Object.assign(spot.style, { left: x1 + 'px', top: y1 + 'px', width: Math.max(0, x2 - x1 - 6) + 'px', height: Math.max(0, y2 - y1 - 6) + 'px' });
+    const across = Math.min(Math.max(16, x1), W - w - 16), down = Math.min(Math.max(16, y1), H - h - 16);
+    const [left, top] = W - x2 > w + 28 ? [x2 + 14, down] : x1 > w + 28 ? [x1 - w - 14, down] : H - y2 > h + 24 ? [across, y2 + 14] : y1 > h + 24 ? [across, y1 - h - 14] : [W - w - 16, H - h - 16];
+    Object.assign(card.style, { left: left + 'px', top: top + 'px' });
+  };
   const draw = () => {
-    bar.className = 'ss-bar';
-    const t = tour[step];
-    bar.innerHTML = t
-      ? `<p role="status"><b>Step ${step + 1} of ${tour.length}.</b> ${t[1]}</p>${step ? '<button type="button" data-ss="back">Back</button>' : ''}${step + 1 < tour.length ? '<button type="button" class="go" data-ss="next">Next</button>' : `<a class="go" href="${contact}">Talk to Sean about this</a>`}<button type="button" data-ss="end">End tour</button>`
-      : `<p><b>${name}</b> with made-up data. ${live ? 'This is the working app.' : 'These are copies of the real screens, so links work but saving and searching don’t.'}</p>${tour.length ? '<button type="button" class="go" data-ss="start">Take the tour</button>' : ''}<a href="${live || (slug ? '/demos/' + slug + '/index.html' : 'index.html')}">Start over</a><a href="${contact}">Talk to Sean about this</a><a href="/tools/${page}/">Leave demo</a>`;
+    const t = steps[step], last = step === steps.length;
+    bar.style.display = step < 0 ? '' : 'none'; card.style.display = step < 0 ? 'none' : ''; spot.style.display = 'none';
+    bar.innerHTML = `<p><b>${name}</b>, with made-up data. ${live ? 'This is the working app. What you type stays in this browser.' : 'These are copies of the real screens. Links work. Saving, searching and sending are switched off.'}</p>${steps.length ? '<button type="button" class="go" data-ss="start">Take the tour</button>' : ''}<button type="button" data-ss="reset">Start over</button><a href="/tools/${page}/">Leave demo</a>`;
+    if (t) card.innerHTML = `<small>Step ${step + 1} of ${steps.length}</small><h2>${t[3]}</h2>${step ? '' : `<p>${tour.scene}</p>`}<p>${t[4]}</p><div><button type="button" class="go" data-ss="next">${step + 1 < steps.length ? 'Next' : 'Finish'}</button>${step ? '<button type="button" data-ss="back">Back</button>' : ''}<button type="button" data-ss="end">End tour</button></div>`;
+    if (last) card.innerHTML = `<small>That’s the tour</small><h2>What you just saw</h2><p>${tour.end}</p><div><button type="button" class="go" data-ss="reset">Explore on your own</button><a href="${contact}">${ask}</a><a href="/tools/${page}/">Back to the overview</a><button type="button" data-ss="back">Back</button></div>`;
+  };
+  // Show a step: press what needs pressing, then find the part of the screen it talks about.
+  const show = async () => {
+    const mine = step, t = steps[step];
+    target = null; card.classList.remove('up'); draw();
+    if (step < 0) return;
+    place(); card.focus({ preventScroll: true });
+    if (!t) return;
+    const press = t[5] || [];
+    for (let tries = 0, done = -1; press.length && done < press.length - 1 && tries < 20; tries++) {
+      for (let i = press.length - 1; i > done; i--) { const b = holding(press[i]); if (b) { b.click(); done = i; break; } }
+      await wait(350);
+      if (step !== mine) return;
+    }
+    for (let tries = 0; tries < 24 && !(target = find(t[1], t[2])); tries++) { await wait(250); if (step !== mine) return; }
+    if (!target) return place();
+    const small = innerWidth <= 760, r = target.getBoundingClientRect(), room = innerHeight - (small ? card.offsetHeight : 0);
+    if (small) document.querySelectorAll('body *').forEach(e => { if (getComputedStyle(e).position === 'sticky' && e.offsetHeight > 200) e.style.position = 'static'; }); // tall pinned filters would hide the spotlight
+    const top = small || r.height > room - 60;
+    target.style.scrollMarginTop = '70px';
+    if (top || r.top < 20 || r.bottom > room - 20) target.scrollIntoView({ block: top ? 'start' : 'center', behavior: 'instant' });
+    card.classList.toggle('up', small && target.getBoundingClientRect().top > room - 60); // still hidden behind the card, so move the card
+    place();
   };
   const go = n => {
     step = n;
-    if (n < 0) { history.replaceState(null, '', location.pathname + location.search); return draw(); }
-    const to = tour[n][0], hash = '#tour-' + (n + 1), here = location.pathname.replace(/^.*\/demos\//, '').replace(/index\.html$/, '');
-    if (to && to.replace(/index\.html$/, '') !== here) location.href = '/demos/' + to + hash;
-    else { history.replaceState(null, '', hash); draw(); }
+    if (n < 0) { history.replaceState(null, '', location.pathname + location.search); return show(); }
+    let at = n >= steps.length ? null : steps[n][0]; // a step that stays put belongs to the nearest page before it
+    for (let i = Math.min(n, steps.length - 1); !at && i >= 0; i--) at = steps[i][0];
+    const hash = '#tour-' + (n + 1), here = location.pathname.replace(/^.*\/demos\//, '').replace(/index\.html$/, '');
+    if (at.replace(/index\.html$/, '') !== here) location.href = '/demos/' + at + hash;
+    else { history.replaceState(null, '', hash); show(); }
   };
-  bar.addEventListener('click', e => {
+  const press = e => {
     const b = e.target.closest('[data-ss]');
     if (!b) return;
     e.stopPropagation();
-    ({ start: () => go(0), next: () => go(step + 1), back: () => go(step - 1), end: () => go(-1) })[b.dataset.ss]();
-  });
-  const add = () => { if (!bar.isConnected) { document.head.append(style); document.body.append(bar); document.body.style.paddingBottom = '110px'; } };
-  draw(); add();
+    ({ start: () => go(0), next: () => go(step + 1), back: () => go(step - 1), end: () => go(-1),
+      reset: () => { if (live) { localStorage.clear(); sessionStorage.clear(); } if (location.pathname + location.search === home.replace(/index\.html$/, '') || location.pathname === home) { history.replaceState(null, '', location.pathname); location.reload(); } else location.href = home; } })[b.dataset.ss]();
+  };
+  bar.addEventListener('click', press); card.addEventListener('click', press);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && step >= 0) go(-1); });
+  addEventListener('scroll', () => step >= 0 && place(), true); addEventListener('resize', () => step >= 0 && place());
+  const add = () => { if (!bar.isConnected) { document.head.append(style); document.body.append(spot, card, bar); document.body.style.paddingBottom = '110px'; } };
+  add(); if (live) draw(); else show();
   document.documentElement.style.overflowX = document.body.style.overflowX = 'clip';
-  if (live) { [600, 1500, 3000].forEach(t => setTimeout(add, t)); return; } // these apps can redraw the page as they start
+  if (live) { [600, 1500, 3000].forEach(t => setTimeout(add, t)); if (step >= 0) setTimeout(show, 900); return; } // these apps can redraw the page as they start
 
   // Everything below is for copied screens only.
   const note = document.createElement('div');
@@ -92,7 +156,7 @@
   const say = text => { note.textContent = text; note.hidden = false; clearTimeout(timer); timer = setTimeout(() => { note.hidden = true; }, 3200); };
   const menu = document.getElementById('demo-menu'); // the app's own phone menu, kept when the page was copied
   document.addEventListener('click', e => {
-    if (e.target.closest('.ss-bar')) return;
+    if (e.target.closest('.ss-bar,.ss-card')) return;
     const stop = () => { e.stopImmediatePropagation(); e.preventDefault(); };
     if (menu && e.target.closest('[data-demo-menu]')) { menu.hidden = !menu.hidden; return stop(); }
     if (menu && !menu.hidden && !e.target.closest('#demo-menu a[href]')) { menu.hidden = true; return stop(); }

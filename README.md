@@ -17,4 +17,4 @@ Hosts static websites from this repo on one small server. No terminal needed.
 
 The pages are built from `src/seansolves`. Edit the words in `content.py` or
 `build.py`, run `python3 src/seansolves/build.py`, and commit the result.
-`files.py` makes the downloads and `og.js` makes the sharing pictures.
+`files.py` makes the downloads, `shots.js` the screenshots and `og.js` the sharing pictures.

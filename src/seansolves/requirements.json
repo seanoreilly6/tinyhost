@@ -662,7 +662,7 @@
   "action": "Submit monthly CACFP claims.",
   "how": "monthly",
   "source": "7 CFR 226.10 Program payment procedures (CACFP)",
-  "url": "https://www.ecfr.gov/api/versioner/v1/full/2026-11-10/title-7.xml?part=226&section=226.10",
+  "url": "https://www.ecfr.gov/current/title-7/section-226.10",
   "checked": "2026-11-13"
  },
  {

@@ -4,40 +4,44 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Lab: experiments and works in progress | Sean Solves</title>
-<meta name="description" content="Experiments, open-source tools and ideas in progress from Sean Solves. Not products, just things worth trying.">
+<meta name="description" content="An open workbench for exploring new ideas, building useful tools and testing better ways of doing things.">
 <link rel="canonical" href="https://seansolves.com/lab/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Sean Solves"><meta property="og:url" content="https://seansolves.com/lab/">
-<meta property="og:title" content="The Lab: experiments and works in progress | Sean Solves"><meta property="og:description" content="Experiments, open-source tools and ideas in progress from Sean Solves. Not products, just things worth trying.">
+<meta property="og:title" content="The Lab: experiments and works in progress | Sean Solves"><meta property="og:description" content="An open workbench for exploring new ideas, building useful tools and testing better ways of doing things.">
 <meta property="og:image" content="https://seansolves.com/og/home.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
+<script>document.documentElement.classList.add('js')</script>
 
 </head>
 <body>
 <a class="skip" href="#main">Skip to the main content</a>
-<header class="top"><nav class="wrap" aria-label="Main">
+<header class="top"><div class="wrap">
   <a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6c9 0 9 10 16 10M4 26c9 0 9-10 16-10h9" fill="none" stroke="#BB603A" stroke-width="4" stroke-linecap="round"/></svg>Sean Solves</a>
-  <details><summary>Tools</summary><div class="menu"><div class="wrap"><div><p>Running a school</p><a href="/tools/choiceready/">ChoiceReady<span>Choice applications, start to audit</span></a><a href="/tools/compliance-tracker/">Compliance Tracker<span>What's due, and who has it</span></a></div><div><p>Supporting students</p><a href="/tools/attendance/">Attendance<span>Reach families sooner</span></a><a href="/tools/pbis/">PBIS Tool<span>Recognition and early support</span></a><a href="/tools/act-prep/">ACT Prep<span>Practice on the right skills</span></a></div><div><p>Leading an organization</p><a href="/tools/team-skills/">Team Skills Alignment<span>Who should do what</span></a><a href="/tools/groundtruth/">Groundtruth<span>Is it actually helping?</span></a></div><a href="/tools/">See all tools</a></div></div></details>
-  <a href="/services/">Services</a><a href="/work/">Work</a><a href="/about/">About</a><a class="talk" href="/contact/">Let's talk</a>
-</nav></header>
+  <button class="menu-button" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main"><details><summary>Tools<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></summary><div class="menu"><div class="wrap"><div><p>Running a school</p><a href="/tools/choiceready/">ChoiceReady<span>Choice applications, start to audit</span></a><a href="/tools/compliance-tracker/">Compliance Tracker<span>What's due, and who has it</span></a></div><div><p>Supporting students</p><a href="/tools/attendance/">Attendance<span>Reach families sooner</span></a><a href="/tools/pbis/">PBIS Tool<span>Recognition and early support</span></a><a href="/tools/act-prep/">ACT Prep<span>Practice on the right skills</span></a></div><div><p>Leading an organization</p><a href="/tools/team-skills/">Team Skills Alignment<span>Understand what your team does best</span></a><a href="/tools/groundtruth/">Groundtruth<span>Is it actually helping?</span></a></div><div><a class="more" href="/tools/" style="text-decoration:underline">Compare all seven tools</a></div></div></div></details>
+  <a href="/services/">Services</a><a href="/work/">Work</a><a href="/resources/">Resources</a><a href="/about/">About</a></nav>
+  <a class="btn" href="/contact/">Let's talk</a>
+</div></header>
 <main id="main">
-
-<section class="band"><div class="wrap"><h1>The Lab</h1><p class="lead">Things I'm trying out. They aren't products, and some of them will turn out to be bad ideas. That's the point.</p><h2 class="gap">What's on the bench</h2><ul class="list">
-<li><h3><a href="https://github.com/seanoreilly6/tinyhost">tinyhost</a></h3><p>The small tool that hosts this website. A few files, one inexpensive server, and no dashboard. It's open for anyone to use.</p></li>
-<li><h3>Wisconsin Schools Explorer</h3><p>A way to look through Wisconsin's public school data: test results, report cards and a map of nearby schools. <a href="/contact/">Ask me for a look.</a></p></li>
-<li><h3><a href="/resources/busywork-calculator/">Busywork calculator</a></h3><p>One question, answered honestly: what does this process cost us?</p></li></ul></div></section><section class="band dark"><div class="wrap split"><h2>What isn't working as well as it should?</h2><div><p class="lead">You don't need to know what software you need. Just tell me what's happening.</p><p><a class="btn" href="/contact/">Tell me the problem</a></p></div></div></section>
+<section class="page"><div class="wrap"><h1>The Lab</h1><p class="lead">An open workbench for exploring new ideas, building useful tools, and testing better ways of doing things. These are experiments, not supported products.</p></div></section><section class="band"><div class="wrap"><div class="split" style="padding:1.75rem 0;border-top:1px solid var(--line)"><div><h2 style="font-size:1.6rem">tinyhost</h2><p class="small"><b>Status:</b> In daily use here.</p></div><div><p style="font:500 1.3rem/1.35 var(--serif)">How small can a website host be?</p><p>A few files on one inexpensive server. Save a change and it's live within a minute. It runs this website, and <a href="https://github.com/seanoreilly6/tinyhost">the code is open to anyone</a>.</p><p><b>What I'm learning:</b> Most small sites need far less machinery than they're sold.</p></div></div><div class="split" style="padding:1.75rem 0;border-top:1px solid var(--line)"><div><h2 style="font-size:1.6rem">Wisconsin Schools Explorer</h2><p class="small"><b>Status:</b> Working, not yet public.</p></div><div><p style="font:500 1.3rem/1.35 var(--serif)">What could parents and leaders see if public school data were easy to read?</p><p>Test results, report cards and nearby schools, from data the state already publishes. <a href="/contact/?about=custom">Ask me for a look.</a></p><p><b>What I'm learning:</b> Fair comparisons take more care than good charts.</p></div></div><div class="split" style="padding:1.75rem 0;border-top:1px solid var(--line)"><div><h2 style="font-size:1.6rem">Busywork calculator</h2><p class="small"><b>Status:</b> Free to use.</p></div><div><p style="font:500 1.3rem/1.35 var(--serif)">What does one repetitive process take from a team in a year?</p><p><a href="/resources/busywork-calculator/">Try it with your own numbers.</a></p><p><b>What I'm learning:</b> Hours mean more to people than dollars.</p></div></div></div></section><section class="band dark"><div class="wrap split"><h2>What isn't working as well as it should?</h2><div><p class="lead">You don't need to know what software you need, or whether you need any. Tell me what's happening.</p><p><a class="btn" href="/contact/">Tell me the problem</a></p></div></div></section>
 </main>
-<footer><div class="wrap cols">
+<footer><div class="wrap"><div class="cols">
   <div><a class="brand" href="/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 6c9 0 9 10 16 10M4 26c9 0 9-10 16-10h9" fill="none" stroke="#BB603A" stroke-width="4" stroke-linecap="round"/></svg>Sean Solves</a><p>Practical technology and thoughtful consulting for organizations that exist to serve people.</p><p>And yes, I know a name like Sean Solves is a lot of pressure.</p></div>
-  <div><h2>Explore</h2><ul><li><a href="/tools/">All tools</a></li><li><a href="/work/">Problems I've solved</a></li><li><a href="/resources/">Free resources</a></li><li><a href="/lab/">The Lab</a></li></ul></div>
-  <div><h2>Work together</h2><ul><li><a href="/services/">Services</a></li><li><a href="/services/#how">How I work</a></li><li><a href="/privacy/">Data and privacy</a></li><li><a href="/contact/">Contact</a></li></ul></div>
-  <div><h2>Contact</h2><ul><li><a href="mailto:hello@seansolves.com">hello@seansolves.com</a></li></ul></div>
-</div><div class="wrap"><p class="small gap">Sean Solves is independent. It isn't affiliated with or endorsed by any school, employer or agency, including the Wisconsin Department of Public Instruction. ACT is a registered trademark of ACT, Inc., which isn't affiliated with this site.</p></div></footer>
+  <div><h2>Explore</h2><ul class="plain"><li><a href="/tools/">All tools</a></li><li><a href="/work/">Work</a></li><li><a href="/resources/">Free resources</a></li><li><a href="/lab/">The Lab</a></li></ul></div>
+  <div><h2>Work together</h2><ul class="plain"><li><a href="/services/">Services</a></li><li><a href="/privacy/">Data and privacy</a></li><li><a href="/about/">About Sean</a></li></ul></div>
+  <div><h2>Contact</h2><ul class="plain"><li><a href="/contact/">Tell me the problem</a></li><li><a href="mailto:hello@seansolves.com">hello@seansolves.com</a></li></ul></div>
+</div><p class="small gap">Sean Solves is an independent business. It isn't affiliated with or endorsed by any school, employer or agency, including the Wisconsin Department of Public Instruction. ACT is a registered trademark of ACT, Inc., which isn't affiliated with this site.</p></div></footer>
 <script>
-const tools = document.querySelector('.top details');
-document.addEventListener('click', e => { if (!e.target.closest('.top details')) tools.open = false; });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && tools.open) { tools.open = false; tools.querySelector('summary').focus(); } });
+const top_ = document.querySelector('.top'), tools = document.querySelector('.top details'), menu = document.querySelector('.menu-button');
+const openMenu = on => { top_.classList.toggle('open', on); menu.setAttribute('aria-expanded', on); menu.textContent = on ? 'Close' : 'Menu'; };
+menu.addEventListener('click', () => openMenu(!top_.classList.contains('open')));
+document.addEventListener('click', e => { if (!e.target.closest('.top')) { tools.open = false; openMenu(false); } });
+document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (tools.open) { tools.open = false; tools.querySelector('summary').focus(); } else if (top_.classList.contains('open')) { openMenu(false); menu.focus(); } });
+document.addEventListener('click', e => { const a = e.target.closest('a.shot'); if (!a || e.metaKey || e.ctrlKey) return; e.preventDefault();
+  const d = document.createElement('dialog'), i = a.querySelector('img').cloneNode(); i.removeAttribute('loading'); d.setAttribute('aria-label', 'Larger picture'); d.innerHTML = '<form method="dialog"><button class="btn">Close</button></form>'; d.append(i); document.body.append(d);
+  d.addEventListener('click', x => { if (x.target === d) d.close(); }); d.addEventListener('close', () => { d.remove(); a.focus(); }); d.showModal(); });
 
 </script>
 </body>
