@@ -10,5 +10,11 @@
   "old": "<p class=\"small\">For Wisconsin private schools in the Choice programs<br><span class=\"status pilot\">Accepting pilot partners</span></p>",
   "new": "<p class=\"small\">For Wisconsin private schools in the Choice programs<br><span class=\"status pilot\">Accepting paid pilot partners</span></p>",
   "n": 0
+ },
+ {
+  "page": "tools/choiceready/",
+  "old": "<td data-h=\"Under the state’s rules\">I haven’t found a state rule that requires one.</td>",
+  "new": "<td data-h=\"Under the state’s rules\">Not required, but sure is helpful.</td>",
+  "n": 0
  }
 ]
