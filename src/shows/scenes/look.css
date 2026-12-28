@@ -15,3 +15,5 @@
 .look .cap { font-family: var(--cond); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; line-height: 1.3; color: var(--ss-text-strong); white-space: nowrap; }
 .look .appbar { display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 20px; background: #0c0c0c; flex: none; }
 .look .appbar .cap { color: #fff; font-size: 13px; letter-spacing: .14em; }
+/* Two pages in one window */
+.look .pg-box { position: relative; flex: 1; } .look .pg { position: absolute; inset: 0; opacity: 0; transform: translateY(8px); transition: opacity .2s, transform .3s cubic-bezier(.25,.8,.25,1); pointer-events: none; will-change: transform; } .look .pg[data-on] { opacity: 1; transform: none; }

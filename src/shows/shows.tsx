@@ -6,8 +6,16 @@ import type { ComponentType } from 'react'
 import { ChoiceReady } from './scenes/choiceready'
 import { Attendance } from './scenes/attendance'
 import { Analytics } from './scenes/analytics'
+import { Funnel } from './scenes/funnel'
+import { Explorer } from './scenes/explorer'
+import { Groundtruth } from './scenes/groundtruth'
+import { TeamSkills } from './scenes/teamskills'
+import { Compliance } from './scenes/compliance'
+import { Pbis } from './scenes/pbis'
+import { ActPrep } from './scenes/actprep'
+import { Review } from './scenes/review'
 
-const SCENES: Record<string, ComponentType> = { choiceready: ChoiceReady, attendance: Attendance, analytics: Analytics }
+const SCENES: Record<string, ComponentType> = { choiceready: ChoiceReady, attendance: Attendance, analytics: Analytics, funnel: Funnel, explorer: Explorer, groundtruth: Groundtruth, 'team-skills': TeamSkills, compliance: Compliance, pbis: Pbis, 'act-prep': ActPrep, review: Review }
 const ICON = { pause: 'M3 2h2v8H3zM7 2h2v8H7z', play: 'M3 1.5l7 4.5-7 4.5z' }
 
 function setUp(shot: HTMLElement) {
