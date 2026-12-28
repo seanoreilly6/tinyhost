@@ -1,11 +1,11 @@
 @font-face { font-family: Newsreader; src: url(/fonts/newsreader.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
-@font-face { font-family: Inter; src: url(/fonts/inter.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: Franklin; src: url(/fonts/libre-franklin.woff2) format("woff2"); font-weight: 100 900; font-display: swap; }
 
 /* Color roles: paper and sage for ground, evergreen for actions, rust only for the joining lines and focus. */
 :root { --paper: #F7F5EE; --ink: #222B27; --green: #21483D; --sage: #CBD8CF; --rust: #BB603A; --line: #cdd2c7; --serif: Newsreader, Georgia, serif; --pad: clamp(2.75rem, 5.5vw, 4.75rem); }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 5rem; }
-body { margin: 0; font: 1.0625rem/1.6 Inter, system-ui, sans-serif; color: var(--ink); background: var(--paper); }
+body { margin: 0; font: 1.0625rem/1.6 Franklin, system-ui, sans-serif; color: var(--ink); background: var(--paper); }
 img { display: block; max-width: 100%; height: auto; }
 h1, h2, h3 { font-family: var(--serif); font-weight: 500; margin: 0 0 .9rem; text-wrap: balance; }
 h1 { font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.04; letter-spacing: -.025em; }
@@ -77,8 +77,11 @@ dialog img { max-width: 100%; background: #fff; border-radius: .4rem; } dialog .
 .split, .cols, .hero, .story, .phones { display: grid; gap: 1.25rem 4rem; }
 .cols { gap: 2rem 3rem; }
 .hero { align-items: center; gap: 2.5rem 3.5rem; padding-top: clamp(2rem, 4.5vw, 4rem); padding-bottom: clamp(2.5rem, 5vw, 4.5rem); }
-.hero h1 span { display: block; font: 600 1.15rem/1.3 Inter, system-ui, sans-serif; letter-spacing: 0; margin-bottom: .7rem; }
+.hero .name { font-weight: 600; font-size: 1.15rem; margin-bottom: .5rem; }
 .home h1 { font-size: clamp(2.7rem, 5.6vw, 4.6rem); line-height: .98; letter-spacing: -.035em; }
+.narrow { max-width: 40rem; }
+.next .wrap { border-top: 1px solid var(--line); padding-top: var(--pad); } .band.next { padding-top: 0; }
+.wide { display: grid; gap: 1.5rem 3rem; align-items: center; }
 .jump { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; border-block: 1px solid var(--line); padding: .35rem 0; } .jump a { padding: .45rem 0; }
 .answers li { display: grid; gap: .15rem 2rem; padding: .95rem 0; border-top: 1px solid #a9bbaf; } .answers li:first-child { border-top: 0; padding-top: 0; }
 .answers b { font: 500 1.3rem/1.25 var(--serif); }
@@ -96,7 +99,7 @@ dialog img { max-width: 100%; background: #fff; border-radius: .4rem; } dialog .
 .join { display: grid; align-items: center; }
 .join ul { list-style: none; margin: 0; padding: 0; } .join li { margin: 0; padding-right: .75rem; height: 2.9rem; display: flex; align-items: center; line-height: 1.25; }
 .join svg { display: block; width: 100%; height: calc(var(--n) * 2.9rem); } .join path { fill: none; stroke: var(--rust); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
-.join > div { border-left: 4px solid var(--rust); padding: .3rem 0 .3rem 1.4rem; }
+.join > div { padding: .3rem 0 .3rem 1rem; }
 
 table { border-collapse: collapse; width: 100%; min-width: 34rem; } .scroll { overflow-x: auto; margin: 1.25rem 0; }
 th, td { text-align: left; vertical-align: top; padding: .8rem 1.5rem .8rem 0; border-bottom: 1px solid var(--line); } .sage th, .sage td { border-color: #a9bbaf; }
@@ -104,7 +107,7 @@ th, td { text-align: left; vertical-align: top; padding: .8rem 1.5rem .8rem 0; b
 
 .faq details, .fold { border-bottom: 1px solid var(--line); }
 .faq summary, .fold summary { font: 500 1.25rem/1.3 var(--serif); padding: .85rem 2rem .85rem 0; cursor: pointer; list-style: none; position: relative; } .faq summary::-webkit-details-marker, .fold summary::-webkit-details-marker { display: none; }
-.faq summary::after, .fold summary::after { content: "+"; position: absolute; right: .25rem; top: .6rem; font: 400 1.6rem/1.2 Inter, sans-serif; } .faq [open] > summary::after, .fold[open] > summary::after { content: "–"; }
+.faq summary::after, .fold summary::after { content: "+"; position: absolute; right: .25rem; top: .6rem; font: 400 1.6rem/1.2 Franklin, sans-serif; } .faq [open] > summary::after, .fold[open] > summary::after { content: "–"; }
 .faq summary:hover, .fold summary:hover { text-decoration: underline; text-decoration-thickness: 1px; }
 .faq details p { padding-bottom: 1rem; }
 
@@ -120,7 +123,7 @@ textarea { min-height: 7rem; resize: vertical; }
 
 footer { background: var(--ink); color: var(--paper); padding: 3rem 0 2rem; }
 footer a, footer .brand { color: var(--paper); } footer li a { display: inline-block; padding: .3rem 0; }
-footer h2 { font: 700 1.0625rem Inter, system-ui, sans-serif; letter-spacing: 0; margin-bottom: .4rem; } footer .brand { padding-top: 0; }
+footer h2 { font: 700 1.0625rem Franklin, system-ui, sans-serif; letter-spacing: 0; margin-bottom: .4rem; } footer .brand { padding-top: 0; }
 
 @media (min-width: 40rem) {
   .two { grid-template-columns: 1fr 1fr; } .three { grid-template-columns: repeat(3, 1fr); }
@@ -130,6 +133,7 @@ footer h2 { font: 700 1.0625rem Inter, system-ui, sans-serif; letter-spacing: 0;
 }
 @media (min-width: 54rem) {
   .hero { grid-template-columns: 9fr 11fr; } .split { grid-template-columns: 4fr 7fr; } .story { grid-template-columns: 5fr 6fr; align-items: start; } .story.flip > :first-child { order: 2; } .story.flip { grid-template-columns: 6fr 5fr; }
+  .wide { grid-template-columns: 1fr 2.1fr; }
   .answers li { grid-template-columns: 6fr 5fr; align-items: baseline; }
   .join { grid-template-columns: auto minmax(7rem, 1fr) 1.3fr; } .across { grid-template-columns: repeat(4, 1fr); } .across li { padding: 2.2rem 0 0; }
   .top nav { display: flex; align-items: center; gap: 1.5rem; }

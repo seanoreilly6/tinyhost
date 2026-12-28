@@ -1,0 +1,29 @@
+# seansolves.com design
+
+**For:** heads of school, admissions directors, deans, operations leads and nonprofit directors. Many arrive on a phone.
+
+**They should leave thinking:** Sean has done this work, the tools exist, and he says what they can't do.
+
+## Decisions
+
+| Choice | Why |
+|---|---|
+| Newsreader headings, Libre Franklin body, both self-hosted (OFL) | Newsreader was kept: it reads like a journal, which suits someone who writes plainly. Libre Franklin replaced Inter in December 2026 after comparing Inter, Libre Franklin and Source Sans 3 at 15 and 17px in sentences, captions and form fields. It reads as easily as Inter, has more character, and the file is smaller (30 KB against 49). |
+| Paper `#F7F5EE`, ink `#222B27`, evergreen `#21483D`, sage `#CBD8CF` | Sean asked for natural, earthy colors. Evergreen marks anything you can act on. |
+| Rust `#BB603A` | Only for the joining lines, step numbers, the current page and keyboard focus. Never decoration. Scanners flag paper with rust as a common AI look. It's kept because Sean chose it and it carries meaning. |
+| The joining lines | The logo's idea: several things becoming one. Use it only where the left side really does become the right side. |
+| Status circles (full, half, open) | They always sit beside words, so they don't depend on color. |
+| One dark band | Home page only, for its closing question. Other pages end with a next step on paper. |
+
+Tokens are at the top of `sites/seansolves.com/style.css`. Text is at least 15px.
+
+## Layout
+
+- Let the content decide the layout. Don't alternate bands to add variety.
+- Real product screens carry the proof. Crop to the part being discussed, and say it's sample data.
+- No stock or generated photos of people. Sean's own photos appear when `img/sean.webp`, `img/kyrgyzstan.webp` or `img/vermont.webp` exists.
+- One main button per section. Status is information, not a badge.
+
+## Accessibility
+
+Aim for WCAG 2.2 AA: visible focus, a skip link, menus that close with Escape, one h1, and no sideways scrolling at 320px. Automated checks have passed. No one has done a full screen reader review.

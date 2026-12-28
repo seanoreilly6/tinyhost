@@ -1,0 +1,47 @@
+# Quality audit, December 28, 2026
+
+**Checked:** all 19 pages of seansolves.com and `style.css`, before (`b58c60f`) and after the plain-writing pass. Demos and third-party files were left out.
+
+## Scanners
+
+Each was read before it was run. None can tell who wrote something.
+
+| Check | Before | After |
+|---|---|---|
+| avoid-ai-design 0.7.0 | 29 (1 serious) | 20 (0 serious) |
+| unslop-ui | 2, "minor tells" | 0, "clean" |
+| Topicspot phrases | 0 | 0 |
+| Topicspot type | 1 (Inter) | 0 |
+| Topicspot punctuation | 397 | 154 |
+
+## What's left, and why
+
+- **"No visible keyboard focus," 19 times:** false. The scanner reads pages without the stylesheet, which sets a 3px outline. Tested with a keyboard.
+- **Paper with rust:** kept. See `DESIGN.md`.
+- **Punctuation:** page-title separators, ordinary full stops in sentences, and apostrophes inside scripts. Quotes in the text are now curly.
+- **Not run:** Design Slop Cop's browser scan, and the avoid-ai-writing detector on the new copy. The earlier audit scored every page 0 with the second one, so it wouldn't have shown a difference.
+
+## What changed
+
+| | Before | After |
+|---|---|---|
+| Home heading | Less busywork. More mission. | I build software for schools and nonprofits |
+| Work heading | Real problems. Practical solutions. | How three school tools came about |
+| Services heading | Three ways to work together | What you can hire me for |
+| Contact heading | What isn't working as well as it should? | Talk to Sean |
+| ChoiceReady | Less paperwork. More time welcoming families. | Collect and review Choice application documents |
+| Groundtruth | Find out if the thing you are doing is actually helping. | Plan a small program evaluation and make sense of the results |
+| Closing | The same line on 6 pages, another on 7 | A different next step on each page |
+| Body font | Inter | Libre Franklin |
+
+Also: About is a short story instead of a list of lessons, the lessons written for Sean in the Lab were removed, one-word steps say who does what, and the dark closing band is only on Home.
+
+## Tests
+
+Passed: seven widths from 320 to 1440px, 156 links, automated accessibility rules on every page, keyboard use of the menu and pictures, the contact draft in three ways, the calculator, and all seven tours.
+
+Not tested: screen readers, real devices, and a Lighthouse run.
+
+## Waiting on Sean
+
+Photos, what he's learned from the Lab projects, how quickly he replies to messages, pilot terms, and whether the About page sounds like him.

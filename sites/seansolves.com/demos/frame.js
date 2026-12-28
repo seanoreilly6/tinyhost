@@ -20,20 +20,20 @@
       ['compliance/app-requirements-view-overdue-4ae4.html', '141 days overdue', 30, 'Find out who has it', 'Overdue opens to a list with a due date and an owner on every line.'],
       ['compliance/app-requirements-5e3693-d445.html', 'Official deadline', 120, 'Understand one requirement', 'The official deadline, the person responsible and the schools it applies to. Further down: what to do, and the official source.'],
       ['compliance/app-calendar-55fc.html', 'Sun', 300, 'Plan the months ahead', 'The same work on a calendar. Official deadlines are kept apart from the earlier ones you set yourself.'],
-      ['compliance/app-reports-ce69.html', 'Completion history', 60, 'Keep the history', 'Who did what, and when, stays with the school. The next person won’t start from nothing.']],
+      ['compliance/app-reports-ce69.html', 'Completion history', 60, 'Keep the history', 'Who did what, and when, stays with the school. The next person can pick it up from there.']],
       end: 'A year of requirements became one shared list, with a deadline, an owner and a source for each.' },
     attendance: { scene: 'You’re the dean of students at a made-up school. It’s Monday, and you have half an hour for attendance.', steps: [
       ['attendance/index.html', 'Hill, Ines', 30, 'Who is missing the most?', 'Students with the most absences come first, so you know where to begin.'],
       ['attendance/students-b00000-52e7.html', 'Absence pathway', 200, 'Read one student’s story', 'Sam has missed 16 days. You can see which letters went home, when, and which step comes next.'],
       ['attendance/letters-11d8.html', 'Lane, Milo', 30, 'See who needs to hear from you', 'When a student reaches a step your school set, a letter is drafted and waits here.'],
       ['attendance/letters-s-letter-fa09.html', 'We are writing to inform you', 200, 'Read it before it goes', 'A person reads every letter and decides whether to send it. In this demo, sending is simulated.'],
-      ['attendance/reports-s-drill-9a89.html', 'Banks, Abel', 200, 'Look behind a percentage', 'In Reports, a rate opens to the students behind it. The number leads you back to a person.']],
+      ['attendance/reports-s-drill-9a89.html', 'Banks, Abel', 200, 'Look behind a percentage', 'In Reports, a rate opens to the students behind it.']],
       end: 'A list of absences became a short list of families to reach, with the letters drafted and the history in one place.' },
     pbis: { scene: 'You’re on the support team at a made-up high school. Several teachers are worried about the same student.', steps: [
       ['pbis/pbis-00b1.html', 'Eli', 60, 'It starts in class', 'A teacher picks a student from their own class list. Eli is in this one.'],
       ['pbis/pbis-s-recognize-cf8d.html', 'What did you see?', 150, 'Say what went well', 'Recognizing a student takes a few taps. Noting a concern works the same way.'],
       ['pbis/index.html', 'students to look at', 40, 'Notice who has nobody', 'Ten students have reached a point your school set, and no adult has taken them on yet.'],
-      ['pbis/pbis-support-view-review-who-none-45f3.html', 'Great with younger students', 110, 'Look closer, together', 'Eli is on the list. It’s a reason to ask how Eli is doing, not a judgment.'],
+      ['pbis/pbis-support-view-review-who-none-45f3.html', 'Great with younger students', 110, 'Look closer, together', 'Eli is on the list, with the records behind it. Now someone can ask how Eli is doing.'],
       ['pbis/pbis-students-cfd9894453-b969.html', 'What Eli does well', 120, 'Begin with strengths', 'Eli’s page opens with what Eli does well. There are no scores and no rankings.']],
       end: 'Separate notes from several adults became one student with a clear need, ready for someone to take on.' },
     'act-prep': { scene: 'You’re Sam, a made-up junior with good grades and ten free minutes.', steps: [
@@ -46,13 +46,13 @@
       ['groundtruth/', 'Find out if the thing', 60, 'Begin with a fair question', 'This is the working app. It helps you plan, ask and read the answers.'],
       [null, 'Neighborhood food pantry', 62, 'Your plan is saved', 'The pantry’s plan is kept here, ready to pick up again. Surveys download in a format that free collection tools can open.', ['Saved work']],
       [null, 'Worry about food, last month', 80, 'Count the answers', '40 made-up families answered. These totals are calculated in your browser.', ['Analyze results', 'Use 40 sample answers']],
-      [null, 'cannot tell you', 80, 'Say what you don’t know', 'The summary always comes with this panel. It keeps a hopeful result from turning into an overstated one.', ['Analyze results', 'Use 40 sample answers', 'Interpret the results']]],
+      [null, 'cannot tell you', 80, 'Say what you don’t know', 'The summary always comes with this panel.', ['Analyze results', 'Use 40 sample answers', 'Interpret the results']]],
       end: 'A funder’s question became a short survey, honest totals and a summary that states its limits. In this demo, the written summary is a prepared example.' },
     'team-skills': { scene: 'You lead a made-up community center. Everyone is busy, and the work isn’t spread the way it could be.', steps: [
       ['team-skills/assessment/demo/', 'A family event is six weeks away', 150, 'Each person reflects', 'This is the working app. Eight short questions about what gives you energy, with no wrong answers.'],
       ['team-skills/dashboard/demo/', 'Capability matrix', 250, 'See strengths side by side', 'You see each person’s strengths. You never see their answers.'],
       [null, 'Where people lean strongest', 150, 'Look at the whole team', 'This team has several analytical people, and nobody who leads with storytelling. That’s worth a conversation.', ['Team patterns']],
-      [null, 'Conversation starters', 100, 'Talk about it', 'It ends with questions for the team. The conversation is where the plan comes from.', ['Team patterns']]],
+      [null, 'Conversation starters', 100, 'Talk about it', 'It ends with questions for the team.', ['Team patterns']]],
       end: 'Eight questions each became a shared picture of the team, and a good place to start talking.' }
   };
   const tour = TOURS[slug], steps = tour ? tour.steps : [];
