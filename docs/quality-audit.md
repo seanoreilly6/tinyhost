@@ -42,6 +42,8 @@ Passed: seven widths from 320 to 1440px, 156 links, automated accessibility rule
 
 School Analytics was added afterward, with its own demo and tour, and passed the same checks.
 
+Later the same day, the Excel downloads and the Resources page were removed at Sean's request: he hadn't made them. Don't add downloads in his name that he hasn't made.
+
 Not tested: screen readers, real devices, and a Lighthouse run.
 
 ## Waiting on Sean

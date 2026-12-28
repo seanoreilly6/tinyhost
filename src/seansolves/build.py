@@ -1,8 +1,7 @@
 """Builds seansolves.com. Edit the words here and in content.py, then run: python3 src/seansolves/build.py"""
-import collections, html, json, pathlib, re
-import openpyxl
+import html, json, pathlib, re
 from PIL import Image
-from content import DATA, GROUPS, RESOURCES, STATUS, TOOLS
+from content import DATA, GROUPS, STATUS, TOOLS
 
 HERE = pathlib.Path(__file__).parent
 OUT = HERE.parent.parent / "sites/seansolves.com"
@@ -49,7 +48,7 @@ def helps(items): return '<dl class="helps">' + "".join(f"<div><dt>{a}</dt><dd>{
 def bullets(items): return "<ul>" + "".join(f"<li>{x}</li>" for x in items) + "</ul>"
 def slug(s): return s.lower().replace(" ", "-")
 
-NAV = [("services", "Services"), ("work", "Work"), ("resources", "Resources"), ("about", "About")]
+NAV = [("services", "Services"), ("work", "Work"), ("about", "About")]
 
 def header(path):
     here = path.split("/")[0]
@@ -67,7 +66,7 @@ def footer(path):
     joke = "<p>And yes, I know a name like Sean Solves is a lot of pressure.</p>" if path in ("", "about/", "contact/") else ""
     return f'''<footer><div class="wrap"><div class="cols">
   <div><a class="brand" href="/">{MARK}Sean Solves</a><p>Software and consulting for schools and nonprofits.</p>{joke}</div>
-  <div><h2>Explore</h2><ul class="plain"><li><a href="/tools/">All tools</a></li><li><a href="/work/">Work</a></li><li><a href="/resources/">Free resources</a></li><li><a href="/lab/">The Lab</a></li></ul></div>
+  <div><h2>Explore</h2><ul class="plain"><li><a href="/tools/">All tools</a></li><li><a href="/work/">Work</a></li><li><a href="/resources/busywork-calculator/">Busywork calculator</a></li><li><a href="/lab/">The Lab</a></li></ul></div>
   <div><h2>Work together</h2><ul class="plain"><li><a href="/services/">Services</a></li><li><a href="/privacy/">Data and privacy</a></li><li><a href="/about/">About Sean</a></li></ul></div>
   <div><h2>Contact</h2><ul class="plain"><li><a href="/contact/">Talk with Sean</a></li><li><a href="mailto:{MAIL}">{MAIL}</a></li></ul></div>
 </div><p class="small gap">Sean Solves is an independent business. It isn't affiliated with or endorsed by any school, employer or agency, including the Wisconsin Department of Public Instruction. ACT is a registered trademark of ACT, Inc., which isn't affiliated with this site.</p></div></footer>'''
@@ -273,37 +272,9 @@ page("privacy/", "Data and privacy | Sean Solves", "How each Sean Solves tool ha
 <section class="band sage"><div class="wrap split"><h2>About AI</h2><div><p>Some tools use it for drafting or summarizing. None of them let it make a decision about a person. Where it's used, it's listed above, along with what it receives.</p><p>The provider is Anthropic. We'd review its current terms together before your data is involved. You can ask for a tool with those features turned off.</p></div></div></section>{closing("Have a question this didn't answer?", "Ask me anything about how your information would be handled.", button="Ask about data")}''',
  script="const openHash = () => { const d = document.getElementById(location.hash.slice(1)); if (d && d.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } }; openHash(); addEventListener('hashchange', openHash);")
 
-# ---- Resources
-reqs = json.loads((HERE / "requirements.json").read_text())
-AREAS = [("Parental Choice", "Parental Choice programs"), ("SNSP", "Special Needs Scholarship Program"), ("School meals", "School meals"), ("Other", "Everything else")]
-def sheet(r):
-    ws = openpyxl.load_workbook(OUT / "files" / r["file"]).worksheets[0]
-    head = [ws.cell(4, c + 1).value for c in r["cols"]]
-    rows = r.get("rows") or [[ws.cell(5 + i, c + 1).value for c in r["cols"]] for i in range(3)]
-    fmt = lambda v: "" if v is None else "60%" if str(v) == '=IF(B5=0,"",B6/B5)' else "67%" if str(v) == '=IF(B6=0,"",B7/B6)' else html.escape(str(v))
-    return f'<div class="scroll sheet" tabindex="0" role="region" aria-label="Preview of {r["name"]}"><table><thead><tr>{"".join(f"<th>{h}</th>" for h in head)}</tr></thead><tbody>{"".join("<tr>" + "".join(f"<td>{fmt(v)}</td>" for v in row) + "</tr>" for row in rows)}</tbody></table></div>'
-def resource(r):
-    rel = f' Goes with <a href="/tools/{r["tool"]}/">{BY[r["tool"]]["name"]}</a>.' if r["tool"] else ""
-    return f'<div class="story" style="margin-bottom:3.5rem" id="{r["file"][:-5]}"><div><h2>{r["name"]}</h2><p>{r["solves"]}</p><p class="small"><b>For</b> {r["who"][0].lower() + r["who"][1:] if not r["who"].startswith("Nonprofit") else "nonprofit" + r["who"][9:]}.<br><b>Inside:</b> {r["has"]}<br><b>To use it:</b> {r["use"]}<br><b>Keep in mind:</b> {r["limit"]}</p><p><a class="btn" href="/files/{r["file"]}" download>Download<span style="position:absolute;clip-path:inset(50%)"> {r["name"]}</span></a> <span class="small">Excel, also opens in Google Sheets. Updated December 2026.{rel}</span></p></div>{sheet(r)}</div>'
-PLAN = "/resources/wisconsin-private-school-compliance-planner/"
-page("resources/", "Free tools and templates for schools and nonprofits | Sean Solves", "Free planners, trackers and calculators for schools and nonprofits, including a Wisconsin private school compliance planner.",
- top("Free spreadsheets and templates for school and nonprofit work", "Download what you need. I won't ask for your email, and you can share them with anyone.") + f'''
-<section class="band"><div class="wrap"><div class="cols three"><div><h2 style="font-size:1.6rem"><a href="{PLAN}">Wisconsin private school compliance planner</a></h2><p>One hundred requirements, each with its official source and room for an owner.</p></div><div><h2 style="font-size:1.6rem"><a href="/resources/busywork-calculator/">Busywork calculator</a></h2><p>See what a repetitive process takes from your team each year.</p></div><div><h2 style="font-size:1.6rem"><a href="/resources/sample-impact-report/">Sample impact report</a></h2><p>A complete report for a made-up food pantry, including what it can't show.</p></div></div></div></section>
-<section class="band near"><div class="wrap">{"".join(resource(r) for r in RESOURCES)}<p>Looking for things I'm still experimenting with? <a href="/lab/">Visit the Lab.</a></p></div></section>''')
-
-count = collections.Counter(r["area"] for r in reqs)
-def area(key, name):
-    seen = "".join(f'<li>{html.escape(r["title"])}. <a href="{html.escape(r["url"])}">Official source<span style="position:absolute;clip-path:inset(50%)"> for {html.escape(r["title"])}</span></a></li>' for r in reqs if r["area"] == key)
-    return f'<details class="fold"><summary>{name} ({count[key]})</summary><ul style="padding-bottom:1rem">{seen}</ul></details>'
-page(PLAN[1:], "Wisconsin private school compliance planner (free) | Sean Solves", "A free spreadsheet of 100 Wisconsin private school requirements: Choice programs, SNSP, school meals and more, each linked to its official source.", f'''
-<section class="page"><div class="wrap story"><div><p><a href="/resources/">All resources</a></p><h1>Wisconsin private school compliance planner</h1><p class="lead">One hundred requirements in one spreadsheet, each with its official source and room for an owner, a backup and your own deadline.</p><p><a class="btn" href="/files/wisconsin-private-school-compliance-planner.xlsx" download>Download the planner</a></p><p class="small">Excel, also opens in Google Sheets. Free, with no sign-up. Sources last checked November 13, 2026.</p></div>
-{sheet(dict(name="the compliance planner", file="wisconsin-private-school-compliance-planner.xlsx", cols=(1, 3, 4, 6), rows=[[reqs[0]["title"], "January 5", "Business manager", "In progress"]] + [[r["title"], "", "", "Not started"] for r in reqs[1:3]]))}</div></section>
-<section class="band"><div class="wrap split"><h2>How to use it</h2>{steps([("Cross off what doesn't apply", "Set the status to \"Does not apply\" for programs your school isn't in."), ("Give each row an owner and a backup", "Two names mean one absence won't cause a missed deadline."), ("Set your own deadline", "Open the official source, confirm the date, then choose one a week or two earlier."), ("Note where the proof is saved", "Write down the folder or link, so next year starts there.")])}</div></section>
-<section class="band sage"><div class="wrap split"><div><h2>What's in it</h2><p>Written for principals, business managers and Choice administrators.</p></div><div>{"".join(area(*a) for a in AREAS)}</div></div></section>
-<section class="band"><div class="wrap split"><h2>What it isn't</h2><div><p>It's a starting point, not legal advice, and it may not include every rule that applies to your school. Requirements change. Always confirm the current date and details at the official source.</p><p>Found something out of date? <a href="/contact/?about=compliance-tracker">Tell me</a> and I'll fix it.</p><p>If you'd like reminders, owners and proof in one shared place, that's what <a href="/tools/compliance-tracker/">Compliance Tracker</a> is being built for.</p></div></div></section>''', image="compliance-tracker")
-
+# ---- Calculator and sample report
 page("resources/busywork-calculator/", "Busywork calculator: what does it cost? | Sean Solves", "Estimate the staff time a repetitive process takes from your school or nonprofit each year, and how much you could get back.", f'''
-<section class="page"><div class="wrap" style="padding-bottom:var(--pad)"><p><a href="/resources/">All resources</a></p><h1>What is busywork costing you?</h1><p class="lead">Pick one repetitive process. Start from an example or use your own numbers.</p>
+<section class="page"><div class="wrap" style="padding-bottom:var(--pad)"><h1>What is busywork costing you?</h1><p class="lead">Pick one repetitive process. Start from an example or use your own numbers.</p>
 <div class="chips" role="group" aria-label="Examples" id="examples"><button type="button" data-v="Application processing,5,3,40,35,50">Application processing</button><button type="button" data-v="Attendance follow-up,3,4,38,35,40">Attendance follow-up</button><button type="button" data-v="Manual reporting,2,5,50,40,60">Manual reporting</button><button type="button" data-v="Compliance coordination,4,2,48,40,35">Compliance coordination</button></div>
 <div class="story"><form id="calc"><div class="cols two"><div class="field"><label for="p">People involved</label><input id="p" type="number" inputmode="numeric" min="0" max="1000" value="5"></div><div class="field"><label for="h">Hours each, per week</label><input id="h" type="number" inputmode="decimal" min="0" max="60" step="0.25" value="3"></div><div class="field"><label for="w">Weeks per year</label><input id="w" type="number" inputmode="numeric" min="0" max="52" value="40"></div><div class="field"><label for="r">Cost per hour, with benefits ($)</label><input id="r" type="number" inputmode="decimal" min="0" max="500" value="35"></div></div><div class="field"><label for="c">Share that could go away: <output id="cv" for="c">50%</output></label><input id="c" type="range" min="0" max="100" step="5" value="50" style="padding:0;accent-color:var(--green)"></div>
 <p><button class="btn line" type="button" id="again">Reset</button></p><p class="small">The examples are made-up starting points. Change anything.</p></form>
@@ -325,12 +296,12 @@ mark(); calc();''')
 
 def meter(l, k): return f'<div class="meter">{l}: <b>{k} of 40</b><i style="--w:{k / .4}%"></i></div>'
 page("resources/sample-impact-report/", "Sample nonprofit impact report | Sean Solves", "A complete, made-up example of an honest impact report for a food pantry, including what the evidence can't show.",
- '<section class="page"><div class="wrap"><p><a href="/resources/">All resources</a></p><h1>Do families worry less about food?</h1><p class="lead">Neighborhood Food Pantry, a sample report. The pantry, the people and the numbers are all made up.</p></div></section>' + f'''
+ '<section class="page"><div class="wrap"><p><a href="/tools/groundtruth/">Groundtruth</a></p><h1>Do families worry less about food?</h1><p class="lead">Neighborhood Food Pantry, a sample report. The pantry, the people and the numbers are all made up.</p></div></section>' + f'''
 <section class="band"><div class="wrap split"><h2>The short answer</h2><p class="lead">People who come to the pantry say they worry about food less than before. Of the 40 who answered, 30 said they used to worry often or always. Now 5 do.</p></div></section>
 <section class="band sage"><div class="wrap cols two"><div><h3>Before the pantry</h3>{meter("Always", 10)}{meter("Often", 20)}{meter("Sometimes", 10)}{meter("Rarely", 0)}{meter("Never", 0)}</div><div><h3>In the last month</h3>{meter("Always", 0)}{meter("Often", 5)}{meter("Sometimes", 15)}{meter("Rarely", 15)}{meter("Never", 5)}</div></div></section>
 <section class="band"><div class="wrap split"><h2>What else we learned</h2><div><p>Ten of the 40 still put off a bill last month to buy food. Three weren't sure.</p><p>In their own words, many people talked about calmer weeks at home: "Sundays are calmer now." Several said the hours are hard: "I work until six so I miss it most weeks."</p></div></div></section>
 <section class="band dark"><div class="wrap split"><h2>What this can't tell us</h2>{bullets(["That the pantry caused the change. Nobody outside the pantry was asked.", "How people who stopped coming feel.", "Exactly how things were before. People were remembering."])}</div></section>
-<section class="band"><div class="wrap split"><h2>What we'll do next</h2><div>{bullets(["Try one evening pickup and see who comes.", "Ask the same questions again in three months.", "Call a few families who stopped coming."])}<p style="margin-top:1.5rem"><a class="btn" href="/files/groundtruth-sample-survey-xlsform.xlsx" download>Download the survey form</a><a class="btn line" href="/tools/groundtruth/">Make your own with Groundtruth</a></p></div></div></section>''', image="groundtruth")
+<section class="band"><div class="wrap split"><h2>What we'll do next</h2><div>{bullets(["Try one evening pickup and see who comes.", "Ask the same questions again in three months.", "Call a few families who stopped coming."])}<p style="margin-top:1.5rem"><a class="btn" href="/tools/groundtruth/">Make your own with Groundtruth</a></p></div></div></section>''', image="groundtruth")
 
 # ---- Lab
 def bench(title, ask_, does, now): return f'<div class="split" style="padding:1.75rem 0;border-top:1px solid var(--line)"><div><h2 style="font-size:1.6rem">{title}</h2><p class="small"><b>Status:</b> {now}</p></div><div><p style="font:500 1.3rem/1.35 var(--serif)">{ask_}</p><p>{does}</p></div></div>'

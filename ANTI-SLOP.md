@@ -27,6 +27,7 @@ Contractions. Ordinary full stops. Limits, sources, dates and status labels, wor
 
 - [ ] Read Home, Services, Work and one tool page in one sitting. Does anything repeat?
 - [ ] New facts about Sean were approved by Sean.
+- [ ] Nothing is offered as Sean's work unless he made it. No filler downloads.
 - [ ] Privacy statements still match the code.
 - [ ] `python3 src/seansolves/check.py` passes.
 
