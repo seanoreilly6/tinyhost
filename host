@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Tiny static site host. Set SERVER first, e.g. export SERVER=root@1.2.3.4
+set -euo pipefail
+
+usage() {
+  echo "usage: host setup | deploy <folder> <domain> | rollback <domain> | list"
+  exit 1
+}
+
+check_domain() {
+  [[ $1 =~ ^[a-z0-9-]+(\.[a-z0-9-]+)+$ ]] || { echo "bad domain: $1"; exit 1; }
+}
+
+: "${SERVER:?set SERVER, e.g. export SERVER=root@1.2.3.4}"
+
+case "${1:-}" in
+  setup)
+    ssh "$SERVER" 'apt-get update && apt-get install -y caddy && mkdir -p /srv/sites'
+    ssh "$SERVER" 'cat > /etc/caddy/Caddyfile && systemctl restart caddy' < "$(dirname "$0")/Caddyfile"
+    ;;
+  deploy)
+    [ $# = 3 ] || usage
+    check_domain "$3"
+    [ -f "$2/index.html" ] || { echo "no index.html in $2"; exit 1; }
+    version=$(date -u +%Y%m%d-%H%M%S)
+    tar -C "$2" --exclude=.git --exclude='.env*' -cz . | ssh "$SERVER" "set -e
+      cd /srv/sites; mkdir -p $3/$version
+      tar -xz --no-same-owner -C $3/$version
+      chmod -R a+rX $3
+      ln -sfn $version $3/current"
+    echo "live: https://$3 ($version)"
+    ;;
+  rollback)
+    [ $# = 2 ] || usage
+    check_domain "$2"
+    ssh "$SERVER" "set -e
+      cd /srv/sites/$2
+      previous=\$(ls -d [0-9]* | grep -B1 -x \$(readlink current) | head -1)
+      [ \$previous != \$(readlink current) ] || { echo 'nothing older to roll back to'; exit 1; }
+      ln -sfn \$previous current; echo \"now on \$previous\""
+    ;;
+  list)
+    ssh "$SERVER" 'cd /srv/sites; for s in */; do [ -L "$s/current" ] && echo "${s%/}  $(readlink "$s/current")"; done; true'
+    ;;
+  *) usage ;;
+esac

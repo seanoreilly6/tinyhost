@@ -1,0 +1,24 @@
+{
+	on_demand_tls {
+		ask http://localhost:5555
+	}
+}
+
+# Any domain with a folder in /srv/sites is served, with automatic HTTPS.
+https:// {
+	tls {
+		on_demand
+	}
+	root * /srv/sites/{host}/current
+	encode gzip
+	file_server
+}
+
+# Only get certificates for domains we actually host.
+http://localhost:5555 {
+	bind 127.0.0.1
+	root * /srv/sites
+	@hosted file /{query.domain}/current/
+	respond @hosted 200
+	respond 404
+}
