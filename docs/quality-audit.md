@@ -40,6 +40,8 @@ Also: About is a short story instead of a list of lessons, the lessons written f
 
 Passed: seven widths from 320 to 1440px, 156 links, automated accessibility rules on every page, keyboard use of the menu and pictures, the contact draft in three ways, the calculator, and all seven tours.
 
+School Analytics was added afterward, with its own demo and tour, and passed the same checks.
+
 Not tested: screen readers, real devices, and a Lighthouse run.
 
 ## Waiting on Sean

@@ -22,6 +22,14 @@
       ['compliance/app-calendar-55fc.html', 'Sun', 300, 'Plan the months ahead', 'The same work on a calendar. Official deadlines are kept apart from the earlier ones you set yourself.'],
       ['compliance/app-reports-ce69.html', 'Completion history', 60, 'Keep the history', 'Who did what, and when, stays with the school. The next person can pick it up from there.']],
       end: 'A year of requirements became one shared list, with a deadline, an owner and a source for each.' },
+    analytics: { scene: 'You lead a made-up school. The board meets Thursday, and you have questions that sit in five different systems.', steps: [
+      ['analytics/index.html', 'What stands out', 120, 'Start with what stands out', 'The enrollment page reads admissions records and points out what’s unusual. Here, grade 9 turned down the most offers.'],
+      ['analytics/enrollment-seats.html', 'New students who came back', 90, 'Follow the question', 'Do new families stay? This page adds the student system, so you can compare new students with everyone else.'],
+      ['analytics/grades.html', 'Alpha, Ana', 30, 'Move to another system', 'These grades come from the gradebook and are matched with teams and activities.'],
+      ['analytics/student.html', 'Behavior', 120, 'Get to one student', 'Behavior, attendance and grades for a single student. Names show only to people who are allowed to see them.'],
+      ['analytics/hiring-sources.html', 'What stands out', 100, 'Ask about something else entirely', 'Hiring works the same way. This page compares where applicants come from with who gets hired.'],
+      ['analytics/accreditation.html', 'Wisconsin Religious', 200, 'Get ready for a visit', 'Evidence is counted by standard, so you can see what’s missing long before the visit.']],
+      end: 'Admissions, enrollment, grades, attendance, hiring and accreditation answered questions from the same place, in one sitting.' },
     attendance: { scene: 'You’re the dean of students at a made-up school. It’s Monday, and you have half an hour for attendance.', steps: [
       ['attendance/index.html', 'Hill, Ines', 30, 'Who is missing the most?', 'Students with the most absences come first, so you know where to begin.'],
       ['attendance/students-b00000-52e7.html', 'Absence pathway', 200, 'Read one student’s story', 'Sam has missed 16 days. You can see which letters went home, when, and which step comes next.'],
