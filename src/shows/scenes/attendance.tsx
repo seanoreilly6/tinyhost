@@ -1,89 +1,53 @@
-import { Button, Collapse, Stage, Window, type Act } from '../kit'
+import { Button, Collapse, Count, Stage, type Act } from '../kit'
 import './look.css'
 import './attendance.css'
 
-// A dean opens the student with the most absences, sends the letter that's due,
-// and the pathway records it. "Roster" goes back, which is how the loop resets.
-type S = { page: 'roster' | 'student'; sent: boolean }
-const START: S = { page: 'roster', sent: false }
-
-const ROSTER = [
-  { name: 'Stone, Sam', abs: 16, rate: '81.4%' },
-  { name: 'Soto, Gia', abs: 13, rate: '84.9%' },
-  { name: 'Harper, Wren', abs: 13, rate: '84.9%' },
-  { name: 'Hale, Omar', abs: 12, rate: '86.0%' },
-  { name: 'Marsh, Maya', abs: 11, rate: '87.2%' },
-  { name: 'Cruz, Leo', abs: 9, rate: '89.5%' },
-]
-const STEPS = [
-  { n: 5, what: 'Note home', when: 'Letter sent Sep 15' },
-  { n: 12, what: 'Family meeting', when: 'Letter sent Oct 23' },
-  { n: 16, what: 'Attendance contract', when: 'Letter sent today' },
-]
+// Follow-up, not a report. The list says who comes first; the student's page
+// says what has already gone home; the next letter goes out and the record
+// keeps it. No browser frame: the timeline is the picture.
+type S = { sel: boolean; sent: boolean; saved: boolean }
+const START: S = { sel: false, sent: false, saved: false }
+const LIST = [['Sam Stone', 16], ['Gia Soto', 13], ['Wren Harper', 13], ['Omar Hale', 12], ['Maya Marsh', 12], ['Leo Cruz', 9]] as const
+const STEPS = [{ n: 5, what: 'Note home', when: 'Letter sent Sep 15' }, { n: 12, what: 'Family meeting', when: 'Letter sent Oct 23' }, { n: 16, what: 'Attendance contract', when: 'Letter sent today' }]
 
 async function script(a: Act<S>) {
-  await a.wait(900)
-  a.mark('open')
-  await a.click({ at: 'row', x: 0.42, y: 0.6 })
-  await a.set({ page: 'student' })
   await a.wait(1500)
+  a.mark('open')
+  await a.click({ at: 'sam', x: 0.72, y: 0.74 })
+  await a.set({ sel: true })
+  await a.wait(1900)
   a.mark('send')
-  await a.click({ at: 'send', x: 0.85, y: 0.7 })
+  await a.click({ at: 'send', x: 0.86, y: 0.72 })
   await a.set({ sent: true })
-  await a.wait(700)
-  await a.move({ at: 'student', x: 0.62, y: 0.3 })
-  await a.wait(2600)
-  a.mark('back')
-  await a.click({ at: 'back', x: 0.9, y: 0.7 })
-  await a.set({ page: 'roster' })
-  await a.wait(450)
-  await a.snap({ sent: false })
-  await a.move({ at: 'row', x: 0.7, y: 2.6 })
-  await a.wait(500)
+  await a.wait(800)
+  await a.set({ saved: true })
+  await a.move({ at: 'pane', x: 0.93, y: 0.1 })
+  await a.wait(900)
+  a.mark('done')
 }
 
 export function Attendance() {
   return (
-    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill className="look at"
-      initial={START} poster={{ page: 'student', sent: true }} script={script}
-      cursor={{ at: { wide: { x: 380, y: 300 }, compact: { x: 250, y: 240 } } }}>
-      {(s, _rect, layout) => (
-        <Window className="front at-win">
-          <div className="appbar"><span className="cap">Attendance</span></div>
-          <div className="at-pages">
-            <div className="at-page" data-on={s.page === 'roster' || undefined}>
-              <div className="cap at-h">Attendance roster</div>
-              <div className="at-table">
-                <div className="at-tr at-th cap"><span>Student</span><span>Absences</span><span>Attendance</span></div>
-                {ROSTER.map((r, i) => (
-                  <div key={r.name} className="at-tr" data-target={i ? undefined : 'row'}>
-                    <span className="at-name">{r.name}</span><span className="at-num">{r.abs}</span><span><b className="at-rate" data-low={i < 5 || undefined}>{r.rate}</b></span>
-                  </div>
-                ))}
-              </div>
-            </div>
-            <div className="at-page" data-on={s.page === 'student' || undefined} data-target="student">
-              <div className="at-back cap" data-target="back">← Roster</div>
-              <div className="at-head"><div className="cap at-h">Sam Stone</div><div className="at-stat"><b>16</b> absences</div></div>
-              <div className="at-path">
-                {(layout === 'compact' ? STEPS.slice(1) : STEPS).map((p) => {
-                  const last = p.n === 16, done = !last || s.sent
-                  return (
-                    <div key={p.n} className="at-step" data-done={done || undefined}>
-                      <span className="at-dot">{p.n}</span>
-                      <div className="at-text">
-                        <div className="at-what">{p.what}</div>
-                        <Collapse open={done}><div className="cap at-when">{p.when}</div></Collapse>
-                      </div>
-                      {last && <Button variant={s.sent ? 'secondary' : 'primary'} size="large" data-target="send" className="at-send">{s.sent ? 'Sent' : 'Send letter'}</Button>}
-                    </div>
-                  )
-                })}
-              </div>
+    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill play="once" className="look at" initial={START}
+      poster={{ sel: true, sent: true, saved: true }} script={script} cursor={{ at: { wide: { x: 330, y: 330 }, compact: { x: 250, y: 250 } } }}>
+      {(s, _r, layout) => (<>
+        <div className="at-list">
+          <div className="at-big"><Count value={s.saved ? 27 : 28} /></div><div className="cap at-sub">{layout === 'wide' ? 'families to reach' : 'to reach'}</div>
+          {LIST.map(([n, d], i) => <div key={n} className="at-kid" data-target={i ? undefined : 'sam'} data-on={(!i && s.sel) || undefined}><span>{layout === 'wide' ? n : n.split(' ')[0]}</span><b>{!i && s.saved ? '✓' : d}</b></div>)}
+        </div>
+        <div className="at-pane" data-target="pane">
+          <div className="at-hint" data-off={s.sel || undefined}>Most absences first. Open one to see what has already gone home.</div>
+          <div className="at-one" data-on={s.sel || undefined}>
+            <div className="cap at-h">Sam Stone</div>
+            <div className="at-line">{STEPS.map((p) => {
+              const last = p.n === 16, ok = !last || s.sent
+              return <div key={p.n} className="at-step" data-done={ok || undefined}><span className="at-dot">{p.n}</span><div className="at-text"><div className="at-what">{p.what}</div><Collapse open={ok}><div className="cap at-when">{p.when}</div></Collapse></div>{last && <Button size="large" variant={s.sent ? 'secondary' : 'primary'} data-target="send" className="at-send">{s.sent ? 'Sent' : 'Send letter'}</Button>}</div>
+            })}
+              <div className="at-step at-next" data-show={s.saved || undefined}><span className="at-dot">20</span><div className="at-text"><div className="at-what">{layout === 'wide' ? 'Next: meeting with leadership' : 'Next: leadership'}</div></div></div>
             </div>
           </div>
-        </Window>
-      )}
+        </div>
+      </>)}
     </Stage>
   )
 }

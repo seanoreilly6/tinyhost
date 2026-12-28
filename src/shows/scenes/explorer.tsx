@@ -19,18 +19,13 @@ async function script(a: Act<S>) {
   await a.set({ hot: true, typing: false })
   await a.wait(500)
   await a.move({ at: 'plot', x: 0.96, y: 0.06 })
-  await a.wait(3700)
-  a.mark('clear')
-  await a.click('clear')
-  await a.set({ hot: false, q: '' })
-  await a.wait(900)
-  await a.move({ at: 'plot', x: 0.7, y: 0.86 })
-  await a.wait(300)
+  await a.wait(400)
+  a.mark('done')
 }
 
 export function Explorer() {
   return (
-    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill className="look ex" initial={START}
+    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill play="once" className="look ex" initial={START}
       poster={{ q: NAME, typing: false, hot: true }} script={script} cursor={{ at: { wide: { x: 390, y: 350 }, compact: { x: 250, y: 262 } } }}>
       {(s, _r, layout) => (
         <Window className="front ex-win">

@@ -15,17 +15,12 @@ async function script(a: Act<S>) {
   await a.set({ by: 'an' })
   await a.wait(1100)
   await a.move({ at: 'rows', x: 0.36, y: 0.75 })
-  await a.wait(3300)
-  a.mark('back')
-  await a.click({ at: 'person', x: 0.8, y: 0.75 })
-  await a.set({ by: 'name' })
-  await a.wait(1300)
-  await a.move({ at: 'rows', x: 0.36, y: 0.62 })
   await a.wait(400)
+  a.mark('done')
 }
 export function TeamSkills() {
   return (
-    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill className="look tm" initial={{ by: 'name' }} poster={{ by: 'an' }} script={script}
+    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill play="once" className="look tm" initial={{ by: 'name' }} poster={{ by: 'an' }} script={script}
       cursor={{ at: { wide: { x: 205, y: 300 }, compact: { x: 120, y: 220 } } }}>
       {(s) => (
         <Window className="front tm-win">

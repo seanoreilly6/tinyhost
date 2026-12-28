@@ -13,17 +13,12 @@ async function script(a: Act<S>) {
   await a.set({ g: 1 })
   await a.wait(900)
   await a.move({ at: 'rows', x: 0.5, y: 0.9 })
-  await a.wait(3900)
-  a.mark('all')
-  await a.click({ at: 'all', x: 0.85, y: 0.75 })
-  await a.set({ g: 0 })
-  await a.wait(1000)
-  await a.move({ at: 'rows', x: 0.6, y: 0.8 })
-  await a.wait(300)
+  await a.wait(400)
+  a.mark('done')
 }
 export function Funnel() {
   return (
-    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill className="look fn" initial={{ g: 0 }} poster={{ g: 1 }} script={script}
+    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill play="once" className="look fn" initial={{ g: 0 }} poster={{ g: 1 }} script={script}
       cursor={{ at: { wide: { x: 320, y: 300 }, compact: { x: 220, y: 230 } } }}>
       {(s) => (
         <Window className="front fn-win">

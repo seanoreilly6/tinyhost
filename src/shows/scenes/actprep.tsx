@@ -18,17 +18,12 @@ async function script(a: Act<S>) {
   await a.set({ checked: true })
   await a.wait(700)
   await a.move({ at: 'go', x: 2, y: 0.6 })
-  await a.wait(4300)
-  a.mark('again')
-  await a.click({ at: 'go', x: 0.88, y: 0.72 })
-  await a.set({ checked: false, pick: false })
-  await a.wait(800)
-  await a.move({ at: 'go', x: 2.3, y: 0.4 })
-  await a.wait(300)
+  await a.wait(400)
+  a.mark('done')
 }
 export function ActPrep() {
   return (
-    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill className="look ap" initial={START} poster={{ pick: true, checked: true }} script={script}
+    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill play="once" className="look ap" initial={START} poster={{ pick: true, checked: true }} script={script}
       cursor={{ at: { wide: { x: 380, y: 330 }, compact: { x: 250, y: 250 } } }}>
       {(s) => (
         <Window className="front ap-win">

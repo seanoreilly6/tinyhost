@@ -21,17 +21,12 @@ async function script(a: Act<S>) {
   await a.set({ saved: true })
   await a.wait(500)
   await a.move({ at: 'undo', x: 1.3, y: -1.2 })
-  await a.wait(2700)
-  a.mark('undo')
-  await a.click('undo')
-  await a.set({ saved: false, sel: false })
-  await a.wait(700)
-  await a.move({ at: 'kid', x: 1.5, y: 1.4 })
-  await a.wait(300)
+  await a.wait(400)
+  a.mark('done')
 }
 export function Pbis() {
   return (
-    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill className="look pb" initial={START} poster={{ sel: true, open: false, saved: true }} script={script}
+    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill play="once" className="look pb" initial={START} poster={{ sel: true, open: false, saved: true }} script={script}
       cursor={{ at: { wide: { x: 455, y: 300 }, compact: { x: 300, y: 240 } } }}>
       {(s, _r, layout) => (
         <Window className="front pb-win">

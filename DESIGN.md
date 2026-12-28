@@ -22,8 +22,11 @@ Tokens are at the top of `sites/seansolves.com/style.css`. Text is at least 15px
 - Home: headline, three ways in (a problem, a tool, something free), School Analytics as the flagship, problems beside the tools that came from them, one story with a few lines about Sean, one question.
 - Tools are grouped by what someone can do with them today: free now, available, pilot, in development. No counts in the text.
 - Say "illustrative data" for demos and "real state data" for School Explorer.
-- Every tool has a moving scene (`src/shows`), drawn from its real screens. One thing happens in each, and each can be stopped. Sean asked for all of them to move. School Explorer's uses real, public data.
-- The slideshow holds five slides and one small pause button. Sean asked for no row of controls.
+- Every tool has a moving scene (`src/shows`), drawn from its real screens. Each tells one short story, plays once, and stays on its result; the small button pauses or replays it. Sean asked for all of them to move. School Explorer's uses real, public data.
+- The slideshow holds the tools that have no row of their own on the home page. Sean asked for no row of controls.
+- The home page opens with records turning into an answer (`home.js`, `home.css`). Every fact in an answer must be visible in one of the records, and it stays labeled as an illustration. The records are the picture: no glows, particles or network diagrams.
+- School Analytics on the home page works its sentences out from the numbers in `data-d`. Never type in a finding by hand.
+- A scene shows only what the tool does today. It uses a browser frame only when the screen itself is the point.
 
 ## Layout
 

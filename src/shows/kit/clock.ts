@@ -45,15 +45,25 @@ export interface ClockControl {
 
 type Host = { __stageshow?: { clock?: ClockControl } }
 
+// Changed from Stageshow's original: hold() pauses it.
+type Timer = { fn: () => void; due: number; raw: number }
+let heldAt: number | null = null, lost = 0, ids = 0
+const timers = new Map<number, Timer>(), frames = new Map<number, FrameRequestCallback>(), raws = new Map<number, number>()
+
 /**
  * The clock the kit and its scenes read. Each call goes to the page's global
  * at call time, so under a recorder it is the virtual clock and otherwise
  * the real one.
  */
 export const clock = {
-  now: (): number => performance.now(),
-  raf: (fn: FrameRequestCallback): number => requestAnimationFrame(fn),
-  cancelRaf: (id: number): void => cancelAnimationFrame(id),
+  now: (): number => (heldAt ?? performance.now()) - lost,
+  raf: (fn: FrameRequestCallback): number => {
+    const id = ++ids
+    const run = () => { if (heldAt !== null) { frames.set(id, fn); return } raws.delete(id); fn(clock.now()) }
+    raws.set(id, requestAnimationFrame(run))
+    return id
+  },
+  cancelRaf: (id: number): void => { cancelAnimationFrame(raws.get(id) ?? 0); raws.delete(id); frames.delete(id) },
   // Layout must finish even when a preview is paused. Keep these callbacks
   // separate: running arbitrary motion RAFs at a frozen timestamp can still
   // advance a spring that integrates once per callback.
@@ -63,8 +73,32 @@ export const clock = {
     if (recording) recording.cancelLayoutFrame(id)
     else cancelAnimationFrame(id)
   },
-  timeout: (fn: () => void, ms: number): number => window.setTimeout(fn, ms),
-  clearTimeout: (id: number): void => window.clearTimeout(id),
+  timeout: (fn: () => void, ms: number): number => {
+    const id = ++ids
+    const t: Timer = { fn: () => { timers.delete(id); fn() }, due: clock.now() + ms, raw: 0 }
+    timers.set(id, t)
+    if (heldAt === null) t.raw = window.setTimeout(t.fn, ms)
+    return id
+  },
+  clearTimeout: (id: number): void => { window.clearTimeout(timers.get(id)?.raw); timers.delete(id) },
+  /** Sean Solves: holds every scene on the page where it is, and lets it go on from there. */
+  hold(on: boolean): void {
+    if (on === (heldAt !== null)) return
+    const css = document.getAnimations().filter((a) => ((a.effect as KeyframeEffect | null)?.target as Element | null)?.closest?.('.ss-stage'))
+    if (on) {
+      heldAt = performance.now()
+      timers.forEach((t) => window.clearTimeout(t.raw))
+      css.forEach((a) => a.pause())
+      return
+    }
+    lost += performance.now() - heldAt!
+    heldAt = null
+    timers.forEach((t) => { t.raw = window.setTimeout(t.fn, Math.max(0, t.due - clock.now())) })
+    const waiting = [...frames]
+    frames.clear()
+    waiting.forEach(([id, fn]) => { raws.set(id, requestAnimationFrame(() => { raws.delete(id); fn(clock.now()) })) })
+    css.forEach((a) => a.play())
+  },
   /** The recorder's control while one drives the page, else null. */
   get recording(): ClockControl | null {
     return typeof window === 'undefined' ? null : ((window as unknown as Host).__stageshow?.clock ?? null)
