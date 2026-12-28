@@ -16,5 +16,11 @@
   "old": "<td data-h=\"Under the state’s rules\">I haven’t found a state rule that requires one.</td>",
   "new": "<td data-h=\"Under the state’s rules\">Not required, but sure is helpful.</td>",
   "n": 0
+ },
+ {
+  "page": "",
+  "old": "<h1>Less busywork.<br>More mission.</h1>",
+  "new": "<h1>Less busywork.<br>More mission work.</h1>",
+  "n": 0
  }
 ]
