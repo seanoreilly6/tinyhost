@@ -169,7 +169,7 @@ footer h2 { font: 700 1.0625rem var(--body); letter-spacing: 0; margin-bottom: .
 .slides { min-width: 0; } .track { position: relative; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .track::-webkit-scrollbar { display: none; }
 .slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; padding: 2px; } .slide .shot { box-shadow: none; } .slide .shot img { aspect-ratio: 4 / 3; object-fit: cover; object-position: top; }
 .slide figcaption { min-height: 3em; max-width: none; } .slide figcaption a { font-weight: 600; }
-.slides-bar { display: flex; align-items: center; gap: .5rem; margin-top: .25rem; } .slides-bar button { font: inherit; font-weight: 600; min-width: 2.75rem; min-height: 2.75rem; background: none; border: 1px solid var(--line); border-radius: var(--round); color: inherit; cursor: pointer; } .slides-bar button:hover { border-color: currentColor; } .slides-bar span { min-width: 4rem; text-align: center; font-variant-numeric: tabular-nums; } .slides-bar .play { margin-left: auto; padding: 0 .9rem; }
+.slides { position: relative; } .slides .play { position: absolute; z-index: 1; left: .75rem; top: .75rem; font: inherit; font-weight: 600; padding: .6rem 1rem; background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: var(--round); } .slides .play:not(:focus) { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); }
 
 /* Pieces the editor can add */
 .card { background: #fff; border: 1px solid var(--line); border-radius: var(--round); padding: 1.5rem; color: var(--ink); } .cols.four { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); }

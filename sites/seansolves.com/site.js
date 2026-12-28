@@ -27,14 +27,12 @@ document.addEventListener('DOMContentLoaded', () => {
   $$('.slides').forEach(box => {
     const track = box.querySelector('.track'), slides = $$('.slide', track), n = slides.length; if (n < 2) return;
     const secs = +box.dataset.seconds || 5; let at = 0, on = !calm && box.dataset.seconds !== '0', held = false, seen = true, timer;
-    const bar = document.createElement('div'); bar.className = 'slides-bar';
-    bar.innerHTML = `<button type="button" aria-label="Previous slide">‹</button><button type="button" aria-label="Next slide">›</button><span aria-live="off"></span><button type="button" class="play"></button>`;
-    const [prev, next, play] = $$('button', bar), count = bar.querySelector('span');
-    const draw = () => { count.textContent = `${at + 1} of ${n}`; play.textContent = on ? 'Pause' : 'Play'; slides.forEach((s, i) => { s.inert = i !== at; }); };
+    const play = document.createElement('button'); play.type = 'button'; play.className = 'play'; // shows only when reached with a keyboard
+    const draw = () => { play.textContent = on ? 'Pause the slides' : 'Play the slides'; slides.forEach((s, i) => { s.inert = i !== at; }); };
     const go = i => { at = (i + n) % n; track.scrollTo({ left: slides[at].offsetLeft - slides[0].offsetLeft, behavior: calm ? 'auto' : 'smooth' }); draw(); };
     const tick = () => { clearInterval(timer); if (on) timer = setInterval(() => { if (!held && seen && !document.hidden) go(at + 1); }, secs * 1000); };
     const stop = () => { on = false; tick(); draw(); };
-    prev.onclick = () => { go(at - 1); tick(); }; next.onclick = () => { go(at + 1); tick(); }; play.onclick = () => { on = !on; tick(); draw(); };
+    play.onclick = () => { on = !on; tick(); draw(); };
     box.addEventListener('mouseenter', () => { held = true; }); box.addEventListener('mouseleave', () => { held = false; });
     box.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) held = true; }); box.addEventListener('focusout', () => { held = false; });
     track.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') stop(); });
@@ -42,7 +40,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let settle; track.addEventListener('scroll', () => { clearTimeout(settle); settle = setTimeout(() => { at = Math.max(0, Math.min(n - 1, Math.round(track.scrollLeft / track.clientWidth))); draw(); }, 120); });
     addEventListener('resize', () => track.scrollTo({ left: slides[at].offsetLeft - slides[0].offsetLeft }));
     new IntersectionObserver(e => { seen = e[0].isIntersecting; }).observe(box);
-    box.append(bar); draw(); tick();
+    box.prepend(play); draw(); tick();
   });
 
   // A link to a closed section opens it
