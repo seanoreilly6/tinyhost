@@ -42,6 +42,10 @@
   ul { margin: 0; padding-left: 1.2rem; }
   .try { margin: 1rem 0 0; }
   .try a, li a { color: #234a68; font-weight: 600; }
+  #about { background: var(--oat); padding: 3.5rem 0 2.5rem; }
+  #about .wrap { display: grid; gap: 1.25rem 3rem; }
+  #about p { margin: 0 0 1rem; }
+  footer h2 { max-width: 24em; font-size: clamp(1.7rem, 4vw, 2.25rem); }
   footer { background: var(--leather); color: #fff8ea; padding: 4rem 0 2rem; }
   footer a:focus-visible { outline-color: #fff8ea; }
   small { display: block; margin-top: 3rem; font-size: .9rem; color: var(--oat); }
@@ -51,7 +55,7 @@
     .name { width: auto; margin-right: auto; }
     nav .name { padding-bottom: .7rem; }
     .menu { grid-template-columns: repeat(3, 1fr); }
-    article { grid-template-columns: 5fr 7fr; }
+    article, #about .wrap { grid-template-columns: 5fr 7fr; }
   }
 </style>
 </head>
@@ -67,8 +71,8 @@
         <div><p>Teams and programs</p><a href="#team-skills">Team Skills Alignment<span>Who should do what</span></a><a href="#groundtruth">Groundtruth<span>Impact evaluation</span></a></div>
     </div>
   </details>
-  <a href="#websites">Websites</a>
-  <a href="#consulting">Consulting</a>
+  <a href="#services">Services</a>
+  <a href="#about">About</a>
   <a href="#contact">Contact</a>
 </div></nav>
 
@@ -166,7 +170,7 @@
       <p class="try"><a href="demos/groundtruth/">Try the Groundtruth demo</a></p>
     </div>
   </article>
-  <h2 class="group">Services</h2>
+  <h2 class="group" id="services">Services</h2>
   <article id="websites">
     <h3><span>Sean solves</span>Websites</h3>
     <div>
@@ -190,9 +194,19 @@
   </article>
 </main>
 
+<section id="about"><div class="wrap">
+  <h2>A practical mind.<br>A people-first approach.</h2>
+  <div>
+    <p>As a Peace Corps volunteer in Kyrgyzstan, Sean helped villagers use a simple Google search to learn how to preserve their apple harvest. It taught him that technology is most valuable when it solves real problems for real people.</p>
+    <p>Raised on a Vermont farm, Sean studied economics at Marquette University and international affairs at the Fletcher School at Tufts University.</p>
+    <p>As a school leader, Sean has built tools that help educators recognize struggling students sooner, admissions teams spend more time welcoming families, and students receive academic support tailored to their individual needs.</p>
+    <p>Through Sean Solves, he brings firsthand experience, practical thinking, and a genuine appreciation for the challenges facing schools and nonprofits. His goal is simple: help organizations make a greater impact with the resources they already have.</p>
+  </div>
+</div></section>
+
 <footer id="contact"><div class="wrap">
-  <h2>What's taking too long?</h2>
-  <p>Describe it in a few sentences, or ask for a demo. And yes, he knows a name like Sean Solves is a lot of pressure.</p>
+  <h2>What's costing your team time or money that could be better spent serving others?</h2>
+  <p>Let's talk. Describe it in a few sentences, or ask for a demo. And yes, he knows a name like Sean Solves is a lot of pressure.</p>
   <a class="button" href="mailto:hello@seansolves.com">hello@seansolves.com</a>
   <small>ACT is a registered trademark of ACT, Inc. Sean Solves is not affiliated with or endorsed by ACT, Inc. or the Wisconsin Department of Public Instruction.</small>
 </div></footer>
