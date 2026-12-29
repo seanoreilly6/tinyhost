@@ -13,8 +13,9 @@ import { TeamSkills } from './scenes/teamskills'
 import { Compliance } from './scenes/compliance'
 import { Pbis } from './scenes/pbis'
 import { ActPrep } from './scenes/actprep'
+import { Website } from './scenes/website'
 
-const SCENES: Record<string, ComponentType> = { choiceready: ChoiceReady, attendance: Attendance, funnel: Funnel, explorer: Explorer, groundtruth: Groundtruth, 'team-skills': TeamSkills, compliance: Compliance, pbis: Pbis, 'act-prep': ActPrep }
+const SCENES: Record<string, ComponentType> = { choiceready: ChoiceReady, attendance: Attendance, funnel: Funnel, explorer: Explorer, groundtruth: Groundtruth, 'team-skills': TeamSkills, compliance: Compliance, pbis: Pbis, 'act-prep': ActPrep, website: Website }
 const ICON = { pause: 'M3 2h2v8H3zM7 2h2v8H7z', play: 'M3 1.5l7 4.5-7 4.5z', replay: 'M6 1.6a4.4 4.4 0 1 0 4.4 4.4H9a3 3 0 1 1-3-3v1.7l3-2.4L6 0z' }
 const NEXT = 2600 // when several come into view together, they start this far apart
 let lastStart = -NEXT, held = false

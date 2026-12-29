@@ -1,0 +1,23 @@
+# Publishes changes to seansolves.com that were set to go live later. The editor keeps each one on its own branch,
+# named for its time, like later/2027-01-05T14-00. If the same words changed on the site since, it's set aside as stuck/... and nothing goes live.
+name: Publish on schedule
+on:
+  schedule: [{ cron: '*/10 * * * *' }]
+  workflow_dispatch:
+permissions: { contents: write }
+concurrency: later
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - run: |
+          git config user.name Sean; git config user.email hello@seansolves.com
+          now=$(date -u +%Y-%m-%dT%H-%M)
+          for b in $(git for-each-ref --format='%(refname:lstrip=3)' refs/remotes/origin/later/ | sort); do
+            [[ "${b#later/}" > "$now" ]] && continue
+            if git merge --no-edit -m "On schedule: $(git log -1 --format=%s "origin/$b")" "origin/$b"; then
+              if git push origin HEAD:main; then git push origin ":$b"; else git reset -q --hard origin/main; fi # someone else just published: the next run tries again
+            else git merge --abort; git push origin "origin/$b:refs/heads/stuck/${b#later/}" ":$b"; fi
+          done

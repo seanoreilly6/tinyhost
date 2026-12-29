@@ -8,7 +8,7 @@ TASTE = {"staged contrast": r"\b(isn’t|aren’t|wasn’t|not) [^.?!]{3,60}\. (
 
 for f in sorted(OUT.rglob("index.html")):
     name = str(f.relative_to(OUT).parent)
-    if name.startswith("demos") or name == "edit": continue
+    if name.startswith("demos") or name == "edit" or name.startswith("go/"): continue
     page = f.read_text()
     if len(re.findall(r"<h1[ >]", page)) != 1: broken.append(f"{name}: needs exactly one h1")
     for need in ("rel=\"canonical\"", "name=\"description\"", "og:image"):

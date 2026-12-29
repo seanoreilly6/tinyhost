@@ -17,3 +17,6 @@ Sean edits pages, menus, pictures and design at seansolves.com/edit/, and each P
 - Save pages the way a browser writes them (`<!doctype html>`, then `outerHTML`), or the editor will list every page as changed.
 - `theme.css` holds the choices made under Design. `style.css` is the default underneath.
 - The editor's page frame must allow scripts, with a rule inside it that blocks the page's own. Safari ignores typing otherwise, and every iPhone browser uses Safari's engine.
+- Short links live in `sites/seansolves.com/go/`, one small page each. The editor makes them.
+- Changes set to go live later wait on `later/<time>` branches until `.github/workflows/later.yml` merges them. `draft/saved` is Sean's saved draft and `stuck/...` is a scheduled change that clashed. Leave them alone.
+- `demos/website/` is built from the private website project (its `demo/` folder). Don't edit it here.

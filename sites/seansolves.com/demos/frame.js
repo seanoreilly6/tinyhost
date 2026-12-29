@@ -57,6 +57,13 @@
       [null, 'Choose what to share', 200, 'Decide what leaves your browser', 'A written summary needs help from an AI service. You pick what it sees and can read the exact text first. Columns that look like names or phone numbers start off.', ['Analyze results', 'Use 40 sample answers', 'Interpret the results']],
       [null, 'cannot tell you', 80, 'Say what you don’t know', 'The summary always comes with this panel.', ['Analyze results', 'Use 40 sample answers', 'Interpret the results', 'Share these and write']]],
       end: 'A funder’s question became a short survey, honest totals and a summary that states its limits. In this demo, the written summary is a prepared example.' },
+    website: { scene: 'You look after the website for a fictional school with two campuses.', steps: [
+      ['website/', 'Parents keep asking', 60, 'Talk about it on the page', 'Lena, one of the principals, left a comment on the home page. Visitors never see these.', ['Comments']],
+      [null, 'Draft by Lena Marsh', 40, 'See who’s working on what', 'Lena has also started changing the Families page. The live page stays as it is until someone publishes.', ['Pages']],
+      [null, 'Load an older version', 150, 'Go back to any version', 'Each publish is kept, with a name and a time. Loading an old one changes nothing until you publish it.', ['Versions']],
+      [null, 'needs Spanish', 60, 'Keep the Spanish page current', 'It lists any text on this page that has no Spanish yet.', ['Spanish']],
+      [null, 'Now you', 30, 'Now try it yourself', 'Tap any words on the page to change them, then press Publish. Under More you’ll find the site checkup, visitor activity, closing notices and the rest.', ['Pages']]],
+      end: 'Drafts, comments, Spanish and old versions, all beside the page itself. You can change and publish anything here. It starts over when you reload.' },
     'team-skills': { scene: 'You lead a fictional community center. Everyone is busy, and the work isn’t spread the way it could be.', steps: [
       ['team-skills/assessment/demo/', 'A family event is six weeks away', 150, 'Each person reflects', 'This is the working app. Eight short questions about what gives you energy, with no wrong answers.'],
       ['team-skills/dashboard/demo/', 'Capability matrix', 250, 'See strengths side by side', 'You see each person’s strengths. You never see their answers.'],
@@ -65,7 +72,7 @@
       end: 'Eight questions each became a shared picture of the team, and a good place to start talking.' }
   };
   const tour = TOURS[slug], steps = tour ? tour.steps : [];
-  const [ask, reason] = { choiceready: ['Become a pilot partner', 'pilot'], attendance: ['Become a pilot partner', 'pilot'], groundtruth: ['Talk about using it', 'start'], 'team-skills': ['Talk about using it', 'start'] }[slug] || ['Tell Sean you’re interested', (page === 'analytics' ? 'data' : 'interest')];
+  const [ask, reason] = { choiceready: ['Become a pilot partner', 'pilot'], attendance: ['Become a pilot partner', 'pilot'], groundtruth: ['Talk about using it', 'start'], website: ['Talk about a website', 'start'], 'team-skills': ['Talk about using it', 'start'] }[slug] || ['Tell Sean you’re interested', (page === 'analytics' ? 'data' : 'interest')];
   const contact = `/contact/?about=${page}&for=${reason}`, home = live || (slug ? `/demos/${slug}/index.html` : 'index.html');
   let step = -1, target = null; // step === steps.length is the summary
   const m = location.hash.match(/^#tour-(\d+)$/);
