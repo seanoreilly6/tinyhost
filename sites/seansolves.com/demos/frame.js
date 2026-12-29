@@ -6,23 +6,23 @@
   const page = { compliance: 'compliance-tracker' }[slug] || slug;
   // Each step: [address inside /demos/ (null = stay here), text to spotlight, smallest height to spotlight, title, words, buttons to press first]
   const TOURS = {
-    choiceready: { scene: 'It’s late December at a fictional school. Families have until January 5 to send their documents.', steps: [
+    choiceready: { scene: 'It’s late December at Alder Hollow, a made-up school with two campuses. Families have until January 5 to send their documents.', steps: [
       ['choiceready/index.html', 'of 20 applications', 80, 'Start with what needs you', '16 of 20 applications in this period need something. Staff open the number and see which ones.'],
       ['choiceready-family/index.html', 'We are waiting for your proof', 260, 'What a parent sees', 'Noah’s parent opens a link on a phone and sees one thing to do: send proof of address. Español is one tap away.'],
       ['choiceready-family/portal-requirements-cmy7kltp10uc17dttv3kjh3yv-upload-f81f.html', 'What we need', 110, 'No guessing', 'The page says exactly what will be accepted, including the dates. The parent takes a photo and sends it.'],
       ['choiceready/review-cmy7kl1l90qkp7dtttgrn7wpq-for-cmy7kkjzy0lty7dtt6khlkc-7ba6.html', 'Aug 1, 2026', 30, 'A reviewer checks the dates', 'This is another family’s bill. It’s dated June 15, and only bills from August 1 on are allowed. The allowed dates sit beside the document.'],
       ['choiceready/issues-id-cmy7klb9x0ry57dttqkxne31x-queue-all-1ea4.html', 'Bill date 2026-06-15', 150, 'The problem gets written down', 'Staff record what’s wrong, the rule behind it, and what the family should send instead.'],
-      ['choiceready/review-cmy7ki1sn07pm7dtteuv3mg5c-for-cmy7kh7e7009i7dttl00ifh-143d.html', 'Riley Reviewer-One', 150, 'Two people, separately', 'Here’s a finished one. The second reviewer couldn’t see the first decision until they’d made their own.'],
+      ['choiceready/review-cmy7ki1sn07pm7dtteuv3mg5c-for-cmy7kh7e7009i7dttl00ifh-143d.html', 'Priya Natarajan', 150, 'Two people, separately', 'Here’s one Priya and Sam finished. The second reviewer couldn’t see the first decision until they’d made their own.'],
       ['choiceready/audit-selections-cmy7kmdez0y3u7dttlqgg8yd1-cbc7.html', 'Completeness pre-check', 200, 'Ready for the auditor', 'The auditor picks a sample of students. The tool lists what each file has, and any gaps, before you make the package.']],
       end: 'One application went from a parent’s phone, through two reviews, to an organized audit file, with each decision on record.' },
-    compliance: { scene: 'You’ve just joined a fictional school with three campuses. The person who kept track of deadlines left in June.', steps: [
+    compliance: { scene: 'You’ve just joined the office at Alder Hollow School, which has two campuses. The person who kept track of deadlines left in June.', steps: [
       ['compliance/index.html', '90', 150, 'See where things stand', '228 requirements this year. 90 are done and 3 are overdue. You didn’t have to ask anyone.'],
       ['compliance/app-requirements-view-overdue-4ae4.html', '141 days overdue', 30, 'Find out who has it', 'Overdue opens to a list with a due date and an owner on every line.'],
       ['compliance/app-requirements-5e3693-d445.html', 'Official deadline', 120, 'Understand one requirement', 'The official deadline, the person responsible and the schools it applies to. Further down: what to do, and the official source.'],
       ['compliance/app-calendar-55fc.html', 'Sun', 300, 'Plan the months ahead', 'The same work on a calendar. Official deadlines are kept apart from the earlier ones you set yourself.'],
       ['compliance/app-reports-ce69.html', 'Completion history', 60, 'Keep the history', 'Who did what, and when, stays with the school. The next person can pick it up from there.']],
       end: 'A year of requirements became one shared list, with a deadline, an owner and a source for each.' },
-    analytics: { scene: 'You lead a fictional school. The board meets Thursday, and you have questions that sit in five different systems.', steps: [
+    analytics: { scene: 'You lead Alder Hollow School. The board meets Thursday, and you have questions that sit in five different systems.', steps: [
       ['analytics/index.html', 'What stands out', 120, 'Start with what stands out', 'The enrollment page reads admissions records and points out what’s unusual. Here, grade 9 turned down the most offers.'],
       ['analytics/enrollment-seats.html', 'New students who came back', 90, 'Follow the question', 'Do new families stay? This page adds the student system, so you can compare new students with everyone else.'],
       ['analytics/grades.html', 'Alpha, Ana', 30, 'Move to another system', 'These grades come from the gradebook and are matched with teams and activities.'],
@@ -30,47 +30,50 @@
       ['analytics/hiring-sources.html', 'What stands out', 100, 'Ask about something else entirely', 'Hiring works the same way. This page compares where applicants come from with who gets hired.'],
       ['analytics/accreditation.html', 'Wisconsin Religious', 200, 'Get ready for a visit', 'Evidence is counted by standard, so you can see what’s missing long before the visit.']],
       end: 'Admissions, enrollment, grades, attendance, hiring and accreditation answered questions from the same place, in one sitting.' },
-    attendance: { scene: 'You’re the dean of students at a fictional school. It’s Monday, and you have half an hour for attendance.', steps: [
+    attendance: { scene: 'You’re Dana Park, dean of students at Alder Hollow School. It’s Monday, and you have half an hour for attendance.', steps: [
       ['attendance/index.html', 'Hill, Ines', 30, 'Who is missing the most?', 'Students with the most absences come first, so you know where to begin.'],
       ['attendance/students-b00000-52e7.html', 'Absence pathway', 200, 'Read one student’s story', 'Sam has missed 16 days. You can see which letters went home, when, and which step comes next.'],
       ['attendance/letters-11d8.html', 'Lane, Milo', 30, 'See who needs to hear from you', 'When a student reaches a step your school set, a letter is drafted and waits here.'],
       ['attendance/letters-s-letter-fa09.html', 'We are writing to inform you', 200, 'Read it before it goes', 'A person reads every letter and decides whether to send it. In this demo, sending is simulated.'],
       ['attendance/reports-s-drill-9a89.html', 'Banks, Abel', 200, 'Look behind a percentage', 'In Reports, a rate opens to the students behind it.']],
       end: 'A list of absences became a short list of families to reach, with the letters drafted and the history in one place.' },
-    pbis: { scene: 'You’re on the support team at a fictional high school. Several teachers are worried about the same student.', steps: [
+    pbis: { scene: 'You’re on the support team at Alder Hollow’s high school, with Dana Park. Several teachers are worried about the same student.', steps: [
       ['pbis/pbis-00b1.html', 'Eli', 60, 'It starts in class', 'A teacher picks a student from their own class list. Eli is in this one.'],
       ['pbis/pbis-s-recognize-cf8d.html', 'What did you see?', 150, 'Say what went well', 'Recognizing a student takes a few taps. Noting a concern works the same way.'],
       ['pbis/index.html', 'students to look at', 40, 'Notice who has nobody', 'Ten students have reached a point your school set, and no adult has taken them on yet.'],
       ['pbis/pbis-support-view-review-who-none-45f3.html', 'Great with younger students', 110, 'Look closer, together', 'Eli is on the list, with the records behind it. Now someone can ask how Eli is doing.'],
       ['pbis/pbis-students-cfd9894453-b969.html', 'What Eli does well', 120, 'Begin with strengths', 'Eli’s page opens with what Eli does well. There are no scores and no rankings.']],
       end: 'Separate notes from several adults became one student with a clear need, ready for someone to take on.' },
-    'act-prep': { scene: 'You’re Sam, a fictional junior with good grades and ten free minutes.', steps: [
+    'act-prep': { scene: 'You’re Sam, a junior at Alder Hollow School with good grades and ten free minutes.', steps: [
       ['act-prep/index.html', 'Start with a short check', 130, 'One clear next step', 'Sam starts with a short, untimed check. It finds where to begin. It isn’t a score.'],
       ['act-prep/act-prep-q1-70ce.html', 'what is the value of', 30, 'Practice one skill', 'The questions stay on skills Sam needs. This one is linear equations.'],
       ['act-prep/act-prep-q1-ansB-d70c.html', 'Why C is right', 60, 'Learn from a miss', 'Sam picked B. The page shows how to get to C, and further down, the mistake that leads to B.'],
       ['act-prep/act-prep-progress-af7a.html', 'Your skill map', 40, 'See it skill by skill', 'Practice fills in this map. It’s never turned into a predicted ACT score.']],
       end: 'Ten minutes went to a skill Sam needed, with an explanation for the question Sam missed.' },
-    groundtruth: { scene: 'You run a fictional food pantry. A funder asks whether it’s making a difference.', steps: [
+    groundtruth: { scene: 'You run the Alder Hollow Food Pantry, a few streets from the school. A funder asks whether it’s making a difference.', steps: [
       ['groundtruth/', 'Find out if the thing', 60, 'Begin with a fair question', 'This is the working app. It helps you plan, ask and read the answers.'],
-      [null, 'Neighborhood food pantry', 62, 'Your plan is saved', 'The pantry’s plan is kept here, ready to pick up again. Surveys download in a format that free collection tools can open.', ['Saved work']],
-      [null, 'Worry about food, last month', 80, 'Count the answers', '40 fictional families answered. These totals are calculated in your browser.', ['Analyze results', 'Use 40 sample answers']],
+      [null, 'Alder Hollow Food Pantry', 62, 'Your plan is saved', 'The pantry’s plan is kept here, ready to pick up again. Surveys download in a format that free collection tools can open.', ['Saved work']],
+      [null, 'Worry about food, last month', 80, 'Count the answers', '40 families answered. These totals are calculated in your browser.', ['Analyze results', 'Use 40 sample answers']],
       [null, 'Choose what to share', 200, 'Decide what leaves your browser', 'A written summary needs help from an AI service. You pick what it sees and can read the exact text first. Columns that look like names or phone numbers start off.', ['Analyze results', 'Use 40 sample answers', 'Interpret the results']],
       [null, 'cannot tell you', 80, 'Say what you don’t know', 'The summary always comes with this panel.', ['Analyze results', 'Use 40 sample answers', 'Interpret the results', 'Share these and write']]],
       end: 'A funder’s question became a short survey, honest totals and a summary that states its limits. In this demo, the written summary is a prepared example.' },
-    website: { scene: 'You look after the website for a fictional school with two campuses.', steps: [
+    website: { scene: 'You’re Hannah Olsen, and you look after the website for Alder Hollow School.', steps: [
       ['website/', 'Parents keep asking', 60, 'Talk about it on the page', 'Lena, one of the principals, left a comment on the home page. Visitors never see these.', ['Comments']],
       [null, 'Draft by Lena Marsh', 40, 'See who’s working on what', 'Lena has also started changing the Families page. The live page stays as it is until someone publishes.', ['Pages']],
       [null, 'Load an older version', 150, 'Go back to any version', 'Each publish is kept, with a name and a time. Loading an old one changes nothing until you publish it.', ['Versions']],
       [null, 'needs Spanish', 60, 'Keep the Spanish page current', 'It lists any text on this page that has no Spanish yet.', ['Spanish']],
       [null, 'Now you', 30, 'Now try it yourself', 'Tap any words on the page to change them, then press Publish. Under More you’ll find the site checkup, visitor activity, closing notices and the rest.', ['Pages']]],
       end: 'Drafts, comments, Spanish and old versions, all beside the page itself. You can change and publish anything here. It starts over when you reload.' },
-    'team-skills': { scene: 'You lead a fictional community center. Everyone is busy, and the work isn’t spread the way it could be.', steps: [
+    'team-skills': { scene: 'You lead the Alder Hollow Community Center. Everyone is busy, and the work isn’t spread the way it could be.', steps: [
       ['team-skills/assessment/demo/', 'A family event is six weeks away', 150, 'Each person reflects', 'This is the working app. Eight short questions about what gives you energy, with no wrong answers.'],
       ['team-skills/dashboard/demo/', 'Capability matrix', 250, 'See strengths side by side', 'You see each person’s strengths. You never see their answers.'],
       [null, 'Where people lean strongest', 150, 'Look at the whole team', 'This team has several analytical people, and nobody who leads with storytelling. That’s worth a conversation.', ['Team patterns']],
       [null, 'Conversation starters', 100, 'Talk about it', 'It ends with questions for the team.', ['Team patterns']]],
       end: 'Eight questions each became a shared picture of the team, and a good place to start talking.' }
   };
+  // The tools all belong to one made-up place, so each tour can lead to the next.
+  const ORDER = [['website', 'the website', 'website/'], ['choiceready', 'Choice applications', 'choiceready/index.html'], ['analytics', 'the leadership team’s numbers', 'analytics/index.html'], ['attendance', 'the dean’s Monday', 'attendance/index.html'], ['pbis', 'the support team', 'pbis/pbis-00b1.html'], ['act-prep', 'a student’s ten minutes', 'act-prep/index.html'], ['compliance', 'the year’s deadlines', 'compliance/index.html'], ['groundtruth', 'the food pantry', 'groundtruth/'], ['team-skills', 'the community center', 'team-skills/assessment/demo/']];
+  const next = ORDER[(ORDER.findIndex(o => o[0] === slug) + 1) % ORDER.length];
   const tour = TOURS[slug], steps = tour ? tour.steps : [];
   const [ask, reason] = { choiceready: ['Become a pilot partner', 'pilot'], attendance: ['Become a pilot partner', 'pilot'], groundtruth: ['Talk about using it', 'start'], website: ['Talk about a website', 'start'], 'team-skills': ['Talk about using it', 'start'] }[slug] || ['Tell Sean you’re interested', (page === 'analytics' ? 'data' : 'interest')];
   const contact = `/contact/?about=${page}&for=${reason}`, home = live || (slug ? `/demos/${slug}/index.html` : 'index.html');
@@ -114,9 +117,9 @@
   const draw = () => {
     const t = steps[step], last = step === steps.length;
     bar.style.display = step < 0 ? '' : 'none'; card.style.display = step < 0 ? 'none' : ''; spot.style.display = 'none';
-    bar.innerHTML = `<p><b>${name}</b>, with illustrative data. ${live ? 'This is the working app. What you type stays in this browser.' : 'These are copies of the real screens. Links work. Saving, searching and sending are switched off.'}</p>${steps.length ? '<button type="button" class="go" data-ss="start">Take the tour</button>' : ''}<button type="button" data-ss="reset">Start over</button><a href="/tools/${page}/">Leave demo</a>`;
+    bar.innerHTML = `<p><b>${name}</b> ${/ground|team/.test(slug) ? 'in Alder Hollow, a made-up neighborhood' : 'at Alder Hollow, a made-up school'}. ${live ? 'This is the working app. What you type stays in this browser.' : 'These are copies of the real screens. Links work. Saving, searching and sending are switched off.'}</p>${steps.length ? '<button type="button" class="go" data-ss="start">Take the tour</button>' : ''}<button type="button" data-ss="reset">Start over</button><a href="/tools/${page}/">Leave demo</a>`;
     if (t) card.innerHTML = `<small>Step ${step + 1} of ${steps.length}</small><h2>${t[3]}</h2>${step ? '' : `<p>${tour.scene}</p>`}<p>${t[4]}</p><div><button type="button" class="go" data-ss="next">${step + 1 < steps.length ? 'Next' : 'Finish'}</button>${step ? '<button type="button" data-ss="back">Back</button>' : ''}<button type="button" data-ss="end">End tour</button></div>`;
-    if (last) card.innerHTML = `<small>That’s the tour</small><h2>What you just saw</h2><p>${tour.end}</p><div><button type="button" class="go" data-ss="reset">Explore on your own</button><a href="${contact}">${ask}</a><a href="/tools/${page}/">Back to the overview</a><button type="button" data-ss="back">Back</button></div>`;
+    if (last) card.innerHTML = `<small>That’s the tour</small><h2>What you just saw</h2><p>${tour.end}</p><div><button type="button" class="go" data-ss="reset">Explore on your own</button><a href="/demos/${next[2]}#tour-1">Next in Alder Hollow: ${next[1]}</a><a href="${contact}">${ask}</a><a href="/tools/${page}/">Back to the overview</a><button type="button" data-ss="back">Back</button></div>`;
   };
   // Show a step: press what needs pressing, then find the part of the screen it talks about.
   const show = async () => {

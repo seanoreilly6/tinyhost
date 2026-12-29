@@ -42,7 +42,7 @@ export function Attendance() {
             </div>
             <div className="at-page at-letter" data-on={s.page === 'letter' || undefined}>
               <div className="at-lh"><div><b>Review Letter — Soto, Gia</b><span>Absence · Tier 12 · 12 absences</span></div><Button size="medium" variant="primary" data-target="send" className="at-send">Send</Button></div>
-              <div className="at-sheet"><div className="cap at-ls">Sample School</div><div className="at-lb"><b>Attendance Notice – 12 Absences</b><p>We are writing to inform you that Gia has accumulated 13 absences during the 2026-27 school year.</p><p>Please review the attendance pathway below to understand where Gia currently stands and what next steps may be required.</p></div></div>
+              <div className="at-sheet"><div className="cap at-ls">Alder Hollow School</div><div className="at-lb"><b>Attendance Notice – 12 Absences</b><p>We are writing to inform you that Gia has accumulated 13 absences during the 2026-27 school year.</p><p>Please review the attendance pathway below to understand where Gia currently stands and what next steps may be required.</p></div></div>
             </div>
             <div className="at-page" data-on={s.page === 'student' || undefined} data-target="student">
               <div className="at-back cap">← Roster</div>

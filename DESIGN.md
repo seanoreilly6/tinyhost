@@ -41,3 +41,12 @@ Tokens are at the top of `sites/seansolves.com/style.css`. Text is at least 15px
 ## Accessibility
 
 Aim for WCAG 2.2 AA: visible focus, a skip link, menus that close with Escape, one h1, and no sideways scrolling at 320px. Automated checks have passed. No one has done a full screen reader review.
+
+## Alder Hollow
+
+Every demo happens in one made-up place, so the tools read as one family. Keep it consistent:
+
+- **Alder Hollow School**, K4–12, about 1,460 students, on two campuses: **River** and **Hill**. Nearby: **Alder Hollow Food Pantry** (Groundtruth) and **Alder Hollow Community Center** (Team Skills).
+- **Staff:** Rosa Imani, head of school. Peter Oduya, River principal. Lena Marsh, Hill principal. Dana Park, dean of students, who also leads PBIS. Gloria Reyes, admissions. Marcus Lee, operations and compliance. Hannah Olsen, communications and the website. Priya Natarajan and Sam Ortiz review Choice applications and own some requirements. Kevin Brandt, Dana Whitfield, Tomas Alvarez and Ruth Kaminski also own requirements.
+- **Students** keep the names they have in each demo. Choice families keep names like Missingdocs, which say what's wrong with the file.
+- Say it's made up wherever it first appears. School Explorer is the exception: it shows real state data.
