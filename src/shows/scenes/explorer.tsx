@@ -38,7 +38,7 @@ export function Explorer() {
               </span>
             </div>
             <div className="ex-card">
-              <div className="ex-t">{layout === 'wide' ? 'Math results and family income' : 'Math and family income'}</div>
+              <div className="ex-t">{layout === 'wide' ? 'Achievement vs. poverty, math' : 'Achievement vs. poverty, math'}</div>
               <div className="ex-plot" data-target="plot" data-hot={s.hot || undefined}>
                 {[0, 25, 50, 75].map((p) => <i key={p} className="ex-grid" style={{ bottom: `${p}%` }} />)}
                 <svg className="ex-line" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden><path d={`M0 ${100 - LINE.a} L100 ${100 - LINE.a - LINE.b * 100}`} /></svg>

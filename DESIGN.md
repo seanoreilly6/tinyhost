@@ -26,7 +26,7 @@ Tokens are at the top of `sites/seansolves.com/style.css`. Text is at least 15px
 - The slideshow holds the tools that have no row of their own on the home page. Sean asked for no row of controls.
 - The home page opens with records turning into an answer (`home.js`, `home.css`). Every fact in an answer must be visible in one of the records, and it stays labeled as an illustration. The records are the picture: no glows, particles or network diagrams.
 - School Analytics on the home page works its sentences out from the numbers in `data-d`. Never type in a finding by hand.
-- A scene shows only what the tool does today. It uses a browser frame only when the screen itself is the point.
+- A scene shows only what the tool does today. Its layout, words, buttons and statuses come from the demo's own screens; simplify by leaving things out, never by inventing a panel or a style. Sean asked for less artistic license.
 
 ## Layout
 

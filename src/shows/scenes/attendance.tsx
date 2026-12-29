@@ -1,53 +1,62 @@
-import { Button, Collapse, Count, Stage, type Act } from '../kit'
+import { Button, Collapse, Stage, Window, type Act } from '../kit'
 import './look.css'
 import './attendance.css'
 
-// Follow-up, not a report. The list says who comes first; the student's page
-// says what has already gone home; the next letter goes out and the record
-// keeps it. No browser frame: the timeline is the picture.
-type S = { sel: boolean; sent: boolean; saved: boolean }
-const START: S = { sel: false, sent: false, saved: false }
-const LIST = [['Sam Stone', 16], ['Gia Soto', 13], ['Wren Harper', 13], ['Omar Hale', 12], ['Maya Marsh', 12], ['Leo Cruz', 9]] as const
-const STEPS = [{ n: 5, what: 'Note home', when: 'Letter sent Sep 15' }, { n: 12, what: 'Family meeting', when: 'Letter sent Oct 23' }, { n: 16, what: 'Attendance contract', when: 'Letter sent today' }]
+// The tool's own path: the Letters queue, the letter to review, then the
+// student's page, where the pathway has recorded it. Words and layout are the real screens'.
+type S = { page: 'queue' | 'letter' | 'student'; sent: boolean }
+const QUEUE = [['Hale, Jonah', 5, '5 absences'], ['Soto, Gia', 12, '12 absences'], ['Stone, Milo', 5, '5 absences'], ['Vega, Cole', 5, '5 absences'], ['Harper, Wren', 12, '12 absences']] as const
+const STEPS = [{ n: 5, what: 'Note home (email)', when: 'Letter sent Sep 15' }, { n: 12, what: 'Summer school / promotion meeting', short: 'Promotion meeting', when: 'Letter sent today' }, { n: 16, what: 'Attendance contract', when: '' }, { n: 20, what: 'Meeting with leadership', when: '' }]
 
 async function script(a: Act<S>) {
-  await a.wait(1500)
+  await a.wait(1300)
   a.mark('open')
-  await a.click({ at: 'sam', x: 0.72, y: 0.74 })
-  await a.set({ sel: true })
-  await a.wait(1900)
+  await a.click({ at: 'row', x: 0.6, y: 0.65 })
+  await a.set({ page: 'letter' })
+  await a.wait(1500)
   a.mark('send')
-  await a.click({ at: 'send', x: 0.86, y: 0.72 })
+  await a.click({ at: 'send', x: 0.8, y: 0.65 })
+  await a.set({ page: 'student' })
+  await a.wait(600)
   await a.set({ sent: true })
+  await a.move({ at: 'student', x: 0.85, y: 0.12 })
   await a.wait(800)
-  await a.set({ saved: true })
-  await a.move({ at: 'pane', x: 0.93, y: 0.1 })
-  await a.wait(900)
   a.mark('done')
 }
 
 export function Attendance() {
   return (
-    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill play="once" className="look at" initial={START}
-      poster={{ sel: true, sent: true, saved: true }} script={script} cursor={{ at: { wide: { x: 330, y: 330 }, compact: { x: 250, y: 250 } } }}>
-      {(s, _r, layout) => (<>
-        <div className="at-list">
-          <div className="at-big"><Count value={s.saved ? 27 : 28} /></div><div className="cap at-sub">{layout === 'wide' ? 'families to reach' : 'to reach'}</div>
-          {LIST.map(([n, d], i) => <div key={n} className="at-kid" data-target={i ? undefined : 'sam'} data-on={(!i && s.sel) || undefined}><span>{layout === 'wide' ? n : n.split(' ')[0]}</span><b>{!i && s.saved ? '✓' : d}</b></div>)}
-        </div>
-        <div className="at-pane" data-target="pane">
-          <div className="at-hint" data-off={s.sel || undefined}>Most absences first. Open one to see what has already gone home.</div>
-          <div className="at-one" data-on={s.sel || undefined}>
-            <div className="cap at-h">Sam Stone</div>
-            <div className="at-line">{STEPS.map((p) => {
-              const last = p.n === 16, ok = !last || s.sent
-              return <div key={p.n} className="at-step" data-done={ok || undefined}><span className="at-dot">{p.n}</span><div className="at-text"><div className="at-what">{p.what}</div><Collapse open={ok}><div className="cap at-when">{p.when}</div></Collapse></div>{last && <Button size="large" variant={s.sent ? 'secondary' : 'primary'} data-target="send" className="at-send">{s.sent ? 'Sent' : 'Send letter'}</Button>}</div>
-            })}
-              <div className="at-step at-next" data-show={s.saved || undefined}><span className="at-dot">20</span><div className="at-text"><div className="at-what">{layout === 'wide' ? 'Next: meeting with leadership' : 'Next: leadership'}</div></div></div>
+    <Stage width={540} height={405} compact={{ below: 414, width: 350, height: 300 }} fill play="once" className="look at"
+      initial={{ page: 'queue', sent: false }} poster={{ page: 'student', sent: true }} script={script} cursor={{ at: { wide: { x: 330, y: 372 }, compact: { x: 220, y: 280 } } }}>
+      {(s, _rect, layout) => (
+        <Window className="front at-win">
+          <div className="appbar"><span className="cap">Attendance</span></div>
+          <div className="at-pages">
+            <div className="at-page" data-on={s.page !== 'student' || undefined}>
+              <div className="at-head"><div className="cap at-h">Letters</div><div className="at-tab">Needs Sending <b>28</b></div></div>
+              <div className="at-table">
+                {QUEUE.map(([n, tier, t]) => (
+                  <div key={n} className="at-tr"><span className="at-name">{n}</span><span className="at-tier"><b>{tier}</b>{layout === 'wide' && t}</span><Button size="medium" variant="secondary" className="at-rev" data-target={n === 'Soto, Gia' ? 'row' : undefined}>Review &amp; Send</Button></div>
+                ))}
+              </div>
+            </div>
+            <div className="at-page at-letter" data-on={s.page === 'letter' || undefined}>
+              <div className="at-lh"><div><b>Review Letter — Soto, Gia</b><span>Absence · Tier 12 · 12 absences</span></div><Button size="medium" variant="primary" data-target="send" className="at-send">Send</Button></div>
+              <div className="at-sheet"><div className="cap at-ls">Sample School</div><div className="at-lb"><b>Attendance Notice – 12 Absences</b><p>We are writing to inform you that Gia has accumulated 13 absences during the 2026-27 school year.</p><p>Please review the attendance pathway below to understand where Gia currently stands and what next steps may be required.</p></div></div>
+            </div>
+            <div className="at-page" data-on={s.page === 'student' || undefined} data-target="student">
+              <div className="at-back cap">← Roster</div>
+              <div className="at-head"><div className="cap at-h">Gia Soto</div><div className="at-stat"><b>13</b> absences</div></div>
+              <div className="at-path">
+                {(layout === 'compact' ? STEPS.slice(0, 3) : STEPS).map((p) => {
+                  const done = p.n === 5 || (p.n === 12 && s.sent)
+                  return <div key={p.n} className="at-step" data-done={done || undefined}><span className="at-dot">{p.n}</span><div className="at-text"><div className="cap at-abs">{p.n} absences{p.n === 12 && <i>Here</i>}</div><div className="at-what">{layout === 'compact' ? p.short ?? p.what : p.what}</div><Collapse open={done}><div className="cap at-when">{p.when}</div></Collapse></div></div>
+                })}
+              </div>
             </div>
           </div>
-        </div>
-      </>)}
+        </Window>
+      )}
     </Stage>
   )
 }
