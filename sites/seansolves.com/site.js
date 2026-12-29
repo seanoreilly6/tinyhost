@@ -47,3 +47,5 @@ document.addEventListener('DOMContentLoaded', () => {
   const reveal = () => { const d = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (d?.tagName === 'DETAILS') { d.open = true; d.scrollIntoView(); } };
   reveal(); addEventListener('hashchange', reveal);
 });
+// On a tool's page, the general contact links (menu and footer) say which tool, like the page's own buttons do.
+addEventListener('DOMContentLoaded', () => { const t = location.pathname.match(/^\/tools\/([\w-]+)\//); if (t) document.querySelectorAll('a[href="/contact/"]').forEach(a => { a.href = '/contact/?about=' + t[1]; }); });
