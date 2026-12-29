@@ -2,7 +2,9 @@
 
 **For:** heads of school, admissions directors, deans, operations leads and nonprofit directors. Many arrive on a phone.
 
-**They should leave thinking:** Sean has done this work, the tools exist, and he says what they can't do.
+**They should leave thinking:** this business understands what gets in our way, here is a better way to work, and I trust the person behind it.
+
+**The visitor's work comes first.** Sean Solves is a founder-led practice, and Sean is the reason to trust it. Open with the visitor's problem and what gets easier. Introduce Sean once that's clear.
 
 ## Decisions
 
@@ -19,7 +21,8 @@ Tokens are at the top of `sites/seansolves.com/style.css`. Text is at least 15px
 
 ## Structure
 
-- Home: headline, three ways in (a problem, a tool, something free), School Analytics as the flagship, problems beside the tools that came from them, one story with a few lines about Sean, one question.
+- Home: headline and who it's for, the questions with their answers, three ways in (a problem, a tool, something free), School Analytics as the flagship, problems beside the tools that help, one story with "Built from the inside", one question.
+- Services opens with situations, then what can help. Work goes goal, what got in the way, a better way, what that makes possible, what isn't known. About goes why, what started it, how the work gets done, then Sean.
 - Tools are grouped by what someone can do with them today: free now, available, pilot, in development. No counts in the text.
 - Say "illustrative data" for demos and "real state data" for School Explorer.
 - Every tool has a moving scene (`src/shows`), drawn from its real screens. Each tells one short story, plays once, and stays on its result; the small button pauses or replays it. Sean asked for all of them to move. School Explorer's uses real, public data.

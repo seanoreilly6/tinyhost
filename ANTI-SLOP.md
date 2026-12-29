@@ -19,6 +19,14 @@ The site should sound like Sean: plain, curious, a little dry, exact about what 
 - **Comfort phrases** ("You don't need to know...") and questions with obvious answers.
 - **Solutions, workflows, leverage, seamless** and the rest.
 
+## Who is speaking
+
+- **Sean Solves** for the business, what it's for and what it offers.
+- **I** for Sean's own experience, judgment and promises.
+- **You** and **your organization** for the visitor.
+- **We** only for Sean and the customer together. Never a team that doesn't exist.
+- The main button says "Let’s solve a problem". The one at the top says "Let’s talk" so it fits on a phone.
+
 ## Keep
 
 Contractions. Ordinary full stops. Limits, sources, dates and status labels, word for word. AI use disclosed where a tool uses it, and never promoted. The footer joke, on Home, About and Contact.

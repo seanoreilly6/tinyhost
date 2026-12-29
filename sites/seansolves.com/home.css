@@ -1,5 +1,6 @@
 /* The home page's opening: a headline, then everyday records that turn into an answer. */
 .open { display: grid; gap: 1rem 4rem; padding-top: clamp(1.75rem, 4vw, 3.25rem); padding-bottom: 1.75rem; }
+.sig-ask { font-size: 1.6rem; margin: 0 0 .9rem; }
 .sig-qs { display: flex; flex-wrap: wrap; gap: .5rem; }
 .sig-qs button { font: 600 1rem/1.25 var(--body); padding: .65rem .95rem; min-height: 2.75rem; background: none; color: var(--ink); border: 1px solid #8b9a8f; border-radius: var(--round); cursor: pointer; transition: background .15s, color .15s; } .sig-qs button:hover { border-color: var(--ink); } .sig-qs [aria-pressed=true] { background: var(--green); color: var(--paper); border-color: var(--green); }
 .sig-stage { position: relative; margin-top: 1.25rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 1.5rem 0; }
@@ -26,7 +27,7 @@
 @media (min-width: 40rem) { .sig-pile { grid-template-columns: repeat(3, 1fr); gap: .8rem; } }
 @media (min-width: 60rem) {
   .sig-qs { display: grid; grid-template-columns: repeat(5, 1fr); } .sig-qs button { text-align: left; }
-  .open { grid-template-columns: 6fr 5fr; align-items: end; } .open h1 { margin: 0; }
+  .open { grid-template-columns: 7fr 5fr; align-items: end; } .open h1 { margin: 0; }
   .sig-stage { display: grid; grid-template-columns: 1fr 21.5rem; gap: 5.5rem; align-items: center; } .sig-pile { gap: .9rem; } .scrap { font-size: .86rem; padding: .55rem .7rem .65rem; } .sig-out { margin: 0; padding: 1.75rem; min-height: 21rem; }
 }
 @media (max-width: 39.99rem) { .sig-qs { flex-wrap: nowrap; overflow-x: auto; margin: 0 -1.25rem; padding: .15rem 1.25rem .5rem; scrollbar-width: none; } .sig-qs button { flex: none; } .scrap { font-size: .75rem; height: 5.5rem; } .scrap[data-far], .sig:not([data-laid]) .scrap:nth-child(-n+4) { display: none; } .sig-out { margin-top: 2.2rem; padding: 1.1rem 1.2rem; min-height: 14.5rem; } .sig-stage { padding: 1rem 0; } .sig-out li { padding-block: .35rem; } .scrap > i { margin-bottom: .1rem; } }
@@ -34,7 +35,7 @@
 /* School Analytics, small enough to use here */
 .ex2-top { display: grid; gap: 1rem 4rem; } .ex2-top p:last-child { margin-bottom: 0; } @media (min-width: 54rem) { .ex2-top { grid-template-columns: 1fr 1fr; } }
 .ex2 { display: grid; gap: 2rem 4rem; margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--line); }
-.ex2 h3 { font-size: 1.35rem; } .ex2-grades > div { display: grid; grid-template-columns: repeat(5, 1fr); gap: .4rem; }
+.ex2 h3 { font-size: 1.35rem; } .ex2-grades > div { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .4rem; }
 .ex2-grades button { display: flex; align-items: center; gap: .9rem; min-height: 2.75rem; font: 500 .98rem/1.2 var(--body); color: var(--ink); background: #fff; border: 1px solid var(--line); border-radius: var(--round); padding: 0 .3rem; cursor: pointer; justify-content: center; } .ex2-grades button:hover { border-color: var(--ink); } .ex2-grades [aria-pressed=true] { background: var(--green); color: var(--paper); border-color: var(--green); }
 .ex2-grades em, .ex2-grades button b, .ex2-key { display: none; } .ex2-grades u { flex: 0 1 0; } .in { --c: #007db1; } .no { --c: #c4623a; } .wait { --c: #e0a030; } .other { --c: #a9aeaa; } .ex2-grades u { background: var(--c); }
 .ex2-name { font: 500 clamp(2rem, 4vw, 2.9rem)/1 var(--serif); letter-spacing: -.02em; margin-bottom: 1.1rem; }

@@ -49,3 +49,9 @@ Not tested: screen readers, real devices, and a Lighthouse run.
 ## Waiting on Sean
 
 Photos, what he's learned from the Lab projects, how quickly he replies to messages, and pilot terms.
+
+# Visitor first, December 29, 2026
+
+Sean asked for the site to move from what he builds to what organizations can do. The design, demos and scenes stayed. Home, Services, About and Work were rewritten, and Attendance, ChoiceReady, Compliance Tracker and the PBIS Tool got new openings. The headline stayed "More mission work." because Sean has chosen it more than once. The Lab no longer says School Explorer isn't public.
+
+Passed: `check.py`, automated accessibility rules at 320, 768 and 1280px on every page, every internal link, the contact message, the home page's five questions and the ChoiceReady tour. Two sideways scrolls at 320px (Home and School Analytics) were fixed.
