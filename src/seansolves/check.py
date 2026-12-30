@@ -1,6 +1,6 @@
 """Checks the built pages. Reads only. Fails on broken things, and only mentions matters of taste.
 Run: python3 src/seansolves/check.py"""
-import collections, html, pathlib, re, sys
+import collections, html, json, pathlib, re, sys
 
 OUT = pathlib.Path(__file__).parent.parent.parent / "sites/seansolves.com"
 broken, notes, titles, seen = [], [], {}, collections.defaultdict(set)
@@ -31,6 +31,22 @@ for f in sorted(OUT.rglob("index.html")):
         if len(bit.split()) > 7: seen[bit.strip()].add(name)
         for kind, pattern in TASTE.items():
             for m in re.finditer(pattern, bit): notes.append(f"{kind} in {name}: ...{bit[max(0, m.start() - 30):m.end() + 30].strip()}...")
+
+# What products.json allows: the same status everywhere, no price until it's approved, one menu for every page.
+main = lambda path: re.search(r"<main.*?</main>", (OUT / path.lstrip("/") / "index.html").read_text(), re.S)[0]
+STATUS = r'class="status \w+">([^<]+)<'
+shelf = main("/tools/")
+for p in json.loads((pathlib.Path(__file__).parent / "products.json").read_text())["products"]:
+    page = main(p["url"])
+    said = set(re.findall(STATUS, page))
+    if said != {p["status"]}: broken.append(f"{p['name']}: its page says {said or 'nothing'}, products.json says {p['status']}")
+    row = re.search(r'<h3><a href="' + p["url"] + r'">.*?</li>', shelf, re.S)
+    if not row or p["status"] not in row[0]: broken.append(f"{p['name']}: the tools page has a different status")
+    if not p["price_approved"] and re.search(r"\$\s?\d", page): broken.append(f"{p['name']}: shows a price that isn't approved")
+    for k in ("demo", "inquiry"):
+        if k in p and html.escape(p[k]) not in page: broken.append(f"{p['name']}: no link to its {k}")
+tops = collections.Counter(re.search(r'<header class="top">.*?</header>', f.read_text(), re.S)[0] for f in OUT.rglob("index.html") if not {"demos", "edit", "go"} & set(f.relative_to(OUT).parts))
+if len(tops) != 1: broken.append(f"the menu differs between pages ({len(tops)} versions)")
 
 notes += [f"on {len(p)} pages: {t[:90]}" for t, p in seen.items() if len(p) > 2]
 print("Worth a look:", *notes or ["nothing"], sep="\n  ")

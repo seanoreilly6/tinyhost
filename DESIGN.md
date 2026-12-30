@@ -21,14 +21,16 @@ Tokens are at the top of `sites/seansolves.com/style.css`. Text is at least 15px
 
 ## Structure
 
-- Home: headline and who it's for, the questions with their answers, three ways in (a problem, a tool, something free), School Analytics as the flagship, problems beside the tools that help, one story with "Built from the inside", one question.
+- **Two main offers, everything else supports them.** ChoiceReady is the flagship product and School Websites the flagship service (December 30, 2026). Both sit in the menu. The other tools stay easy to find, but none gets a large home page section.
+- Home: headline, the questions with their answers (it opens on Choice applications), ChoiceReady with the largest scene, School Websites shown as a full page and a phone, a compact list of the other tools with School Analytics first, one story with "Built from the inside", one question.
+- ChoiceReady's page has to make sense to someone who has never heard of Sean Solves. Keep the state's own step visibly separate, and keep "built in today" apart from "before any real family document".
+- `src/seansolves/products.json` says what each product may claim. `check.py` fails if a page shows another status, or any price before `price_approved` is true. This repository is public, so proposed prices never go in it.
 - Services opens with situations, then what can help. Work goes goal, what got in the way, a better way, what that makes possible, what isn't known. About goes why, what started it, how the work gets done, then Sean.
-- Tools are grouped by what someone can do with them today: free now, available, pilot, in development. No counts in the text.
+- Tools are grouped by the work they help with, each with its status beside it. No counts in the text.
 - Say "illustrative data" for demos and "real state data" for School Explorer.
 - Every tool has a moving scene (`src/shows`), drawn from its real screens. Each tells one short story, plays once, and stays on its result; the small button pauses or replays it. Sean asked for all of them to move. School Explorer's uses real, public data.
-- The slideshow holds the tools that have no row of their own on the home page. Sean asked for no row of controls.
 - The home page opens with records turning into an answer (`home.js`, `home.css`). Every fact in an answer must be visible in one of the records, and it stays labeled as an illustration. The records are the picture: no glows, particles or network diagrams.
-- School Analytics on the home page works its sentences out from the numbers in `data-d`. Never type in a finding by hand.
+- School Analytics’ chart (now on its own page) works its sentences out from the numbers in `data-d`. Never type in a finding by hand.
 - A scene shows only what the tool does today. Its layout, words, buttons and statuses come from the demo's own screens; simplify by leaving things out, never by inventing a panel or a style. Sean asked for less artistic license.
 
 ## Layout

@@ -1,4 +1,4 @@
-// The two pieces a visitor can use on the home page. Without this script both still read as finished pictures.
+// The pieces a visitor can use: records into an answer (home), School Analytics (its page), and the example site in two languages (home, School Websites). Without this script each still reads as a finished picture.
 document.addEventListener('DOMContentLoaded', () => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, $$ = (s, e = document) => [...e.querySelectorAll(s)];
   const seen = (el, part, f) => { const o = new IntersectionObserver(([e]) => { if (e.intersectionRatio >= part || e.intersectionRect.height > innerHeight * .5) { o.disconnect(); f(); } }, { threshold: [part, part / 2, .1] }); o.observe(el); };
@@ -46,6 +46,9 @@ document.addEventListener('DOMContentLoaded', () => {
     seen(stage, .3, () => setTimeout(() => { if (!touched) tell(now); }, calm ? 0 : 1100));
     let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(lay, 80); }).observe(stage);
   }
+
+  // The example school site, in English or Spanish.
+  $$('.swap').forEach(box => { const B = $$('[data-swap]', box); B.forEach(b => b.addEventListener('click', () => { B.forEach(x => x.setAttribute('aria-pressed', x === b)); $$('img[data-en]', box).forEach(i => { i.src = i.dataset[b.dataset.swap]; }); })); });
 
   // School Analytics. Everything it says is worked out from the numbers in data-d:
   // applied, offered, enrolled, still here, waitlisted, turned an offer down.

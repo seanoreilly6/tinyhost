@@ -10,9 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => open(!top.classList.contains('open')));
     document.addEventListener('click', e => { if (!e.target.closest('.top')) { if (tools) tools.open = false; open(false); } });
     document.addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (tools?.open) { tools.open = false; tools.querySelector('summary').focus(); } else if (top.classList.contains('open')) { open(false); button.focus(); } });
-    const here = '/' + location.pathname.split('/')[1];
-    $$('nav > a', top).forEach(a => { if (here !== '/' && a.getAttribute('href').startsWith(here + '/')) a.setAttribute('aria-current', 'true'); });
-    if (here === '/tools') tools?.querySelector('summary').setAttribute('aria-current', 'true');
+    const here = $$('nav > a', top).find(a => location.pathname.startsWith(a.getAttribute('href')));
+    here?.setAttribute('aria-current', 'true');
+    if (!here && location.pathname.startsWith('/tools/')) tools?.querySelector('summary').setAttribute('aria-current', 'true');
   }
 
   // Pictures that link to a picture open larger on the page

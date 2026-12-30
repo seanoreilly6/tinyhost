@@ -3,11 +3,12 @@ import './look.css'
 import './choiceready.css'
 
 // One missing document, start to finish: the family is asked, sends it from a
-// phone, and the school's list moves through both reviews to Verified. Layout,
+// phone, and the school's list moves through both reviews to Verified, then the
+// audit sample is packaged. Layout,
 // words, colors and statuses are the real screens'.
-type S = { photo: boolean; send: 'pick' | 'send' | 'sent'; step: number; status: string }
-const START: S = { photo: false, send: 'pick', step: 2, status: 'Requested' }
-const DONE: S = { photo: true, send: 'sent', step: 7, status: 'Verified' }
+type S = { photo: boolean; send: 'pick' | 'send' | 'sent'; step: number; status: string; audit: 0 | 1 | 2 }
+const START: S = { photo: false, send: 'pick', step: 2, status: 'Requested', audit: 0 }
+const DONE: S = { photo: true, send: 'sent', step: 7, status: 'Verified', audit: 2 }
 const LIST = [{ name: 'Hana Brooks', status: 'Verified' }, { name: 'Noah Reed', status: '' }, { name: 'Priya Shah', status: 'Verified' }, { name: 'Malik Ford', status: 'Verified' }]
 const TONE: Record<string, string> = { Requested: 'amber', 'First review needed': 'amber', 'Second review needed': 'amber', Verified: 'green' }
 const STEPS = ['Application received', 'Documents needed', 'Documents submitted', 'Initial review', 'Final review', 'Documents verified']
@@ -30,6 +31,11 @@ async function script(a: Act<S>) {
   await a.set({ status: 'Second review needed', step: 5 })
   await a.wait(1700)
   await a.set({ status: 'Verified', step: 7 })
+  await a.wait(1900)
+  a.mark('audit')
+  await a.set({ audit: 1 })
+  await a.wait(1500)
+  await a.set({ audit: 2 })
   await a.wait(1100)
   a.mark('done')
 }
@@ -41,8 +47,13 @@ export function ChoiceReady() {
       {(s, _rect, layout) => (<>
         <Window className="front cr-win">
           <div className="appbar"><span className="cap">ChoiceReady</span></div>
-          <div className="cr-page">
-            <div className="cap cr-h">Applications</div>
+          <div className="cr-page"><Swap id={s.audit ? 'audit' : 'list'} style={{ display: 'block', width: '100%' }}>
+            {s.audit ? <div className="cr-audit">
+              <div className="cap cr-h">Audit Center</div>
+              <div className="cr-sel">2026–27 MPCP enrollment audit sample</div>
+              <div className="cr-marks"><span className="cr-chip" data-tone="green">5 selected applications</span><span className="cr-chip" data-tone="green">5 matched</span></div>
+              <Collapse open={s.audit === 2} reveal="drop"><div className="cr-pack"><b>Package v1</b><span className="cr-chip" data-tone="green">Ready</span></div></Collapse>
+            </div> : <><div className="cap cr-h">Applications</div>
             <div className="cr-list">
               {(layout === 'compact' ? LIST.slice(1) : LIST).map((r) => {
                 const me = !r.status, status = r.status || s.status
@@ -52,8 +63,8 @@ export function ChoiceReady() {
                   </div>
                 )
               })}
-            </div>
-          </div>
+            </div></>}
+          </Swap></div>
         </Window>
         <Phone width={layout === 'compact' ? 200 : 236} frame="pro" dark className="cr-phone">
           <div className="cr-app">

@@ -75,7 +75,7 @@
   const ORDER = [['website', 'the website', 'website/'], ['choiceready', 'Choice applications', 'choiceready/index.html'], ['analytics', 'the leadership team’s numbers', 'analytics/index.html'], ['attendance', 'the dean’s Monday', 'attendance/index.html'], ['pbis', 'the support team', 'pbis/pbis-00b1.html'], ['act-prep', 'a student’s ten minutes', 'act-prep/index.html'], ['compliance', 'the year’s deadlines', 'compliance/index.html'], ['groundtruth', 'the food pantry', 'groundtruth/'], ['team-skills', 'the community center', 'team-skills/assessment/demo/']];
   const next = ORDER[(ORDER.findIndex(o => o[0] === slug) + 1) % ORDER.length];
   const tour = TOURS[slug], steps = tour ? tour.steps : [];
-  const [ask, reason] = { choiceready: ['Become a pilot partner', 'pilot'], attendance: ['Become a pilot partner', 'pilot'], groundtruth: ['Talk about using it', 'start'], website: ['Talk about a website', 'start'], 'team-skills': ['Talk about using it', 'start'] }[slug] || ['Tell Sean you’re interested', (page === 'analytics' ? 'data' : 'interest')];
+  const [ask, reason] = { choiceready: ['Request a personalized demo', 'demo'], attendance: ['Become a pilot partner', 'pilot'], groundtruth: ['Talk about using it', 'start'], website: ['Request a website proposal', 'proposal'], 'team-skills': ['Talk about using it', 'start'] }[slug] || ['Tell Sean you’re interested', (page === 'analytics' ? 'data' : 'interest')];
   const contact = `/contact/?about=${page}&for=${reason}`, home = live || (slug ? `/demos/${slug}/index.html` : 'index.html');
   let step = -1, target = null; // step === steps.length is the summary
   const m = location.hash.match(/^#tour-(\d+)$/);

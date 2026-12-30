@@ -20,4 +20,5 @@ Sean edits pages, menus, pictures and design at seansolves.com/edit/, and each P
 - Short links live in `sites/seansolves.com/go/`, one small page each. The editor makes them.
 - Changes set to go live later wait on `later/<time>` branches until `.github/workflows/later.yml` merges them. `draft/saved` is Sean's saved draft and `stuck/...` is a scheduled change that clashed. Leave them alone.
 - `demos/website/` is built from the private website project (its `demo/` folder). Don't edit it here.
+- `node src/seansolves/pictures.js` makes the pictures of the example school site, the audit package picture and the ChoiceReady overview PDF (`overview.html`). Rerun it when any of them changes.
 - `visits.js` counts visits as daily totals and sends them to the School Explorer project (`/api/visits`). If what it counts changes, the privacy page has to change with it.
