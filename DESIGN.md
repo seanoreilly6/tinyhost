@@ -24,6 +24,7 @@ Tokens are at the top of `sites/seansolves.com/style.css`. Text is at least 15px
 - **Two main offers, everything else supports them.** ChoiceReady is the flagship product and School Websites the flagship service (December 30, 2026). Both sit in the menu. The other tools stay easy to find, but none gets a large home page section.
 - Home: headline, the questions with their answers (it opens on Choice applications), ChoiceReady with the largest scene, School Websites shown as a full page and a phone, a compact list of the other tools with School Analytics first, one story with "Built from the inside", one question.
 - ChoiceReady's page has to make sense to someone who has never heard of Sean Solves. Keep the state's own step visibly separate, and keep "built in today" apart from "before any real family document".
+- ChoiceReady was built by Sean on their own, outside any school. Never write that it started at one.
 - `src/seansolves/products.json` says what each product may claim. `check.py` fails if a page shows another status, or any price before `price_approved` is true. This repository is public, so proposed prices never go in it.
 - Services opens with situations, then what can help. Work goes goal, what got in the way, a better way, what that makes possible, what isn't known. About goes why, what started it, how the work gets done, then Sean.
 - Tools are grouped by the work they help with, each with its status beside it. No counts in the text.
