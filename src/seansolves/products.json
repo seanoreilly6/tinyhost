@@ -1,14 +1,14 @@
 {
   "about": "What may be said in public about each product. check.py fails if a page disagrees. This repository is public: proposed prices don't belong here, only approved ones.",
   "products": [
-    { "name": "ChoiceReady", "url": "/tools/choiceready/", "priority": 1, "status": "Accepting founding school partners", "accepting_pilots": true, "approved_for_real_data": false, "price_approved": false, "demo": "/demos/choiceready/index.html", "inquiry": "/contact/?about=choiceready&for=demo" },
-    { "name": "School Websites", "url": "/tools/website/", "priority": 2, "status": "Available", "price_approved": false, "demo": "/demos/website/", "inquiry": "/contact/?about=website&for=proposal" },
-    { "name": "Attendance", "url": "/tools/attendance/", "priority": 3, "status": "Accepting pilot partners", "accepting_pilots": true, "price_approved": false },
-    { "name": "School Analytics", "url": "/tools/analytics/", "priority": 3, "status": "In development", "price_approved": false },
-    { "name": "Compliance Tracker", "url": "/tools/compliance-tracker/", "priority": 3, "status": "In development", "price_approved": false },
-    { "name": "PBIS Tool", "url": "/tools/pbis/", "priority": 3, "status": "In development", "price_approved": false },
-    { "name": "ACT Prep", "url": "/tools/act-prep/", "priority": 3, "status": "In development", "price_approved": false },
-    { "name": "Groundtruth", "url": "/tools/groundtruth/", "priority": 3, "status": "Available", "price_approved": false },
-    { "name": "Team Skills Alignment", "url": "/tools/team-skills/", "priority": 3, "status": "Available", "price_approved": false }
+    { "name": "ChoiceReady", "url": "/tools/choiceready/", "priority": 1, "status": "Accepting founding school partners", "accepting_pilots": true, "approved_for_real_data": true, "approved_prices": [], "demo": "/demos/choiceready/index.html", "inquiry": "/contact/?about=choiceready&for=demo" },
+    { "name": "School Websites", "url": "/tools/website/", "priority": 2, "status": "Available", "approved_prices": ["$7,500", "$149", "$18,000", "$299"], "demo": "/demos/website/", "inquiry": "/contact/?about=website&for=proposal" },
+    { "name": "Attendance", "url": "/tools/attendance/", "priority": 3, "status": "Accepting pilot partners", "accepting_pilots": true, "approved_prices": [] },
+    { "name": "School Analytics", "url": "/tools/analytics/", "priority": 3, "status": "In development", "approved_prices": [] },
+    { "name": "Compliance Tracker", "url": "/tools/compliance-tracker/", "priority": 3, "status": "In development", "approved_prices": [] },
+    { "name": "PBIS Tool", "url": "/tools/pbis/", "priority": 3, "status": "In development", "approved_prices": [] },
+    { "name": "ACT Prep", "url": "/tools/act-prep/", "priority": 3, "status": "In development", "approved_prices": [] },
+    { "name": "Groundtruth", "url": "/tools/groundtruth/", "priority": 3, "status": "Available", "approved_prices": [] },
+    { "name": "Team Skills Alignment", "url": "/tools/team-skills/", "priority": 3, "status": "Available", "approved_prices": [] }
   ]
 }

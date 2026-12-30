@@ -42,7 +42,7 @@ for p in json.loads((pathlib.Path(__file__).parent / "products.json").read_text(
     if said != {p["status"]}: broken.append(f"{p['name']}: its page says {said or 'nothing'}, products.json says {p['status']}")
     row = re.search(r'<h3><a href="' + p["url"] + r'">.*?</li>', shelf, re.S)
     if not row or p["status"] not in row[0]: broken.append(f"{p['name']}: the tools page has a different status")
-    if not p["price_approved"] and re.search(r"\$\s?\d", page): broken.append(f"{p['name']}: shows a price that isn't approved")
+    for price in set(re.findall(r"\$[\d,]*\d", page)) - set(p["approved_prices"]): broken.append(f"{p['name']}: {price} isn't an approved price")
     for k in ("demo", "inquiry"):
         if k in p and html.escape(p[k]) not in page: broken.append(f"{p['name']}: no link to its {k}")
 tops = collections.Counter(re.search(r'<header class="top">.*?</header>', f.read_text(), re.S)[0] for f in OUT.rglob("index.html") if not {"demos", "edit", "go"} & set(f.relative_to(OUT).parts))

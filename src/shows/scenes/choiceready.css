@@ -35,3 +35,5 @@
 
 .cr .cr-audit { width: 190px; white-space: normal; } .cr .cr-sel { font-size: 15px; line-height: 1.4; font-weight: 500; color: #1d5fae; margin: 4px 0 14px; } .cr .cr-marks { display: grid; gap: 7px; justify-items: start; } .cr .cr-marks .cr-chip { max-width: none; white-space: nowrap; } .cr .cr-pack { display: flex; align-items: center; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--ss-line); font-size: 14px; }
 .cr .ss-stage[data-layout=compact] .cr-audit { width: 118px; padding-top: 12px; } .cr .ss-stage[data-layout=compact] .cr-sel { font-size: 13px; } .cr .ss-stage[data-layout=compact] .cr-marks .cr-chip { max-width: 112px; white-space: normal; } .cr .ss-stage[data-layout=compact] .cr-pack { flex-wrap: wrap; gap: 6px; }
+.cr .cr-page { position: relative; } .cr .cr-view { transition: opacity .45s .2s; } .cr .cr-view[data-on=false] { opacity: 0; transition-delay: 0s; } .cr .cr-audit { position: absolute; }
+.cr .ss-stage[data-layout=compact] .cr-marks .cr-chip + .cr-chip { display: none; } .cr .ss-stage[data-layout=compact] .cr-pack { margin-top: 10px; padding-top: 10px; }

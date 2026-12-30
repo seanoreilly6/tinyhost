@@ -47,13 +47,14 @@ export function ChoiceReady() {
       {(s, _rect, layout) => (<>
         <Window className="front cr-win">
           <div className="appbar"><span className="cap">ChoiceReady</span></div>
-          <div className="cr-page"><Swap id={s.audit ? 'audit' : 'list'} style={{ display: 'block', width: '100%' }}>
-            {s.audit ? <div className="cr-audit">
+          <div className="cr-page">
+            <div className="cr-view cr-audit" data-on={s.audit > 0}>
               <div className="cap cr-h">Audit Center</div>
               <div className="cr-sel">2026–27 MPCP enrollment audit sample</div>
               <div className="cr-marks"><span className="cr-chip" data-tone="green">5 selected applications</span><span className="cr-chip" data-tone="green">5 matched</span></div>
               <Collapse open={s.audit === 2} reveal="drop"><div className="cr-pack"><b>Package v1</b><span className="cr-chip" data-tone="green">Ready</span></div></Collapse>
-            </div> : <><div className="cap cr-h">Applications</div>
+            </div>
+            <div className="cr-view" data-on={!s.audit}><div className="cap cr-h">Applications</div>
             <div className="cr-list">
               {(layout === 'compact' ? LIST.slice(1) : LIST).map((r) => {
                 const me = !r.status, status = r.status || s.status
@@ -63,8 +64,8 @@ export function ChoiceReady() {
                   </div>
                 )
               })}
-            </div></>}
-          </Swap></div>
+            </div></div>
+          </div>
         </Window>
         <Phone width={layout === 'compact' ? 200 : 236} frame="pro" dark className="cr-phone">
           <div className="cr-app">
