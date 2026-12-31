@@ -13,16 +13,17 @@
 | Newsreader headings, Libre Franklin body, both self-hosted (OFL) | Newsreader was kept: it reads like a journal, which suits someone who writes plainly. Libre Franklin replaced Inter in December 2026 after comparing Inter, Libre Franklin and Source Sans 3 at 15 and 17px in sentences, captions and form fields. It reads as easily as Inter, has more character, and the file is smaller (30 KB against 49). |
 | Paper `#F7F5EE`, ink `#222B27`, evergreen `#21483D`, sage `#CBD8CF` | Sean asked for natural, earthy colors. Evergreen marks anything you can act on. |
 | Rust `#BB603A` | Only for the joining lines, step numbers, the current page and keyboard focus. Never decoration. Scanners flag paper with rust as a common AI look. It's kept because Sean chose it and it carries meaning. |
-| The joining lines | The logo's idea: several things becoming one. Use it only where the left side really does become the right side. |
+| The thread | One rust line that shows where something comes from or goes. Many records into one answer (home opening), one document through to the audit (ChoiceReady), one fact onto every page (School Websites), what goes in and the question it answers (the tools list, the closing). Its ends are always real: a record, a screen or a page. Never use it as decoration. |
 | Status circles (full, half, open) | They always sit beside words, so they don't depend on color. |
-| One dark band | Home page only, for its closing question. Other pages end with a next step on paper. |
+| One dark band | ChoiceReady’s, on the home page and its own page. Nothing else on a page is dark but the footer. |
 
 Tokens are at the top of `sites/seansolves.com/style.css`. Text is at least 15px.
 
 ## Structure
 
 - **Two main offers, everything else supports them.** ChoiceReady is the flagship product and School Websites the flagship service (December 30, 2026). Both sit in the menu. The other tools stay easy to find, but none gets a large home page section.
-- Home: headline, the questions with their answers (it opens on Choice applications), ChoiceReady with the largest scene, School Websites shown as a full page and a phone, a compact list of the other tools with School Analytics first, one story with "Built from the inside", one question.
+- Home: the headline on one line, then the questions with the first answer already showing; ChoiceReady as overlapping real screens on the dark band; School Websites running off the page edge, then one fact reaching three pages; the other tools as a list of questions; one large quote; a closing that asks for three things. Each section is laid out differently on purpose. The thread, type and colors hold them together.
+- An answer’s headline never waits for its animation. Its numbers match the real screen shown under it: ChoiceReady’s queue, the Attendance list, School Analytics and Groundtruth’s results.
 - ChoiceReady's page has to make sense to someone who has never heard of Sean Solves. Keep the state's own step visibly separate, and keep "built in today" apart from what’s set up with each school.
 - ChoiceReady was built by Sean on their own, outside any school. Never write that it started at one.
 - `src/seansolves/products.json` says what each product may claim. `check.py` fails if a page shows another status, or any price that isn’t in `approved_prices`. This repository is public, so proposed prices never go in it.

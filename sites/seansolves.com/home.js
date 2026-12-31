@@ -9,12 +9,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const stage = sig.querySelector('.sig-stage'), svg = sig.querySelector('.sig-lines'), NS = 'http://www.w3.org/2000/svg'; let run = 0, now = sig.dataset.now, touched = false;
     const cards = $$('.scrap', sig), slot = cards.map((_, i) => i);
     // The records an answer needs trade places with whatever sits nearest to it. Row heights are equal, so nothing below moves.
-    const gather = on => {
+    const gather = (on, quick = calm) => {
       const cols = getComputedStyle(cards[0].parentElement).gridTemplateColumns.split(' ').length, n = on.length, from = cards.map(c => [c.offsetLeft, c.offsetTop, c.offsetParent]);
       const to = cols === 3 ? (n > 2 ? [2, 5, 8] : [5, 8]) : [12 - n, 13 - n, 14 - n].slice(0, n), side = innerWidth >= 960; if (cols === 3 && !side) to.splice(0, 9, ...[9, 10, 11].slice(3 - n));
       on.forEach((c, k) => { const i = cards.indexOf(c), j = slot.indexOf(to[k]); [slot[i], slot[j]] = [slot[j], slot[i]]; });
-      cards.forEach((c, i) => { c.style.order = slot[i]; c.toggleAttribute('data-far', slot[i] < 4); }); sig.dataset.laid = '';
-      if (!calm) cards.forEach((c, i) => { if (!c.offsetParent) return; const [l, t, was] = from[i], x = l - c.offsetLeft, y = t - c.offsetTop, go = { duration: 850, easing: 'cubic-bezier(.45,0,.1,1)' }; if (!was) c.animate([{ opacity: 0 }, {}], go); else if (x || y) c.animate([{ translate: `${x}px ${y}px` }, { translate: '0 0' }], go); });
+      cards.forEach((c, i) => { c.style.order = slot[i]; c.toggleAttribute('data-far', slot[i] < 8); c.toggleAttribute('data-off', slot[i] > 8); }); sig.dataset.laid = '';
+      if (!quick) cards.forEach((c, i) => { if (!c.offsetParent) return; const [l, t, was] = from[i], x = l - c.offsetLeft, y = t - c.offsetTop, go = { duration: 520, easing: 'cubic-bezier(.45,0,.1,1)' }; if (!was) c.animate([{ opacity: 0 }, {}], go); else if (x || y) c.animate([{ translate: `${x}px ${y}px` }, { translate: '0 0' }], go); });
     };
     const wait = ms => new Promise(r => setTimeout(r, calm ? 0 : ms));
     const box = (e, o) => { const r = e.getBoundingClientRect(); return { l: r.left - o.left, t: r.top - o.top, r: r.right - o.left, b: r.bottom - o.top }; };
@@ -27,25 +27,39 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     const lines = q => { const A = sig.querySelector(`[data-a=${q}]`), li = $$('li', A); return marks(q).map((m, i) => [m, li[Math.min(i, li.length - 1)]]); };
     const lay = () => $$('path', svg).forEach((p, i) => { const [m, li] = lines(now)[i]; p.setAttribute('d', route(m, li)); p.style.strokeDasharray = p.style.strokeDashoffset = ''; });
+    const draw = async (q, me, gap) => {
+      for (const [m, li] of lines(q)) {
+        m.classList.add('on'); const p = document.createElementNS(NS, 'path'); p.setAttribute('d', route(m, li)); svg.append(p);
+        if (!calm) { const n = p.getTotalLength(); p.style.strokeDasharray = n; p.animate([{ strokeDashoffset: n }, { strokeDashoffset: 0 }], { duration: 420, easing: 'cubic-bezier(.45,0,.1,1)' }); }
+        await wait(gap); if (me !== run) return; li.classList.add('in');
+      }
+      $$('li', sig.querySelector(`[data-a=${q}]`)).forEach(l => l.classList.add('in')); await wait(240); if (me !== run) return; sig.classList.add('told'); lay();
+    };
+    const pull = (q, quick) => { const on = [...new Set(marks(q).map(m => m.closest('.scrap')))]; on.forEach(c => c.classList.add('on')); gather(on, quick); };
+    // The answer shows at once. The records behind it move into place, and a line ties each one to its fact.
     const tell = async q => {
       const me = ++run; now = q; $$('button', sig).forEach(b => b.setAttribute('aria-pressed', b.dataset.q === q));
-      sig.classList.remove('told'); $$('li.in', sig).forEach(l => l.classList.remove('in')); $$('.on', sig).forEach(e => e.classList.remove('on')); svg.replaceChildren(); sig.classList.add('go');
-      await wait(260); if (me !== run) return;
-      $$('.sig-a', sig).forEach(a => { a.hidden = a.dataset.a !== q; });
-      const L = lines(q); const on = [...new Set(L.map(([m]) => m.closest('.scrap')))]; on.forEach(c => c.classList.add('on')); gather(on);
-      await wait(950); if (me !== run) return;
-      for (const [m, li] of L) {
-        m.classList.add('on'); await wait(320); if (me !== run) return;
-        const p = document.createElementNS(NS, 'path'); p.setAttribute('d', route(m, li)); svg.append(p);
-        if (!calm) { const n = p.getTotalLength(); p.style.strokeDasharray = n; p.animate([{ strokeDashoffset: n }, { strokeDashoffset: 0 }], { duration: 620, easing: 'cubic-bezier(.45,0,.1,1)' }); }
-        await wait(480); if (me !== run) return; li.classList.add('in');
-      }
-      $$('li', sig.querySelector(`[data-a=${q}]`)).forEach(l => l.classList.add('in')); await wait(250); if (me !== run) return; sig.classList.add('told'); lay();
+      sig.classList.remove('told'); $$('li.in', sig).forEach(l => l.classList.remove('in')); $$('.on', sig).forEach(e => e.classList.remove('on')); svg.replaceChildren();
+      $$('.sig-a', sig).forEach(a => { a.hidden = a.dataset.a !== q; }); pull(q); await wait(480); if (me === run) draw(q, me, 170);
     };
     $$('button', sig).forEach(b => b.addEventListener('click', () => { touched = true; sig.querySelector('.sig-out').setAttribute('aria-live', 'polite'); tell(b.dataset.q); }));
-    seen(stage, .3, () => setTimeout(() => { if (!touched) tell(now); }, calm ? 0 : 1100));
+    pull(now, true); seen(stage, .15, () => setTimeout(() => { if (!touched) draw(now, run, 140); }, calm ? 0 : 250));
     let t; new ResizeObserver(() => { clearTimeout(t); t = setTimeout(lay, 80); }).observe(stage);
   }
+
+  // The thread: one document carried through (line), or one fact reaching every page that shows it (fan).
+  $$('[data-thread]').forEach(box => {
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg'), nodes = $$('[data-node]', box), pairs = box.dataset.thread === 'fan' ? nodes.slice(1).map(n => [nodes[0], n]) : nodes.slice(1).map((n, i) => [nodes[i], n]);
+    svg.setAttribute('class', 'thread'); svg.setAttribute('aria-hidden', 'true'); const paths = pairs.map(() => svg.appendChild(document.createElementNS(NS, 'path')));
+    // The stops are drawn over the line; the ones in the page only hold their places.
+    const stops = nodes.map((n, i) => { const g = svg.appendChild(document.createElementNS(NS, 'g')); g.appendChild(document.createElementNS(NS, 'circle')).setAttribute('r', box.dataset.thread === 'fan' ? 8 : 16); if (box.dataset.thread === 'line') { const t = g.appendChild(document.createElementNS(NS, 'text')); t.textContent = i + 1; t.setAttribute('y', 6); } return g; }); box.append(svg);
+    const lay = () => { const o = box.getBoundingClientRect(), at = n => { const r = n.getBoundingClientRect(); return [r.left + r.width / 2 - o.left, r.top + r.height / 2 - o.top]; };
+      pairs.forEach(([a, b], i) => { const [x1, y1] = at(a), [x2, y2] = at(b), dx = x2 - x1, dy = y2 - y1; paths[i].setAttribute('d', Math.abs(dx) < 40 ? `M${x1} ${y1}L${x2} ${y2}` : Math.abs(dy) > Math.abs(dx) * .7 && box.dataset.thread === 'line' ? `M${x1} ${y1}C${x1} ${y1 + dy * .6} ${x2} ${y2 - dy * .6} ${x2} ${y2}` : `M${x1} ${y1}C${x1 + dx * .55} ${y1} ${x2 - dx * .55} ${y2} ${x2} ${y2}`); }); };
+    const place = lay, spots = () => { const o = box.getBoundingClientRect(); nodes.forEach((n, i) => { const r = n.getBoundingClientRect(); stops[i].style.translate = `${r.left + r.width / 2 - o.left}px ${r.top + r.height / 2 - o.top}px`; }); }, all = () => { place(); spots(); };
+    all(); new ResizeObserver(all).observe(box); if (calm) { stops.forEach(n => n.classList.add('in')); return; }
+    box.classList.add('waiting'); seen(box, .35, () => { all(); box.classList.remove('waiting'); stops[0].classList.add('in'); const fan = box.dataset.thread === 'fan';
+      paths.forEach((p, i) => { const n = p.getTotalLength(), delay = 200 + i * (fan ? 160 : 620); p.style.strokeDasharray = n; p.animate([{ strokeDashoffset: n }, { strokeDashoffset: 0 }], { duration: 620, delay, easing: 'cubic-bezier(.45,0,.1,1)', fill: 'backwards' }).finished.then(() => { p.style.strokeDasharray = ''; stops[i + 1].classList.add('in'); }); }); });
+  });
 
   // The example school site, in English or Spanish.
   $$('.swap').forEach(box => { const B = $$('[data-swap]', box); B.forEach(b => b.addEventListener('click', () => { B.forEach(x => x.setAttribute('aria-pressed', x === b)); $$('img[data-en]', box).forEach(i => { i.src = i.dataset[b.dataset.swap]; }); })); });
