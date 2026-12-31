@@ -73,12 +73,12 @@
 @media (max-width: 59.99rem) { .carry { display: grid; gap: 2.5rem; padding-left: 2.6rem; } .carry .say { margin-top: 1rem; } .carry .node { left: -1.7rem; top: 1.6rem; margin-left: -.9rem; width: 1.8rem; height: 1.8rem; } .carry h3::before { content: none; } .carry .phone { width: min(62%, 15rem); } .carry .phone img { max-height: 22rem; object-fit: cover; object-position: top; }  .carry .dec, .carry .index { max-width: 30rem; } }
 @media (min-width: 60rem) {
   .carry-box { container-type: inline-size; } .carry { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 2.25rem; padding-top: 55cqw; margin-top: 2.75rem; } .carry .say { border-top: 1px solid #ffffff38; padding-top: .9rem; height: 100%; }
-  .carry .piece { position: absolute; } .carry .phone { left: 0; top: 11cqw; width: 18cqw; z-index: 2; } .carry .work { left: 18.4cqw; top: 0; width: 56cqw; } .carry .dec { right: 0; top: 4cqw; width: 32cqw; z-index: 2; } .carry .index { right: 2.5cqw; top: 32cqw; width: 44cqw; z-index: 3; } .carry .work img { height: 47cqw; object-fit: cover; object-position: top left; }
-  .carry .phone .node { left: 92%; top: 62%; } .carry .work .node { left: 41%; top: 72%; } .carry .dec .node { left: 0; top: 64%; } .carry .index .node { left: 30%; top: 0; }
+  .carry .piece { position: absolute; } .carry .phone { left: 0; top: 11cqw; width: 18cqw; z-index: 2; } .carry .work { left: 18.4cqw; top: 0; width: 56cqw; } .carry .dec { right: 0; top: 5cqw; width: 28cqw; z-index: 2; } .carry .index { right: 2.5cqw; top: 32cqw; width: 44cqw; z-index: 3; } .carry .work img { height: 47cqw; object-fit: cover; object-position: top left; }
+  .carry .phone .node { left: 92%; top: 62%; } .carry .work .node { left: 56%; top: 43.5%; } .carry .dec .node { left: 0; top: 75%; } .carry .index .node { left: 30%; top: 0; }
 }
 
 /* School Websites: the site itself, running off the edge of the page. */
-.webs { overflow: clip; } .webs-say .name { font-weight: 600; font-size: 1.15rem; margin-bottom: .5rem; } .webs .swap { margin-top: 0; }
+.webs, #more { overflow: clip; } .webs-say .name { font-weight: 600; font-size: 1.15rem; margin-bottom: .5rem; } .webs .swap { margin-top: 0; }
 .fan { display: grid; gap: 2rem; margin-top: clamp(2.5rem, 5vw, 4rem); padding-top: 2rem; border-top: 1px solid var(--line); } .fan .piece img { border: 1px solid #b9c2b7; border-radius: .35rem; background: #fff; box-shadow: 0 6px 20px #21483d1a; } .fan-one p { margin-bottom: 1rem; } .fan-one .node { left: 100%; top: 26%; } .fan-many { display: grid; gap: 1.1rem; } .fan-many .node { left: 0; top: 40%; } .fan-many span { display: block; font-size: .95rem; margin-top: .35rem; }
 .fan-many .piece:nth-child(2) img { aspect-ratio: 1234 / 400; object-fit: cover; object-position: top; }
 @media (max-width: 47.99rem) { .fan-many { padding-left: 1.6rem; } .fan-one .node { left: 1.1rem; top: 100%; } .fan-one .piece { margin-left: .5rem; } }

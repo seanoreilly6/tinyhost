@@ -7,13 +7,13 @@
   // Each step: [address inside /demos/ (null = stay here), text to spotlight, smallest height to spotlight, title, words, buttons to press first]
   const TOURS = {
     choiceready: { scene: 'It’s late December at Alder Hollow, a made-up school with two campuses. Families have until January 5 to send their documents.', steps: [
-      ['choiceready/index.html', 'of 20 applications', 80, 'Start with what needs you', '16 of 20 applications in this period need something. Staff open the number and see which ones.'],
+      ['choiceready/index.html', '7 applications to review', 100, 'Start with what needs you', 'Seven applications are waiting for a review. Below them is everything else that needs a person. Click any line to open it.'],
       ['choiceready-family/index.html', 'We are waiting for your proof', 260, 'What a parent sees', 'Noah’s parent opens a link on a phone and sees one thing to do: send proof of address. Español is one tap away.'],
-      ['choiceready-family/portal-requirements-cmy7kltp10uc17dttv3kjh3yv-upload-f81f.html', 'What we need', 110, 'No guessing', 'The page says exactly what will be accepted, including the dates. The parent takes a photo and sends it.'],
-      ['choiceready/review-cmy7kl1l90qkp7dtttgrn7wpq-for-cmy7kkjzy0lty7dtt6khlkc-7ba6.html', 'Aug 1, 2026', 30, 'A reviewer checks the dates', 'This is another family’s bill. It’s dated June 15, and only bills from August 1 on are allowed. The allowed dates sit beside the document.'],
-      ['choiceready/issues-id-cmy7klb9x0ry57dttqkxne31x-queue-all-1ea4.html', 'Bill date 2026-06-15', 150, 'The problem gets written down', 'Staff record what’s wrong, the rule behind it, and what the family should send instead.'],
-      ['choiceready/review-cmy7ki1sn07pm7dtteuv3mg5c-for-cmy7kh7e7009i7dttl00ifh-143d.html', 'Priya Natarajan', 150, 'Two people, separately', 'Here’s one Priya and Sam finished. The second reviewer couldn’t see the first decision until they’d made their own.'],
-      ['choiceready/audit-selections-cmy7kmdez0y3u7dttlqgg8yd1-cbc7.html', 'Completeness pre-check', 200, 'Ready for the auditor', 'The auditor picks a sample of students. The tool lists what each file has, and any gaps, before you make the package.']],
+      ['choiceready-family/portal-requirements-cmyc5rc120u3l7d2uhri5yla4-upload-122e.html', 'What we need', 110, 'No guessing', 'The page says exactly what will be accepted, including the dates. The parent takes a photo and sends it.'],
+      ['choiceready/review-cmyc5qsif0qfe7d2ucrur2bsr-a6c1.html', 'Aug 1, 2026', 40, 'A reviewer checks the dates', 'This is another family’s bill. It’s dated June 15, and only bills from August 1 on are allowed. The allowed dates sit beside the document.'],
+      [null, 'Document date not accepted', 150, 'The problem gets written down', 'The reviewer picks what’s wrong, and can add a note the family will read.', ['Needs correction']],
+      ['choiceready/review-cmyc5oe8r07ol7d2up3o2drbn-4012.html', 'First review: Approved', 40, 'Two people, separately', 'Here’s one Priya and Sam finished. The second reviewer couldn’t see the first decision until they’d made their own.'],
+      ['choiceready/audit-selections-cmyc5rqu40xwh7d2ubwgafpi7-a946.html', 'Completeness pre-check', 200, 'Ready for the auditor', 'The auditor picks a sample of students. The tool lists what each file has, and any gaps, before you make the package.']],
       end: 'One application went from a parent’s phone, through two reviews, to an organized audit file, with each decision on record.' },
     compliance: { scene: 'You’ve just joined the office at Alder Hollow School, which has two campuses. The person who kept track of deadlines left in June.', steps: [
       ['compliance/index.html', '90', 150, 'See where things stand', '228 requirements this year. 90 are done and 3 are overdue. You didn’t have to ask anyone.'],
@@ -97,7 +97,7 @@
 .ss-note{position:fixed;z-index:2147483003;left:50%;bottom:130px;transform:translateX(-50%);max-width:88vw;padding:10px 16px;border-radius:6px;background:#222B27;color:#F7F5EE;font:16px/1.4 system-ui,sans-serif}
 @media (max-width:760px){.ss-card{left:0!important;right:0;top:auto!important;bottom:0!important;width:auto;max-height:55vh;border-radius:6px 6px 0 0}.ss-card.up{top:0!important;bottom:auto!important}}`;
 
-  const shown = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('.ss-bar,.ss-card,script,style,select'); };
+  const shown = e => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && !e.closest('.ss-bar,.ss-card,script,style,select,[inert]'); };
   const holding = text => { const t = text.toLowerCase(), all = [...document.body.querySelectorAll('*')].filter(e => e.textContent.toLowerCase().includes(t) && shown(e)); return all.find(e => !all.some(c => c !== e && e.contains(c))); };
   const find = (text, min) => { let e = holding(text); while (e && e.parentElement !== document.body && e.getBoundingClientRect().height < min) e = e.parentElement; return e?.closest('td')?.closest('tr') || e; };
   const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -142,7 +142,7 @@
     target.style.scrollMarginTop = '70px';
     if (top || r.top < 20 || r.bottom > room - 20) target.scrollIntoView({ block: top ? 'start' : 'center', behavior: 'instant' });
     card.classList.toggle('up', small && target.getBoundingClientRect().top > room - 60); // still hidden behind the card, so move the card
-    place();
+    place(); setTimeout(place, 500); // again, once fonts and motion settle
   };
   const go = n => {
     step = n;
@@ -173,10 +173,14 @@
   note.className = 'ss-note'; note.hidden = true; note.setAttribute('role', 'status'); document.body.append(note);
   let timer;
   const say = text => { note.textContent = text; note.hidden = false; clearTimeout(timer); timer = setTimeout(() => { note.hidden = true; }, 3200); };
+  const unfold = (part, open) => { part.toggleAttribute('data-open', open); part.inert = !open; };
+  document.addEventListener('change', e => { if (e.target.name === 'decision') for (const [id, v] of [['review-why', 'FLAG_ERROR'], ['review-unsure', 'ESCALATE']]) { const part = document.getElementById(id); if (part) unfold(part, e.target.value === v); } });
   const menu = document.getElementById('demo-menu'); // the app's own phone menu, kept when the page was copied
   document.addEventListener('click', e => {
     if (e.target.closest('.ss-bar,.ss-card')) return;
     const stop = () => { e.stopImmediatePropagation(); e.preventDefault(); };
+    const fold = e.target.closest('button[aria-expanded][aria-controls]'), part = fold && document.getElementById(fold.getAttribute('aria-controls'));
+    if (part && part.classList.contains('ui-expand')) { const open = !part.hasAttribute('data-open'), row = fold.closest('.ui-item'); unfold(part, open); fold.setAttribute('aria-expanded', open); if (row) row.toggleAttribute('data-open', open); return stop(); } // ChoiceReady's lines open in place
     if (menu && e.target.closest('[data-demo-menu]')) { menu.hidden = !menu.hidden; return stop(); }
     if (menu && !menu.hidden && !e.target.closest('#demo-menu a[href]')) { menu.hidden = true; return stop(); }
     const jump = e.target.closest('[data-go]'), back = document.body.dataset.back, b = e.target.closest('button,a[data-off],[role=button]');

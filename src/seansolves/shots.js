@@ -4,12 +4,11 @@ const { chromium } = require('playwright'), fs = require('fs'), path = require('
 const B = 'http://127.0.0.1:8090/demos/', TMP = process.env.SHOTS || path.join(__dirname, '../../sites/seansolves.com/img');
 // name: [page, window width, from (element or [x,y]), to (element or [width,height])]
 const CR = 'choiceready/', SHOTS = {
-  'cr-list': [CR + 'applications-metric-attention-period-2026-27-3Adecjan-traini-f483.html', 1000, 'tr:from(Missingdocs)', 5],
+  'cr-list': [CR + 'applications-83ce.html', 1180, [0, 0], [1180, 846]],
   'cr-phone': ['choiceready-family/index.html', 390, [0, 0], [390, 700]],
   'cr-phone-es': ['choiceready-family-es/index.html', 390, [0, 0], [390, 700]],
-  'cr-upload': ['choiceready-family/portal-requirements-cmy7kltp10uc17dttv3kjh3yv-upload-f81f.html', 390, [0, 0], [390, 700]],
-  'cr-dates': [CR + 'review-cmy7kl1l90qkp7dtttgrn7wpq-for-cmy7kkjzy0lty7dtt6khlkc-7ba6.html', 1280, [0, 70], [905, 560]],
-  'cr-reviews': [CR + 'review-cmy7ki1sn07pm7dtteuv3mg5c-for-cmy7kh7e7009i7dttl00ifh-143d.html', 1280, [912, 462], [360, 262]],
+  'cr-upload': ['choiceready-family/portal-requirements-cmyc5rc120u3l7d2uhri5yla4-upload-122e.html', 390, [0, 0], [390, 700]],
+  'cr-reviews': ['choiceready/review-cmyc5oe8r07ol7d2up3o2drbn-4012.html', 1280, [886, 356], [394, 287]],
   'ct-progress': ['compliance/index.html', 1000, [270, 230], [715, 470]],
   'ct-itp': ['compliance/app-requirements-5e3693-d445.html', 1100, [284, 154], [812, 262]],
   'ct-overdue': ['compliance/app-requirements-view-overdue-4ae4.html', 1280, [280, 555], [1000, 330]],

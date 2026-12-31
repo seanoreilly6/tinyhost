@@ -16,8 +16,5 @@ const L = [ // name, page, window width, element to start from, nudge
     if (t) { const y = await p.locator(t).first().evaluate(e => e.getBoundingClientRect().top + scrollY); await p.evaluate(y => { document.body.style.paddingBottom = '900px'; scrollTo(0, y); }, Math.max(0, y + dy)); }
     await p.waitForTimeout(250); await p.screenshot({ path: `${OUT}/${n}.png`, clip: { x: left, y: 0, width: w - left, height: Math.round((w - left) * .75) } }); await p.close();
   }));
-  // One application, from the school's side and the parent's.
-  const p = await b.newPage({ viewport: { width: 900, height: 675 }, deviceScaleFactor: 1360 / 900 }); await p.goto('http://127.0.0.1:8090/demos/');
-  await p.setContent(`<body style="margin:0;background:#CBD8CF;height:675px;overflow:hidden;position:relative"><img src="/img/cr-list.webp" style="position:absolute;left:34px;top:40px;width:660px;border-radius:8px;box-shadow:0 12px 40px #21483d40"><img src="/img/cr-phone.webp" style="position:absolute;right:40px;top:120px;width:290px;border:9px solid #222B27;border-radius:34px;box-shadow:0 16px 50px #21483d70">`, { waitUntil: 'networkidle' });
-  await p.screenshot({ path: `${OUT}/hero-choiceready.png` }); await b.close();
+  await b.close();
 })();
