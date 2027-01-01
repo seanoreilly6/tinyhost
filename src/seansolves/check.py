@@ -42,8 +42,14 @@ for p in json.loads((pathlib.Path(__file__).parent / "products.json").read_text(
     if said != {p["status"]}: broken.append(f"{p['name']}: its page says {said or 'nothing'}, products.json says {p['status']}")
     row = re.search(r'<h3><a href="' + p["url"] + r'">.*?</li>', shelf, re.S)
     if not row or p["status"] not in row[0]: broken.append(f"{p['name']}: the tools page has a different status")
-    for price in set(re.findall(r"\$[\d,]*\d", page)) - set(p["approved_prices"]): broken.append(f"{p['name']}: {price} isn't an approved price")
-    for k in ("demo", "inquiry"):
+    ok = set(p.get("approved_prices", []))
+    for x in p.get("plans", []):
+        cut = round(x["year"] * (1 - p["founding_discount"])); ok |= {f"${n:,}" for n in (x["year"], x["setup"], cut)}
+        for want in (f'data-up-to="{x["up_to"]}" data-year="{x["year"]}" data-setup="{x["setup"]}"', f'<b>${x["year"]:,}</b>', f'${x["setup"]:,}</td>', f'<b>${cut:,}</b>'):
+            if want not in page: broken.append(f"{p['name']}: {x['name']} doesn't match products.json ({want})")
+    if "plans" in p and f"From ${p['plans'][0]['year']:,} a year" not in main("/"): broken.append(f"the home page's {p['name']} price doesn't match products.json")
+    for price in set(re.findall(r"\$[\d,]*\d", page)) - ok: broken.append(f"{p['name']}: {price} isn't an approved price")
+    for k in ("demo", "inquiry", "assessment"):
         if k in p and html.escape(p[k]) not in page: broken.append(f"{p['name']}: no link to its {k}")
 tops = collections.Counter(re.search(r'<header class="top">.*?</header>', f.read_text(), re.S)[0] for f in OUT.rglob("index.html") if not {"demos", "edit", "go"} & set(f.relative_to(OUT).parts))
 if len(tops) != 1: broken.append(f"the menu differs between pages ({len(tops)} versions)")
